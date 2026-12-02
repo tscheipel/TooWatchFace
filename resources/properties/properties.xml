@@ -21,7 +21,9 @@
     <property id="hc" type="number">11</property>
     <property id="mc" type="number">0</property>
     <property id="ts" type="number">0</property>
+    <property id="hz" type="number">1</property>
     <property id="df" type="number">1</property>
+    <property id="dz" type="number">1</property>
     <property id="dc" type="number">11</property>
     <property id="dy" type="number">0</property>
     <property id="bt" type="number">3</property>

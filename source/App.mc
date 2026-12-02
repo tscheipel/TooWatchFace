@@ -9,7 +9,7 @@ class TooApp extends Application.AppBase {
 
     function getInitialView() {
         _face = new Face();
-        return [_face];
+        return [_face, new FaceDelegate(_face)];
     }
 
     // "Anpassen" in the watch face list opens this menu on the watch.
@@ -21,5 +21,21 @@ class TooApp extends Application.AppBase {
     function onSettingsChanged() as Void {
         if (_face != null) { _face.reload(); }
         WatchUi.requestUpdate();
+    }
+}
+
+// Touch and hold on a data field opens the matching Garmin view. Presses
+// outside the fields are left to the system (watch face menu).
+class FaceDelegate extends WatchUi.WatchFaceDelegate {
+    private var _face as Face;
+
+    function initialize(face as Face) {
+        WatchFaceDelegate.initialize();
+        _face = face;
+    }
+
+    function onPress(clickEvent as WatchUi.ClickEvent) as Boolean {
+        var xy = clickEvent.getCoordinates();
+        return _face.press(xy[0], xy[1]);
     }
 }

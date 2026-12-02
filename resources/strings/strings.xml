@@ -29,7 +29,9 @@
     <string id="T_hc">Farbe Stunden</string>
     <string id="T_mc">Farbe Minuten</string>
     <string id="T_ts">Schrift Uhrzeit</string>
+    <string id="T_hz">Stunde zweistellig</string>
     <string id="T_df">Datum</string>
+    <string id="T_dz">Datum zweistellig</string>
     <string id="T_dc">Farbe Monat/Wochentag</string>
     <string id="T_dy">Farbe Tag</string>
     <string id="T_bt">Akku unter Datum</string>

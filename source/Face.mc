@@ -1,6 +1,7 @@
 import Toybox.Application;
 import Toybox.Application.Properties;
 import Toybox.Application.Storage;
+import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -25,7 +26,7 @@ class Face extends WatchUi.WatchFace {
     // top, left, bottom. Small fields share the left column, mirrored
     // above and below the horizontal axis (block centre = icon + value).
     private const MAIN = [[227, 114], [114, 227], [227, 340]];
-    private const SMALL = [[114, 122], [114, 332]];
+    private const SMALL = [[114, 117], [114, 337]];
     private const RING_R = 58;
     private const TIME_RIGHT = 382;   // right edge of the digital time column
     private const AOD_SHIFT = [[0, 0], [3, 0], [0, 3], [-3, 0], [0, -3]];
@@ -56,6 +57,9 @@ class Face extends WatchUi.WatchFace {
     private var _nightFrom as Number = -1;
     private var _nightTo as Number = -1;
     private var _hub as Number = 0xFFFFFF;
+    private var _hrSlot as Boolean = false;   // heart rate is on screen
+    private var _hrShown as String = "";      // heart rate text in the cached image
+    private var _hrSec as Number = -1;        // second of the last heart rate check
     // Dial geometry, rebuilt only when size or tick settings change.
     private var _tickPolys as Array = [];   // hour bars (polygons) or dots ([x, y])
     private var _tickNums as Array = [];    // numerals [x, y, text]
@@ -103,6 +107,7 @@ class Face extends WatchUi.WatchFace {
 
         var data = [_cfg[Opt.F1_DATA], _cfg[Opt.F2_DATA], _cfg[Opt.F3_DATA],
                     _cfg[Opt.S1_DATA], _cfg[Opt.S2_DATA]];
+        _hrSlot = data.indexOf(Met.HEART_RATE) >= 0;
         for (var i = 0; i < 5; i++) {
             var id = Opt.icon(data[i]);
             _icons[i] = id != null ? WatchUi.loadResource(id) : null;
@@ -141,6 +146,36 @@ class Face extends WatchUi.WatchFace {
     }
 
     function onShow() as Void { _stamp = -1; }
+
+    // Long press on a field opens the matching Garmin view (WatchFaceDelegate.onPress).
+    function press(x as Number, y as Number) as Boolean {
+        var m = fieldAt(x, y);
+        if (m <= 0) { return false; }
+        var type = Met.pressTarget(m);
+        if (type == null) { return false; }
+        try {
+            Complications.exitTo(new Complications.Id(type));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    // Metric of the field under (x, y), 0 if none.
+    private function fieldAt(x as Number, y as Number) as Number {
+        var r = sc(RING_R + 6);
+        for (var i = 0; i < 3; i++) {
+            var dx = x - sc(MAIN[i][0]);
+            var dy = y - sc(MAIN[i][1]);
+            if (dx * dx + dy * dy <= r * r) { return _cfg[Opt.F1_DATA + 3 * i]; }
+        }
+        for (var i = 0; i < 2; i++) {
+            if ((x - sc(SMALL[i][0])).abs() <= sc(44) && (y - sc(SMALL[i][1])).abs() <= sc(38)) {
+                return _cfg[Opt.S1_DATA + 2 * i];
+            }
+        }
+        return 0;
+    }
     function onExitSleep() as Void { _sleep = false; _stamp = -1; WatchUi.requestUpdate(); }
     function onEnterSleep() as Void { _sleep = true; WatchUi.requestUpdate(); }
 
@@ -158,6 +193,13 @@ class Face extends WatchUi.WatchFace {
             if (_stamp != key) {
                 compose(bmp.getDc(), t);
                 _stamp = key;
+            } else if (_hrSlot && t.sec % 5 == 0 && t.sec != _hrSec) {
+                // Heart rate every 5 s while awake; redraw only if the number changed.
+                _hrSec = t.sec;
+                _metrics.begin();
+                if (!(_metrics.read(Met.HEART_RATE)[0] as String).equals(_hrShown)) {
+                    compose(bmp.getDc(), t);
+                }
             }
             dc.drawBitmap(0, 0, bmp);
         }
@@ -276,6 +318,7 @@ class Face extends WatchUi.WatchFace {
         var y = sc(MAIN[i][1]);
         var r = sc(RING_R);
         var d = _metrics.read(m);
+        if (m == Met.HEART_RATE) { _hrShown = d[0] as String; }
 
         if (_cfg[Opt.FIELD_BG] == 1) {
             dc.setColor(shade(fc, 13), Graphics.COLOR_TRANSPARENT);
@@ -329,6 +372,7 @@ class Face extends WatchUi.WatchFace {
         var x = sc(SMALL[i][0]);
         var y = sc(SMALL[i][1]);
         var d = _metrics.read(m);
+        if (m == Met.HEART_RATE) { _hrShown = d[0] as String; }
         iconRow(dc, iconFor(3 + i, m), d, x, y - sc(17), col(_cfg[Opt.S1_COLOR + 2 * i]));
         var value = d[0] as String;
         var fnt = fit(dc, value, sc(84), [1, 4, 10]);
@@ -373,7 +417,8 @@ class Face extends WatchUi.WatchFace {
         var slim = _cfg[Opt.TIME_STYLE] == 1;
         var xr = sc(TIME_RIGHT);
         var h = t.hour;
-        var hText = ds.is24Hour ? h.format("%02d") : ((h + 11) % 12 + 1).toString();
+        // "Stunde zweistellig": leading zero for the hour (24 h and 12 h).
+        var hText = (ds.is24Hour ? h : (h + 11) % 12 + 1).format(_cfg[Opt.HOUR_ZERO] == 1 ? "%02d" : "%d");
         var mText = t.min.format("%02d");
         var hc = col(_cfg[Opt.HOUR_COLOR]);
         var mc = col(_cfg[Opt.MIN_COLOR]);
@@ -445,13 +490,14 @@ class Face extends WatchUi.WatchFace {
         var info = Gregorian.info(now, Time.FORMAT_MEDIUM);
         var wd = trimDot(info.day_of_week as String);
         var mon = trimDot(info.month as String);
-        var day = info.day as Number;
-        if (f == 1) { return [mon + " ", false, day.toString(), true]; }
-        if (f == 2) { return [day.toString(), true, " " + mon, false]; }
-        if (f == 3) { return [wd + " ", false, day.toString(), true]; }
-        if (f == 6) { return [wd + " ", false, day.toString(), true, " " + mon, false]; }
-        var num = "." + (Gregorian.info(now, Time.FORMAT_SHORT).month as Number).format("%02d") + ".";
-        var dd = day.format("%02d");
+        // "Datum zweistellig": leading zero for day and numeric month.
+        var zero = _cfg[Opt.DATE_ZERO] == 1 ? "%02d" : "%d";
+        var dd = (info.day as Number).format(zero);
+        if (f == 1) { return [mon + " ", false, dd, true]; }
+        if (f == 2) { return [dd, true, " " + mon, false]; }
+        if (f == 3) { return [wd + " ", false, dd, true]; }
+        if (f == 6) { return [wd + " ", false, dd, true, " " + mon, false]; }
+        var num = "." + (Gregorian.info(now, Time.FORMAT_SHORT).month as Number).format(zero) + ".";
         return f == 4 ? [wd + " ", false, dd, true, num, false] : [dd, true, num, false];
     }
 

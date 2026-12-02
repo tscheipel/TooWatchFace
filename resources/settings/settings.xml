@@ -474,6 +474,12 @@
             <listEntry value="1">@Strings.S_Schlank</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.hz" title="@Strings.T_hz">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.df" title="@Strings.T_df">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Aus</listEntry>
@@ -483,6 +489,12 @@
             <listEntry value="4">@Strings.S_Sa_29_11</listEntry>
             <listEntry value="5">@Strings.S_29_11</listEntry>
             <listEntry value="6">@Strings.S_Sa_29_Nov</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dz" title="@Strings.T_dz">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.dc" title="@Strings.T_dc">

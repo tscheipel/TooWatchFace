@@ -14,6 +14,9 @@ Analog-digitales Zifferblatt für die **Garmin Forerunner 970** (454 × 454 px, 
 - **Digitaluhr**: rechtsbündig, zweizeilig (Stunde über Minute), einzeilig oder aus. Schrift „Fett“ oder „Schlank“ (für Stunden und Minuten gleich). Stunden- und Minutenfarbe sind getrennt wählbar, 12/24 h folgt der Uhr.
 - **Datum** in 6 Formaten („Nov 29“, „29 Nov“, „Sa 29“, „Sa 29.11.“, „29.11.“, „Sa 29 Nov“) oder aus. Der Tag hat eine eigene Farbe, getrennt von Monat und Wochentag. Wochentag und Monat kommen in der Systemsprache der Uhr.
 - **Akkuanzeige unter dem Datum**, sobald der Akku unter eine einstellbare Schwelle fällt (10–50 %), oder immer. Ab 15 % wird sie rot.
+- **Gedrückt halten auf ein Feld** öffnet die passende Garmin-Ansicht (Puls, Body Battery, Schritte, Wetter …). Gedrückt halten außerhalb der Felder öffnet wie gewohnt das Zifferblatt-Menü.
+- **Puls live:** Im aktiven Modus wird der Puls alle 5 s gelesen; neu gezeichnet wird nur, wenn sich die Zahl ändert.
+- **Führende Null** für die Stunde („08“) und für das Datum („02.12.“) getrennt einstellbar.
 - **Statussymbole über der Digitaluhr**: Wecker gestellt, Nicht stören, Bluetooth getrennt, Benachrichtigungen. Jedes ist einzeln abschaltbar.
 - **Zifferblatt**: Stundenmarken ganz außen am Rand (abgerundete Striche mit Doppelstrich bei 12, lange Striche, Punkte, Striche + Ziffern, aus) und Minutenmarken (Striche, Punkte, aus).
 - **Zeiger**: Modern (abgerundet, mit Schatten und dunklem Leuchtkanal), Stab, Schwert oder Skelett, mit eigenen Farben. Sekundenzeiger mit Gegengewicht in Wunschfarbe oder aus.
