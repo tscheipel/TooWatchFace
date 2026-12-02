@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Single source of truth for all TooWatchFace settings.
+
+Generates from the tables below:
+  resources/strings/strings.xml        menu and Connect-app texts (German)
+  resources/properties/properties.xml  stored values with defaults
+  resources/settings/settings.xml      Garmin Connect app settings page
+  resources/drawables/drawables.xml    icon bitmaps (scaled per device)
+  source/Options.mc                    option indexes, defaults, menu tables
+
+Run after every change:  python tools/gen_options.py
+"""
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parent.parent
+
+APP_NAME = "TooWatchFace"
+
+# Colour palette shared by every colour option: (label, RGB)
+COLORS = [
+    ("Weiß", 0xFFFFFF), ("Silber", 0xC5CED6), ("Grau", 0x6E7A86),
+    ("Eisblau", 0x8DB9F5), ("Blau", 0x3D8BFF), ("Türkis", 0x4FB5A5),
+    ("Grün", 0x5CCB6A), ("Gelb", 0xF2CF4A), ("Orange", 0xFF9640),
+    ("Rot", 0xE8463C), ("Bordeaux", 0x6A1828), ("Pink", 0xEE6AAE),
+    ("Lavendel", 0xB49CDF), ("Violett", 0x8B63D6), ("Dunkelgrau", 0x2E353C),
+]
+C = {name: i for i, (name, _) in enumerate(COLORS)}
+
+# Data fields: (label, icon). The order is the metric id used in Metrics.mc.
+METRICS = [
+    ("Leer", None),
+    ("Schritte", "steps"),
+    ("Aktivkalorien", "flame"),
+    ("Gesamtkalorien", "flame"),
+    ("Herzfrequenz", "heart"),
+    ("Ruhepuls", "heart"),
+    ("Body Battery", "bodybattery"),
+    ("Stress", "stress"),
+    ("Höhe", "mountain"),
+    ("Etagen", "stairs"),
+    ("Intensitätsminuten", "intensity"),
+    ("Distanz heute", "distance"),
+    ("Uhrenakku", "battery"),
+    ("Akku-Restlaufzeit", "battery"),
+    ("Benachrichtigungen", "bell"),
+    ("Sonnenaufgang", "sunrise"),
+    ("Sonnenuntergang", "sunset"),
+    ("Nächster Sonnenstand", "sunrise"),
+    ("Temperatur", "thermo"),
+    ("Luftdruck", "pressure"),
+    ("Pulsoxymetrie", "spo2"),
+    ("Atemfrequenz", "lungs"),
+    ("Erholungszeit", "recovery"),
+    ("VO2max Laufen", "vo2"),
+    ("Laufdistanz Woche", "run"),
+    ("Raddistanz Woche", "bike"),
+    ("Kalenderwoche", "calendar"),
+    ("Nächster Termin", "calendar"),
+]
+M = {name: i for i, (name, _) in enumerate(METRICS)}
+
+# Small status icons (separate, smaller bitmaps)
+STATUS_ICONS = ["alarm", "dnd", "btoff", "bell", "battery", "sunset"]
+
+HOURS = ["%d:00" % h for h in range(24)]
+
+# Choice lists: name -> labels
+LISTS = {
+    "METRIC": [m[0] for m in METRICS],
+    "COLOR": [c[0] for c in COLORS],
+    "COLOR_OFF": ["Aus"] + [c[0] for c in COLORS],
+    "RING": ["Aus", "Erfüllungskreis", "Voller Kreis"],
+    "ONOFF": ["Aus", "Ein"],
+    "DIGITAL": ["Aus", "Zweizeilig", "Einzeilig"],
+    "DATE": ["Aus", "Nov 29", "29 Nov", "Sa 29", "Sa 29.11.", "29.11.", "Sa 29 Nov"],
+    "BATT": ["Aus", "unter 10 %", "unter 15 %", "unter 20 %", "unter 25 %",
+             "unter 30 %", "unter 50 %", "Immer"],
+    "HTICKS": ["Aus", "Striche", "Lange Striche", "Punkte", "Striche + Ziffern"],
+    "MTICKS": ["Aus", "Striche", "Punkte"],
+    "HANDS": ["Stab", "Schwert", "Skelett"],
+    "NIGHT": ["Aus", "Gedimmt", "Rot"],
+    "NFROM": ["Schlafenszeit (Uhr)"] + HOURS,
+    "NTO": ["Weckzeit (Uhr)"] + HOURS,
+    "CALGOAL": ["200 kcal", "300 kcal", "400 kcal", "500 kcal", "600 kcal",
+                "800 kcal", "1000 kcal", "1500 kcal"],
+}
+
+# Settings: (key, enum name, title, list, default, group)
+GROUPS = ["Datenfelder", "Uhrzeit & Datum", "Statussymbole", "Zifferblatt",
+          "Zeiger", "Nachtmodus"]
+OPTIONS = [
+    ("f1d", "F1_DATA", "Feld oben: Wert", "METRIC", M["Schritte"], 0),
+    ("f1r", "F1_RING", "Feld oben: Kreis", "RING", 1, 0),
+    ("f1c", "F1_COLOR", "Feld oben: Farbe", "COLOR", C["Türkis"], 0),
+    ("f2d", "F2_DATA", "Feld links: Wert", "METRIC", M["Aktivkalorien"], 0),
+    ("f2r", "F2_RING", "Feld links: Kreis", "RING", 1, 0),
+    ("f2c", "F2_COLOR", "Feld links: Farbe", "COLOR", C["Lavendel"], 0),
+    ("f3d", "F3_DATA", "Feld unten: Wert", "METRIC", M["Herzfrequenz"], 0),
+    ("f3r", "F3_RING", "Feld unten: Kreis", "RING", 0, 0),
+    ("f3c", "F3_COLOR", "Feld unten: Farbe", "COLOR", C["Lavendel"], 0),
+    ("s1d", "S1_DATA", "Klein oben: Wert", "METRIC", M["Höhe"], 0),
+    ("s1c", "S1_COLOR", "Klein oben: Farbe", "COLOR", C["Eisblau"], 0),
+    ("s2d", "S2_DATA", "Klein unten: Wert", "METRIC", M["Stress"], 0),
+    ("s2c", "S2_COLOR", "Klein unten: Farbe", "COLOR", C["Eisblau"], 0),
+    ("vc", "VALUE_COLOR", "Farbe der Werte", "COLOR", C["Eisblau"], 0),
+    ("cg", "CAL_GOAL", "Ziel Aktivkalorien", "CALGOAL", 3, 0),
+    ("dg", "DIGITAL", "Digitaluhr", "DIGITAL", 1, 1),
+    ("hc", "HOUR_COLOR", "Farbe Stunden", "COLOR", C["Türkis"], 1),
+    ("mc", "MIN_COLOR", "Farbe Minuten", "COLOR", C["Weiß"], 1),
+    ("df", "DATE_FORMAT", "Datum", "DATE", 1, 1),
+    ("dc", "DATE_COLOR", "Farbe Datum", "COLOR", C["Türkis"], 1),
+    ("bt", "BATT_LIMIT", "Akku unter Datum", "BATT", 3, 1),
+    ("al", "SHOW_ALARM", "Wecker", "ONOFF", 1, 2),
+    ("dn", "SHOW_DND", "Nicht stören", "ONOFF", 1, 2),
+    ("bl", "SHOW_BT", "Bluetooth getrennt", "ONOFF", 1, 2),
+    ("nt", "SHOW_NOTIFY", "Benachrichtigungen", "ONOFF", 0, 2),
+    ("sc", "STATUS_COLOR", "Farbe Symbole", "COLOR", C["Silber"], 2),
+    ("ht", "HOUR_TICKS", "Stundenmarken", "HTICKS", 1, 3),
+    ("hk", "HOUR_TICK_COLOR", "Farbe Stundenmarken", "COLOR", C["Eisblau"], 3),
+    ("mt", "MIN_TICKS", "Minutenmarken", "MTICKS", 1, 3),
+    ("mk", "MIN_TICK_COLOR", "Farbe Minutenmarken", "COLOR", C["Grau"], 3),
+    ("bz", "BEZEL", "Lünettenring", "COLOR_OFF", C["Bordeaux"] + 1, 3),
+    ("hs", "HAND_STYLE", "Zeigerstil", "HANDS", 0, 4),
+    ("hh", "HOUR_HAND", "Farbe Stundenzeiger", "COLOR", C["Silber"], 4),
+    ("mh", "MIN_HAND", "Farbe Minutenzeiger", "COLOR", C["Weiß"], 4),
+    ("sh", "SEC_HAND", "Sekundenzeiger", "COLOR_OFF", C["Rot"] + 1, 4),
+    ("nm", "NIGHT_MODE", "Nachtmodus", "NIGHT", 0, 5),
+    ("nf", "NIGHT_FROM", "Nacht ab", "NFROM", 0, 5),
+    ("nu", "NIGHT_TO", "Nacht bis", "NTO", 0, 5),
+]
+
+LIST_NAMES = list(LISTS)
+
+
+def sid(text):
+    """Stable string-resource id for a label."""
+    out = []
+    for ch in text:
+        out.append(ch if ch.isascii() and ch.isalnum() else "_")
+    return "S_" + "".join(out).strip("_")
+
+
+def all_labels():
+    seen = {}
+    for name in LIST_NAMES:
+        for label in LISTS[name]:
+            seen.setdefault(sid(label), label)
+    return seen
+
+
+def write(rel, text):
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    print("wrote", rel)
+
+
+def gen_strings():
+    lines = ['<strings>', '    <string id="AppName">%s</string>' % APP_NAME]
+    for i, g in enumerate(GROUPS):
+        lines.append('    <string id="G%d">%s</string>' % (i, escape(g)))
+    for key, _, title, *_ in OPTIONS:
+        lines.append('    <string id="T_%s">%s</string>' % (key, escape(title)))
+    for ident, label in all_labels().items():
+        lines.append('    <string id="%s">%s</string>' % (ident, escape(label)))
+    lines.append('</strings>\n')
+    write("resources/strings/strings.xml", "\n".join(lines))
+
+
+def gen_properties():
+    lines = ['<properties>']
+    for key, _, _, lst, default, _ in OPTIONS:
+        assert 0 <= default < len(LISTS[lst]), key
+        lines.append('    <property id="%s" type="number">%d</property>' % (key, default))
+    lines.append('</properties>\n')
+    write("resources/properties/properties.xml", "\n".join(lines))
+
+
+def gen_settings():
+    lines = ['<settings>']
+    for key, _, _, lst, _, _ in OPTIONS:
+        lines.append('    <setting propertyKey="@Properties.%s" title="@Strings.T_%s">' % (key, key))
+        lines.append('        <settingConfig type="list">')
+        for value, label in enumerate(LISTS[lst]):
+            lines.append('            <listEntry value="%d">@Strings.%s</listEntry>' % (value, sid(label)))
+        lines.append('        </settingConfig>')
+        lines.append('    </setting>')
+    lines.append('</settings>\n')
+    write("resources/settings/settings.xml", "\n".join(lines))
+
+
+def gen_drawables():
+    icons = sorted({m[1] for m in METRICS if m[1]})
+    lines = ['<drawables>',
+             '    <bitmap id="LauncherIcon" filename="launcher.svg"/>',
+             '    <!-- Data icons: 7.5 % of the screen width (34 px on 454 px). -->']
+    for name in icons:
+        lines.append('    <bitmap id="I_%s" filename="icons/%s.svg" scaleX="7.5%%" scaleY="7.5%%" automaticPalette="false"/>' % (name, name))
+    lines.append('    <!-- Status icons: 5 % of the screen width (23 px on 454 px). -->')
+    for name in STATUS_ICONS:
+        lines.append('    <bitmap id="S_%s" filename="icons/%s.svg" scaleX="5%%" scaleY="5%%" automaticPalette="false"/>' % (name, name))
+    lines.append('</drawables>\n')
+    write("resources/drawables/drawables.xml", "\n".join(lines))
+
+
+def gen_monkeyc():
+    o = []
+    o.append("// GENERATED by tools/gen_options.py - edit the tables there, not this file.")
+    o.append("import Toybox.Lang;")
+    o.append("import Toybox.Application.Properties;")
+    o.append("")
+    o.append("module Opt {")
+    o.append("    enum {")
+    for i, opt in enumerate(OPTIONS):
+        o.append("        %s = %d," % (opt[1], i))
+    o.append("        COUNT = %d" % len(OPTIONS))
+    o.append("    }")
+    o.append("")
+    o.append("    const KEYS = [%s];" % ", ".join('"%s"' % opt[0] for opt in OPTIONS))
+    o.append("    const DEFAULTS = [%s];" % ", ".join(str(opt[4]) for opt in OPTIONS))
+    o.append("    // Index into list() per option, and the number of choices per list.")
+    o.append("    const LIST = [%s];" % ", ".join(str(LIST_NAMES.index(opt[3])) for opt in OPTIONS))
+    o.append("    const SIZES = [%s];" % ", ".join(str(len(LISTS[n])) for n in LIST_NAMES))
+    o.append("    const COLORS = [%s];" % ", ".join("0x%06X" % c[1] for c in COLORS))
+    o.append("    const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];")
+    o.append("    const CAL_GOALS = [200, 300, 400, 500, 600, 800, 1000, 1500];")
+    o.append("")
+    o.append("    function read(i as Number) as Number {")
+    o.append("        var v = Properties.getValue(KEYS[i]);")
+    o.append("        if (v instanceof Number && v >= 0 && v < SIZES[LIST[i]]) { return v; }")
+    o.append("        return DEFAULTS[i];")
+    o.append("    }")
+    o.append("")
+    o.append("    // Icon bitmap per metric id (null = no icon).")
+    o.append("    function icon(metric as Number) as ResourceId or Null {")
+    o.append("        return [%s][metric];" % ", ".join(
+        "Rez.Drawables.I_%s" % m[1] if m[1] else "null" for m in METRICS))
+    o.append("    }")
+    o.append("")
+    o.append("    // ---- on-device menu tables (only loaded while the menu is open) ----")
+    o.append("    function groupTitles() as Array<ResourceId> {")
+    o.append("        return [%s];" % ", ".join("Rez.Strings.G%d" % i for i in range(len(GROUPS))))
+    o.append("    }")
+    o.append("")
+    o.append("    function groupItems(g as Number) as Array<Number> {")
+    o.append("        return [")
+    for gi in range(len(GROUPS)):
+        o.append("            [%s]," % ", ".join(opt[1] for opt in OPTIONS if opt[5] == gi))
+    o.append("        ][g];")
+    o.append("    }")
+    o.append("")
+    o.append("    function title(i as Number) as ResourceId {")
+    o.append("        return [%s][i];" % ", ".join("Rez.Strings.T_%s" % opt[0] for opt in OPTIONS))
+    o.append("    }")
+    o.append("")
+    o.append("    function choices(i as Number) as Array<ResourceId> {")
+    o.append("        var l = LIST[i];")
+    for li, name in enumerate(LIST_NAMES):
+        ids = ", ".join("Rez.Strings.%s" % sid(lbl) for lbl in LISTS[name])
+        o.append("        if (l == %d) { return [%s]; }" % (li, ids))
+    o.append("        return [];")
+    o.append("    }")
+    o.append("}")
+    o.append("")
+    write("source/Options.mc", "\n".join(o))
+
+
+if __name__ == "__main__":
+    gen_strings()
+    gen_properties()
+    gen_settings()
+    gen_drawables()
+    gen_monkeyc()

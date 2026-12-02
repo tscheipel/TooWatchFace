@@ -1,0 +1,9 @@
+<properties>
+    <property id="palette" type="number">0</property>
+    <property id="topSlot" type="number">0</property>
+    <property id="leftSlot" type="number">1</property>
+    <property id="bottomSlot" type="number">2</property>
+    <property id="seconds" type="number">1</property>
+    <property id="hands" type="number">0</property>
+    <property id="digital" type="number">1</property>
+</properties>

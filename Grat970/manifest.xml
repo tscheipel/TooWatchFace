@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<iq:manifest xmlns:iq="http://www.garmin.com/xml/connectiq" version="3">
+  <iq:application entry="GratApp" id="07c9457a53fe431fbce19f8f2f28b214" name="@Strings.AppName" launcherIcon="@Drawables.LauncherIcon" minApiLevel="4.3.0" type="watchface" version="1.0.0">
+    <iq:products><iq:product id="fr970"/></iq:products>
+    <iq:permissions><iq:uses-permission id="SensorHistory"/></iq:permissions>
+    <iq:languages><iq:language>deu</iq:language><iq:language>eng</iq:language></iq:languages>
+    <iq:barrels/>
+  </iq:application>
+</iq:manifest>

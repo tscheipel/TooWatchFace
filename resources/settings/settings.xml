@@ -1,0 +1,643 @@
+<settings>
+    <setting propertyKey="@Properties.f1d" title="@Strings.T_f1d">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Leer</listEntry>
+            <listEntry value="1">@Strings.S_Schritte</listEntry>
+            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="7">@Strings.S_Stress</listEntry>
+            <listEntry value="8">@Strings.S_H_he</listEntry>
+            <listEntry value="9">@Strings.S_Etagen</listEntry>
+            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="18">@Strings.S_Temperatur</listEntry>
+            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f1r" title="@Strings.T_f1r">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Erf_llungskreis</listEntry>
+            <listEntry value="2">@Strings.S_Voller_Kreis</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f1c" title="@Strings.T_f1c">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f2d" title="@Strings.T_f2d">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Leer</listEntry>
+            <listEntry value="1">@Strings.S_Schritte</listEntry>
+            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="7">@Strings.S_Stress</listEntry>
+            <listEntry value="8">@Strings.S_H_he</listEntry>
+            <listEntry value="9">@Strings.S_Etagen</listEntry>
+            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="18">@Strings.S_Temperatur</listEntry>
+            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f2r" title="@Strings.T_f2r">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Erf_llungskreis</listEntry>
+            <listEntry value="2">@Strings.S_Voller_Kreis</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f2c" title="@Strings.T_f2c">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f3d" title="@Strings.T_f3d">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Leer</listEntry>
+            <listEntry value="1">@Strings.S_Schritte</listEntry>
+            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="7">@Strings.S_Stress</listEntry>
+            <listEntry value="8">@Strings.S_H_he</listEntry>
+            <listEntry value="9">@Strings.S_Etagen</listEntry>
+            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="18">@Strings.S_Temperatur</listEntry>
+            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f3r" title="@Strings.T_f3r">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Erf_llungskreis</listEntry>
+            <listEntry value="2">@Strings.S_Voller_Kreis</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.f3c" title="@Strings.T_f3c">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.s1d" title="@Strings.T_s1d">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Leer</listEntry>
+            <listEntry value="1">@Strings.S_Schritte</listEntry>
+            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="7">@Strings.S_Stress</listEntry>
+            <listEntry value="8">@Strings.S_H_he</listEntry>
+            <listEntry value="9">@Strings.S_Etagen</listEntry>
+            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="18">@Strings.S_Temperatur</listEntry>
+            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.s1c" title="@Strings.T_s1c">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.s2d" title="@Strings.T_s2d">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Leer</listEntry>
+            <listEntry value="1">@Strings.S_Schritte</listEntry>
+            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="7">@Strings.S_Stress</listEntry>
+            <listEntry value="8">@Strings.S_H_he</listEntry>
+            <listEntry value="9">@Strings.S_Etagen</listEntry>
+            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="18">@Strings.S_Temperatur</listEntry>
+            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.s2c" title="@Strings.T_s2c">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.vc" title="@Strings.T_vc">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.cg" title="@Strings.T_cg">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_200_kcal</listEntry>
+            <listEntry value="1">@Strings.S_300_kcal</listEntry>
+            <listEntry value="2">@Strings.S_400_kcal</listEntry>
+            <listEntry value="3">@Strings.S_500_kcal</listEntry>
+            <listEntry value="4">@Strings.S_600_kcal</listEntry>
+            <listEntry value="5">@Strings.S_800_kcal</listEntry>
+            <listEntry value="6">@Strings.S_1000_kcal</listEntry>
+            <listEntry value="7">@Strings.S_1500_kcal</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dg" title="@Strings.T_dg">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Zweizeilig</listEntry>
+            <listEntry value="2">@Strings.S_Einzeilig</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.hc" title="@Strings.T_hc">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.mc" title="@Strings.T_mc">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.df" title="@Strings.T_df">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Nov_29</listEntry>
+            <listEntry value="2">@Strings.S_29_Nov</listEntry>
+            <listEntry value="3">@Strings.S_Sa_29</listEntry>
+            <listEntry value="4">@Strings.S_Sa_29_11</listEntry>
+            <listEntry value="5">@Strings.S_29_11</listEntry>
+            <listEntry value="6">@Strings.S_Sa_29_Nov</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dc" title="@Strings.T_dc">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.bt" title="@Strings.T_bt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_unter_10</listEntry>
+            <listEntry value="2">@Strings.S_unter_15</listEntry>
+            <listEntry value="3">@Strings.S_unter_20</listEntry>
+            <listEntry value="4">@Strings.S_unter_25</listEntry>
+            <listEntry value="5">@Strings.S_unter_30</listEntry>
+            <listEntry value="6">@Strings.S_unter_50</listEntry>
+            <listEntry value="7">@Strings.S_Immer</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.al" title="@Strings.T_al">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dn" title="@Strings.T_dn">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.bl" title="@Strings.T_bl">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nt" title="@Strings.T_nt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.sc" title="@Strings.T_sc">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ht" title="@Strings.T_ht">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Striche</listEntry>
+            <listEntry value="2">@Strings.S_Lange_Striche</listEntry>
+            <listEntry value="3">@Strings.S_Punkte</listEntry>
+            <listEntry value="4">@Strings.S_Striche___Ziffern</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.hk" title="@Strings.T_hk">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.mt" title="@Strings.T_mt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Striche</listEntry>
+            <listEntry value="2">@Strings.S_Punkte</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.mk" title="@Strings.T_mk">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.bz" title="@Strings.T_bz">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Wei</listEntry>
+            <listEntry value="2">@Strings.S_Silber</listEntry>
+            <listEntry value="3">@Strings.S_Grau</listEntry>
+            <listEntry value="4">@Strings.S_Eisblau</listEntry>
+            <listEntry value="5">@Strings.S_Blau</listEntry>
+            <listEntry value="6">@Strings.S_T_rkis</listEntry>
+            <listEntry value="7">@Strings.S_Gr_n</listEntry>
+            <listEntry value="8">@Strings.S_Gelb</listEntry>
+            <listEntry value="9">@Strings.S_Orange</listEntry>
+            <listEntry value="10">@Strings.S_Rot</listEntry>
+            <listEntry value="11">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="12">@Strings.S_Pink</listEntry>
+            <listEntry value="13">@Strings.S_Lavendel</listEntry>
+            <listEntry value="14">@Strings.S_Violett</listEntry>
+            <listEntry value="15">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.hs" title="@Strings.T_hs">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Stab</listEntry>
+            <listEntry value="1">@Strings.S_Schwert</listEntry>
+            <listEntry value="2">@Strings.S_Skelett</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.hh" title="@Strings.T_hh">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.mh" title="@Strings.T_mh">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.sh" title="@Strings.T_sh">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Wei</listEntry>
+            <listEntry value="2">@Strings.S_Silber</listEntry>
+            <listEntry value="3">@Strings.S_Grau</listEntry>
+            <listEntry value="4">@Strings.S_Eisblau</listEntry>
+            <listEntry value="5">@Strings.S_Blau</listEntry>
+            <listEntry value="6">@Strings.S_T_rkis</listEntry>
+            <listEntry value="7">@Strings.S_Gr_n</listEntry>
+            <listEntry value="8">@Strings.S_Gelb</listEntry>
+            <listEntry value="9">@Strings.S_Orange</listEntry>
+            <listEntry value="10">@Strings.S_Rot</listEntry>
+            <listEntry value="11">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="12">@Strings.S_Pink</listEntry>
+            <listEntry value="13">@Strings.S_Lavendel</listEntry>
+            <listEntry value="14">@Strings.S_Violett</listEntry>
+            <listEntry value="15">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nm" title="@Strings.T_nm">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Gedimmt</listEntry>
+            <listEntry value="2">@Strings.S_Rot</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nf" title="@Strings.T_nf">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Schlafenszeit__Uhr</listEntry>
+            <listEntry value="1">@Strings.S_0_00</listEntry>
+            <listEntry value="2">@Strings.S_1_00</listEntry>
+            <listEntry value="3">@Strings.S_2_00</listEntry>
+            <listEntry value="4">@Strings.S_3_00</listEntry>
+            <listEntry value="5">@Strings.S_4_00</listEntry>
+            <listEntry value="6">@Strings.S_5_00</listEntry>
+            <listEntry value="7">@Strings.S_6_00</listEntry>
+            <listEntry value="8">@Strings.S_7_00</listEntry>
+            <listEntry value="9">@Strings.S_8_00</listEntry>
+            <listEntry value="10">@Strings.S_9_00</listEntry>
+            <listEntry value="11">@Strings.S_10_00</listEntry>
+            <listEntry value="12">@Strings.S_11_00</listEntry>
+            <listEntry value="13">@Strings.S_12_00</listEntry>
+            <listEntry value="14">@Strings.S_13_00</listEntry>
+            <listEntry value="15">@Strings.S_14_00</listEntry>
+            <listEntry value="16">@Strings.S_15_00</listEntry>
+            <listEntry value="17">@Strings.S_16_00</listEntry>
+            <listEntry value="18">@Strings.S_17_00</listEntry>
+            <listEntry value="19">@Strings.S_18_00</listEntry>
+            <listEntry value="20">@Strings.S_19_00</listEntry>
+            <listEntry value="21">@Strings.S_20_00</listEntry>
+            <listEntry value="22">@Strings.S_21_00</listEntry>
+            <listEntry value="23">@Strings.S_22_00</listEntry>
+            <listEntry value="24">@Strings.S_23_00</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.nu" title="@Strings.T_nu">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Weckzeit__Uhr</listEntry>
+            <listEntry value="1">@Strings.S_0_00</listEntry>
+            <listEntry value="2">@Strings.S_1_00</listEntry>
+            <listEntry value="3">@Strings.S_2_00</listEntry>
+            <listEntry value="4">@Strings.S_3_00</listEntry>
+            <listEntry value="5">@Strings.S_4_00</listEntry>
+            <listEntry value="6">@Strings.S_5_00</listEntry>
+            <listEntry value="7">@Strings.S_6_00</listEntry>
+            <listEntry value="8">@Strings.S_7_00</listEntry>
+            <listEntry value="9">@Strings.S_8_00</listEntry>
+            <listEntry value="10">@Strings.S_9_00</listEntry>
+            <listEntry value="11">@Strings.S_10_00</listEntry>
+            <listEntry value="12">@Strings.S_11_00</listEntry>
+            <listEntry value="13">@Strings.S_12_00</listEntry>
+            <listEntry value="14">@Strings.S_13_00</listEntry>
+            <listEntry value="15">@Strings.S_14_00</listEntry>
+            <listEntry value="16">@Strings.S_15_00</listEntry>
+            <listEntry value="17">@Strings.S_16_00</listEntry>
+            <listEntry value="18">@Strings.S_17_00</listEntry>
+            <listEntry value="19">@Strings.S_18_00</listEntry>
+            <listEntry value="20">@Strings.S_19_00</listEntry>
+            <listEntry value="21">@Strings.S_20_00</listEntry>
+            <listEntry value="22">@Strings.S_21_00</listEntry>
+            <listEntry value="23">@Strings.S_22_00</listEntry>
+            <listEntry value="24">@Strings.S_23_00</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
