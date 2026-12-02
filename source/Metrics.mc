@@ -11,115 +11,102 @@ import Toybox.UserProfile;
 // minute while the watch is awake and then read() only for the fields that
 // are on screen, so nothing is polled that is not displayed.
 //
-// Metric ids follow METRICS in tools/gen_options.py.
+// Metric ids are the Met.* constants generated from METRICS in
+// tools/gen_options.py.
 class Metrics {
-    var calGoal as Number = 500;
     var sunsetNext as Boolean = false;   // set by read() for the sun fields
 
     private var _info as ActivityMonitor.Info or Null;
     private var _ds as System.DeviceSettings or Null;
-    private var _bmr as Float = 0.0;     // resting kcal per day
-    private var _maxHr as Number = 190;
 
     function initialize() {}
-
-    // Values derived from the user profile; refreshed on settings changes.
-    function loadProfile(p as UserProfile.Profile) as Void {
-        var w = p.weight;
-        var h = p.height;
-        var born = p.birthYear;
-        if (w != null && h != null && born != null) {
-            var age = Gregorian.info(Time.now(), Time.FORMAT_SHORT).year - born;
-            // Mifflin-St Jeor resting metabolic rate
-            _bmr = 10.0 * w / 1000.0 + 6.25 * h - 5.0 * age +
-                   (p.gender == UserProfile.GENDER_FEMALE ? -161 : 5);
-        }
-        var zones = UserProfile.getHeartRateZones(UserProfile.HR_ZONE_SPORT_GENERIC);
-        if (zones != null && zones.size() > 0) {
-            _maxHr = zones[zones.size() - 1];
-        }
-    }
 
     function begin() as Void {
         _info = null;
         _ds = System.getDeviceSettings();
     }
 
-    // Returns [text, fraction of goal 0..1 or null].
+    // Returns [text, fraction of goal 0..1 or null] and, for the race
+    // predictions, a third element with the distance tag ("5K", "10K", ...).
     function read(m as Number) as Array {
         var v = null;
         var f = null;
         var unit = "";
-        if (m == 1) {
+        if (m == Met.STEPS) {
             var i = act();
             v = i.steps;
             f = part(v, i.stepGoal);
             if (v != null && v >= 100000) { return [(v / 1000) + "k", f]; }
-        } else if (m == 2 || m == 3) {
+        } else if (m == Met.TOTAL_CAL) {
             v = act().calories;
-            if (m == 2 && v != null) {
-                var t = System.getClockTime();
-                v = v - (_bmr * (t.hour * 60 + t.min) / 1440.0).toNumber();
-                if (v < 0) { v = 0; }
-                f = part(v, calGoal);
-            }
-        } else if (m == 4) {
+        } else if (m == Met.HEART_RATE) {
             v = comp(Complications.COMPLICATION_TYPE_HEART_RATE);
             if (v == null) {
                 var a = Activity.getActivityInfo();
                 if (a != null) { v = a.currentHeartRate; }
             }
-            if (v != null) { f = part(v - 40, _maxHr - 40); }
-        } else if (m == 5) {
+        } else if (m == Met.RESTING_HR) {
             var p = UserProfile.getProfile();
             v = (p has :averageRestingHeartRate) ? p.averageRestingHeartRate : null;
             if (v == null) { v = p.restingHeartRate; }
-        } else if (m == 6) {
+        } else if (m == Met.SLEEP_SCORE) {
+            if (Complications has :COMPLICATION_TYPE_SLEEP_SCORE) {
+                v = comp(Complications.COMPLICATION_TYPE_SLEEP_SCORE);
+            }
+            f = part(v, 100);
+        } else if (m == Met.BODY_BATTERY) {
             v = comp(Complications.COMPLICATION_TYPE_BODY_BATTERY);
             f = part(v, 100);
-        } else if (m == 7) {
+        } else if (m == Met.STRESS) {
             v = comp(Complications.COMPLICATION_TYPE_STRESS);
             if (v == null) {
                 var i = act();
                 if (i has :stressScore) { v = i.stressScore; }
             }
             f = part(v, 100);
-        } else if (m == 8) {
+        } else if (m == Met.ALTITUDE) {
             v = comp(Complications.COMPLICATION_TYPE_ALTITUDE);
             unit = "m";
             if (v != null && _ds.elevationUnits == System.UNIT_STATUTE) {
                 v = v * 3.28084;
                 unit = "ft";
             }
-        } else if (m == 9) {
+        } else if (m == Met.ASCENT) {
+            v = act().metersClimbed;
+            unit = "m";
+            if (v != null && _ds.elevationUnits == System.UNIT_STATUTE) {
+                v = v * 3.28084;
+                unit = "ft";
+            }
+        } else if (m == Met.FLOORS) {
             var i = act();
             v = i.floorsClimbed;
             f = part(v, i.floorsClimbedGoal);
-        } else if (m == 10) {
+        } else if (m == Met.INTENSITY) {
             var i = act();
             var a = i.activeMinutesWeek;
             if (a != null) { v = a.total; }
             f = part(v, i.activeMinutesWeekGoal);
-        } else if (m == 11) {
+        } else if (m == Met.DISTANCE) {
             v = act().distance;
             if (v != null) { return [dist(v / 100.0), null]; }
-        } else if (m == 12) {
+        } else if (m == Met.BATTERY) {
             v = System.getSystemStats().battery;
             f = part(v, 100);
             unit = "%";
-        } else if (m == 13) {
+        } else if (m == Met.BATTERY_DAYS) {
             var s = System.getSystemStats();
             if (s has :batteryInDays) { v = s.batteryInDays; }
             unit = "d";
-        } else if (m == 14) {
+        } else if (m == Met.NOTIFICATIONS) {
             v = _ds.notificationCount;
-        } else if (m >= 15 && m <= 17) {
+        } else if (m == Met.SUNRISE || m == Met.SUNSET || m == Met.NEXT_SUN) {
             return sun(m);
-        } else if (m == 18) {
+        } else if (m == Met.TEMPERATURE) {
             v = comp(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
             if (v != null && _ds.temperatureUnits == System.UNIT_STATUTE) { v = v * 1.8 + 32; }
             unit = "°";
-        } else if (m == 19) {
+        } else if (m == Met.PRESSURE) {
             v = comp(Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE);
             if (v == null) {
                 var a = Activity.getActivityInfo();
@@ -130,29 +117,42 @@ class Metrics {
                 v = v.toFloat();
                 if (v > 20000) { v = v / 100; } else if (v > 2000) { v = v / 10; } else if (v < 200) { v = v * 10; }
             }
-        } else if (m == 20) {
+        } else if (m == Met.SPO2) {
             v = comp(Complications.COMPLICATION_TYPE_PULSE_OX);
             f = part(v, 100);
             unit = "%";
-        } else if (m == 21) {
+        } else if (m == Met.RESPIRATION) {
             v = comp(Complications.COMPLICATION_TYPE_RESPIRATION_RATE);
             if (v == null) {
                 var i = act();
                 if (i has :respirationRate) { v = i.respirationRate; }
             }
-        } else if (m == 22) {
+        } else if (m == Met.RECOVERY) {
             v = comp(Complications.COMPLICATION_TYPE_RECOVERY_TIME);
             if (v != null) { v = (v + 59) / 60; }
             unit = "h";
-        } else if (m == 23) {
+        } else if (m == Met.VO2MAX) {
             v = comp(Complications.COMPLICATION_TYPE_VO2MAX_RUN);
-        } else if (m == 24 || m == 25) {
-            v = comp(m == 24 ? Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE
-                             : Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE);
+        } else if (m == Met.VO2MAX_BIKE) {
+            v = comp(Complications.COMPLICATION_TYPE_VO2MAX_BIKE);
+        } else if (m == Met.TRAINING_STATUS) {
+            v = comp(Complications.COMPLICATION_TYPE_TRAINING_STATUS);
+            if (!(v instanceof String)) { v = null; }
+        } else if (m >= Met.RACE_5K && m <= Met.RACE_FULL) {
+            v = comp([Complications.COMPLICATION_TYPE_RACE_PREDICTOR_5K,
+                      Complications.COMPLICATION_TYPE_RACE_PREDICTOR_10K,
+                      Complications.COMPLICATION_TYPE_RACE_PREDICTOR_HALF_MARATHON,
+                      Complications.COMPLICATION_TYPE_RACE_PREDICTOR_MARATHON][m - Met.RACE_5K]);
+            var tag = ["5K", "10K", "HM", "M"][m - Met.RACE_5K];
+            if (v == null) { return ["--", null, tag]; }
+            return [duration(v.toNumber()), null, tag];
+        } else if (m == Met.RUN_WEEK || m == Met.BIKE_WEEK) {
+            v = comp(m == Met.RUN_WEEK ? Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE
+                                       : Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE);
             if (v != null) { return [dist(v), null]; }
-        } else if (m == 26) {
+        } else if (m == Met.WEEK_NUMBER) {
             v = isoWeek();
-        } else if (m == 27) {
+        } else if (m == Met.NEXT_EVENT) {
             v = comp(Complications.COMPLICATION_TYPE_CALENDAR_EVENTS);
             if (!(v instanceof String)) { v = null; }
         }
@@ -182,6 +182,14 @@ class Metrics {
         return f < 0 ? 0.0 : (f > 1 ? 1.0 : f);
     }
 
+    // Race time: h:mm:ss from one hour on, otherwise m:ss.
+    private function duration(sec as Number) as String {
+        var h = sec / 3600;
+        var mm = (sec % 3600) / 60;
+        var ss = (sec % 60).format("%02d");
+        return h > 0 ? h + ":" + mm.format("%02d") + ":" + ss : mm + ":" + ss;
+    }
+
     // Kilometres or miles, one decimal below 100.
     private function dist(meters as Float) as String {
         var d = meters / (_ds.distanceUnits == System.UNIT_STATUTE ? 1609.344 : 1000.0);
@@ -191,8 +199,8 @@ class Metrics {
     private function sun(m as Number) as Array {
         var rise = comp(Complications.COMPLICATION_TYPE_SUNRISE);
         var set = comp(Complications.COMPLICATION_TYPE_SUNSET);
-        var useSet = (m == 16);
-        if (m == 17 && rise != null && set != null) {
+        var useSet = (m == Met.SUNSET);
+        if (m == Met.NEXT_SUN && rise != null && set != null) {
             var t = System.getClockTime();
             var now = t.hour * 3600 + t.min * 60;
             useSet = now >= rise && now < set;

@@ -12,18 +12,30 @@ import Toybox.WatchUi;
 //  * Awake: everything except the second hand is drawn into one buffered
 //    bitmap once per minute (or after a wake-up / settings change). The
 //    remaining seconds only copy that bitmap and add the second hand.
+//    Gradients, shadows and rounded shapes therefore cost nothing per second.
 //  * Always-on: a separate minimal path (12 marks, thin hands, pixel shift),
 //    no sensor or complication reads at all.
 //
-// Coordinates use the Forerunner 970 grid (454 x 454 px) and are scaled with
-// _s, so the simulator can also preview the face on other round watches.
+// Coordinates use the Forerunner 970 grid (454 x 454 px, centre 227) and are
+// scaled with _s, so the simulator can also preview other round watches.
 class Face extends WatchUi.WatchFace {
-    // Main fields: centre. Small fields: icon centre (value sits below).
-    private const MAIN = [[214, 122], [118, 240], [232, 330]];
-    private const SMALL = [[112, 116], [138, 324]];
+    // Main fields sit on the axes, halfway between centre and edge:
+    // top, left, bottom. Small fields share the left column, mirrored
+    // above and below the horizontal axis (block centre = icon + value).
+    private const MAIN = [[227, 114], [114, 227], [227, 340]];
+    private const SMALL = [[114, 127], [114, 327]];
     private const RING_R = 58;
-    private const DIGITAL_X = 330;
+    private const TIME_RIGHT = 382;   // right edge of the digital time column
     private const AOD_SHIFT = [[0, 0], [3, 0], [0, 3], [-3, 0], [0, -3]];
+    // Half circle in 30 degree steps (cos / sin), used for round bar ends.
+    private const CAP_C = [0.0, 0.5, 0.866, 1.0, 0.866, 0.5, 0.0];
+    private const CAP_S = [-1.0, -0.866, -0.5, 0.0, 0.5, 0.866, 1.0];
+    // Vertical rhythm of the time column (reference px).
+    private const HOUR_Y = 186;
+    private const MIN_Y = 243;
+    private const DATE_Y = 287;
+    private const BATT_GAP = 29;
+    private const STATUS_Y = 140;
 
     private var _s as Float = 1.0;
     private var _size as Number = 454;
@@ -59,14 +71,17 @@ class Face extends WatchUi.WatchFace {
         _c = _size / 2;
         _s = _size / 454.0;
         _fonts = [
-            font(40, Graphics.FONT_MEDIUM),        // 0 main value
-            font(30, Graphics.FONT_SMALL),         // 1 small value
-            font(70, Graphics.FONT_NUMBER_MEDIUM), // 2 digital, two lines
-            font(29, Graphics.FONT_SMALL),         // 3 date, numerals
-            font(24, Graphics.FONT_TINY),          // 4 battery percent
-            font(56, Graphics.FONT_NUMBER_MILD),   // 5 digital, one line
-            font(33, Graphics.FONT_SMALL),         // 6 main value, long text
-            font(26, Graphics.FONT_TINY)           // 7 main value, very long text
+            font(40, true, Graphics.FONT_MEDIUM),         // 0 main value
+            font(30, true, Graphics.FONT_SMALL),          // 1 small value
+            font(76, true, Graphics.FONT_NUMBER_MEDIUM),  // 2 digital hours, two lines
+            font(29, true, Graphics.FONT_SMALL),          // 3 date, numerals
+            font(24, true, Graphics.FONT_TINY),           // 4 battery percent
+            font(60, true, Graphics.FONT_NUMBER_MILD),    // 5 digital, one line
+            font(33, true, Graphics.FONT_SMALL),          // 6 main value, long text
+            font(26, true, Graphics.FONT_TINY),           // 7 main value, very long text
+            font(76, false, Graphics.FONT_NUMBER_MEDIUM), // 8 digital, two lines, slim
+            font(60, false, Graphics.FONT_NUMBER_MILD),   // 9 digital, one line, slim
+            font(21, true, Graphics.FONT_XTINY)           // 10 long text (training status)
         ];
         _buf = null;
         _stamp = -1;
@@ -85,8 +100,6 @@ class Face extends WatchUi.WatchFace {
         }
 
         var p = UserProfile.getProfile();
-        _metrics.calGoal = Opt.CAL_GOALS[_cfg[Opt.CAL_GOAL]];
-        _metrics.loadProfile(p);
         var nf = _cfg[Opt.NIGHT_FROM];
         var nt = _cfg[Opt.NIGHT_TO];
         _nightFrom = nf > 0 ? (nf - 1) * 60 : minutes(p.sleepTime);
@@ -147,35 +160,39 @@ class Face extends WatchUi.WatchFace {
 
     // ------------------------------------------------------------ dial
 
+    // Hour marks run to the very edge of the display; minute marks are short
+    // and dim between them.
     private function dial(dc as Graphics.Dc) as Void {
-        var bezel = _cfg[Opt.BEZEL];
-        if (bezel > 0) {
-            pen(dc, col(bezel - 1), 3);
-            dc.drawCircle(_c, _c, sc(213));
-        }
         var ht = _cfg[Opt.HOUR_TICKS];
         var mt = _cfg[Opt.MIN_TICKS];
         var hc = col(_cfg[Opt.HOUR_TICK_COLOR]);
         var mc = col(_cfg[Opt.MIN_TICK_COLOR]);
         for (var k = 0; k < 60; k++) {
+            var vx = _sin[k];
+            var vy = -(_cos[k] as Float);
             if (k % 5 == 0) {
                 if (ht == 0) { continue; }
+                dc.setColor(hc, Graphics.COLOR_TRANSPARENT);
                 if (ht == 4 && k % 15 == 0) {
-                    text(dc, px(k, 184, true), px(k, 184, false), _fonts[3],
+                    text(dc, px(k, 198, true), px(k, 198, false), _fonts[3],
                          ["12", "3", "6", "9"][k / 15], hc);
                 } else if (ht == 3) {
-                    dc.setColor(hc, Graphics.COLOR_TRANSPARENT);
-                    dc.fillCircle(px(k, 200, true), px(k, 200, false), sc(5));
+                    dc.fillCircle(px(k, 217, true), px(k, 217, false), sc(6));
                 } else {
-                    pen(dc, hc, 5);
-                    radial(dc, k, ht == 2 ? 172 : 190, 208);
+                    var from = ht == 2 ? 186 : 203;
+                    if (k == 0) {
+                        bar(dc, vx, vy, from, 230, -5.5, 2.5, true);
+                        bar(dc, vx, vy, from, 230, 5.5, 2.5, true);
+                    } else {
+                        bar(dc, vx, vy, from, 230, 0, 3.2, true);
+                    }
                 }
             } else if (mt == 1) {
                 pen(dc, mc, 2);
-                radial(dc, k, 218, 226);
+                radial(dc, k, 217, 226);
             } else if (mt == 2) {
                 dc.setColor(mc, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(px(k, 222, true), px(k, 222, false), sc(2));
+                dc.fillCircle(px(k, 221, true), px(k, 221, false), sc(2));
             }
         }
     }
@@ -192,31 +209,50 @@ class Face extends WatchUi.WatchFace {
         var r = sc(RING_R);
         var d = _metrics.read(m);
 
-        if (ring > 0) {
+        if (_cfg[Opt.FIELD_BG] == 1) {
+            dc.setColor(shade(fc, 13), Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x, y, r - sc(3));
+        }
+        if (ring > 0 && m != Met.HEART_RATE) {
             var f = d[1];
-            if (ring == 1 && f != null && f < 0.995) {
-                pen(dc, shade(fc, 30), 5);
-                dc.drawCircle(x, y, r);
-                if (f > 0.005) {
-                    pen(dc, fc, 5);
-                    var end = 90 - (f * 360).toNumber();
-                    dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, 90, end < 0 ? end + 360 : end);
+            if (ring == 1 && f != null) {
+                // Thin dark track for what is still missing, gradient arc for progress.
+                if (f < 0.999) {
+                    pen(dc, shade(fc, 34), 2);
+                    dc.drawCircle(x, y, r);
                 }
+                if (f > 0.004) { progressArc(dc, x, y, r, f, fc); }
             } else {
-                pen(dc, fc, 5);
+                pen(dc, fc, 4);
                 dc.drawCircle(x, y, r);
             }
         }
 
-        icon(dc, iconFor(i, m), x, y - sc(24), fc);
+        iconRow(dc, iconFor(i, m), d, x, y - sc(24), fc);
         var value = d[0] as String;
-        var fnt = _fonts[0];
-        var room = sc(104);
-        if (dc.getTextWidthInPixels(value, fnt) > room) {
-            fnt = _fonts[6];
-            if (dc.getTextWidthInPixels(value, fnt) > room) { fnt = _fonts[7]; }
-        }
+        var fnt = fit(dc, value, sc(102), [0, 6, 7, 10]);
         text(dc, x, y + sc(15), fnt, value, col(_cfg[Opt.VALUE_COLOR]));
+    }
+
+    // Arc from 12 o'clock clockwise, dark-to-bright gradient, round caps.
+    private function progressArc(dc as Graphics.Dc, x as Number, y as Number, r as Number,
+                                 f as Float, color as Number) as Void {
+        var total = f * 360.0;
+        var n = (total / 12).toNumber() + 1;
+        for (var k = 0; k < n; k++) {
+            var a0 = 90 - (total * k / n).toNumber();
+            var a1 = 90 - (total * (k + 1) / n).toNumber() - (k < n - 1 ? 1 : 0);
+            pen(dc, shade(color, 35 + 65 * (k + 1) / n), 8);
+            dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, wrap(a0), wrap(a1));
+        }
+        // Cap radius = exactly half the pen width, so the ends do not bulge.
+        var w = (8 * _s + 0.5).toNumber();
+        var cap = w / 2.0 - 0.5;
+        dc.setColor(shade(color, 35 + 65 / n), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y - r, cap);
+        var e = Math.toRadians(90 - total);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x + r * Math.cos(e), y - r * Math.sin(e), cap);
     }
 
     private function smallField(dc as Graphics.Dc, i as Number) as Void {
@@ -225,24 +261,49 @@ class Face extends WatchUi.WatchFace {
         var x = sc(SMALL[i][0]);
         var y = sc(SMALL[i][1]);
         var d = _metrics.read(m);
-        icon(dc, iconFor(3 + i, m), x, y, col(_cfg[Opt.S1_COLOR + 2 * i]));
+        iconRow(dc, iconFor(3 + i, m), d, x, y - sc(17), col(_cfg[Opt.S1_COLOR + 2 * i]));
         var value = d[0] as String;
-        var fnt = _fonts[1];
-        if (dc.getTextWidthInPixels(value, fnt) > sc(86)) { fnt = _fonts[4]; }
-        text(dc, x, y + sc(34), fnt, value, col(_cfg[Opt.VALUE_COLOR]));
+        var fnt = fit(dc, value, sc(84), [1, 4, 10]);
+        text(dc, x, y + sc(18), fnt, value, col(_cfg[Opt.VALUE_COLOR]));
+    }
+
+    // Icon, or icon plus a small tag to its right (race predictions: 5K, 10K, HM, M).
+    private function iconRow(dc as Graphics.Dc, bmp, d as Array, x as Number, y as Number, color as Number) as Void {
+        if (d.size() < 3 || bmp == null) {
+            icon(dc, bmp, x, y, color);
+            return;
+        }
+        var tag = d[2] as String;
+        var iw = bmp.getWidth();
+        var gap = sc(4);
+        var tw = dc.getTextWidthInPixels(tag, _fonts[4]);
+        var x0 = x - (iw + gap + tw) / 2;
+        icon(dc, bmp, x0 + iw / 2, y, color);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + iw + gap, y, _fonts[4], tag, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
+    // First font from the list (indexes into _fonts) that fits the width.
+    private function fit(dc as Graphics.Dc, s as String, room as Number, order as Array<Number>) {
+        for (var k = 0; k < order.size() - 1; k++) {
+            if (dc.getTextWidthInPixels(s, _fonts[order[k]]) <= room) { return _fonts[order[k]]; }
+        }
+        return _fonts[order[order.size() - 1]];
     }
 
     private function iconFor(slot as Number, m as Number) {
-        if (m == 17 && _metrics.sunsetNext) { return smallIcon(5, true); }
+        if (m == Met.NEXT_SUN && _metrics.sunsetNext) { return smallIcon(5); }
         return _icons[slot];
     }
 
     // ------------------------------------------------------------ time, date, status
 
+    // Everything in this column is right-aligned to TIME_RIGHT.
     private function timeBlock(dc as Graphics.Dc, t as System.ClockTime) as Void {
         var ds = System.getDeviceSettings();
         var mode = _cfg[Opt.DIGITAL];
-        var x = sc(DIGITAL_X);
+        var slim = _cfg[Opt.TIME_STYLE] == 1;
+        var xr = sc(TIME_RIGHT);
         var h = t.hour;
         var hText = ds.is24Hour ? h.format("%02d") : ((h + 11) % 12 + 1).toString();
         var mText = t.min.format("%02d");
@@ -252,49 +313,46 @@ class Face extends WatchUi.WatchFace {
         var statusY = 190;
 
         if (mode == 1) {
-            text(dc, x, sc(182), _fonts[2], hText, hc);
-            text(dc, x, sc(245), _fonts[2], mText, mc);
-            dateY = 292;
-            statusY = 139;
+            var f = _fonts[slim ? 8 : 2];
+            right(dc, xr, sc(HOUR_Y), f, hText, hc);
+            right(dc, xr, sc(MIN_Y), f, mText, mc);
+            dateY = DATE_Y;
+            statusY = STATUS_Y;
         } else if (mode == 2) {
-            var f = _fonts[5];
-            var left = hText + ":";
-            var wl = dc.getTextWidthInPixels(left, f);
-            var x0 = x - (wl + dc.getTextWidthInPixels(mText, f)) / 2;
-            var just = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
-            dc.setColor(hc, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x0, sc(214), f, left, just);
-            dc.setColor(mc, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x0 + wl, sc(214), f, mText, just);
-            dateY = 260;
-            statusY = 168;
+            var f = _fonts[slim ? 9 : 5];
+            right(dc, xr, sc(222), f, mText, mc);
+            right(dc, xr - dc.getTextWidthInPixels(mText, f), sc(222), f, hText + ":", hc);
+            dateY = 262;
+            statusY = 180;
         }
 
-        var dc2 = col(_cfg[Opt.DATE_COLOR]);
         if (_cfg[Opt.DATE_FORMAT] > 0) {
-            text(dc, x, sc(dateY), _fonts[3], dateText(), dc2);
-            dateY += 32;
+            var parts = dateParts();
+            var x = xr;
+            var dColor = col(_cfg[Opt.DATE_COLOR]);
+            var yColor = col(_cfg[Opt.DAY_COLOR]);
+            for (var i = parts.size() - 2; i >= 0; i -= 2) {
+                var s = parts[i] as String;
+                right(dc, x, sc(dateY), _fonts[3], s, parts[i + 1] ? yColor : dColor);
+                x -= dc.getTextWidthInPixels(s, _fonts[3]);
+            }
+            dateY += BATT_GAP;
         }
 
         var limit = Opt.BATT_LIMITS[_cfg[Opt.BATT_LIMIT]];
         if (limit > 0) {
             var b = System.getSystemStats().battery.toNumber();
             if (b < limit) {
-                var bc = b <= 15 ? col(9) : dc2;
+                var bc = b <= 15 ? col(9) : col(_cfg[Opt.DATE_COLOR]);
                 var label = b + "%";
-                var bmp = smallIcon(4, false);
-                var iw = bmp.getWidth();
-                var gap = sc(4);
+                right(dc, xr, sc(dateY), _fonts[4], label, bc);
+                var bmp = smallIcon(4);
                 var tw = dc.getTextWidthInPixels(label, _fonts[4]);
-                var x0 = x - (iw + gap + tw) / 2;
-                icon(dc, bmp, x0 + iw / 2, sc(dateY), bc);
-                dc.setColor(bc, Graphics.COLOR_TRANSPARENT);
-                dc.drawText(x0 + iw + gap, sc(dateY), _fonts[4], label,
-                            Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+                icon(dc, bmp, xr - tw - sc(4) - bmp.getWidth() / 2, sc(dateY), bc);
             }
         }
 
-        // Status row above the digital time
+        // Status row above the digital time, right-aligned as well.
         var show = [];
         if (_cfg[Opt.SHOW_ALARM] == 1 && ds.alarmCount > 0) { show.add(0); }
         if (_cfg[Opt.SHOW_DND] == 1 && (ds has :doNotDisturb) && ds.doNotDisturb) { show.add(1); }
@@ -302,30 +360,31 @@ class Face extends WatchUi.WatchFace {
         if (_cfg[Opt.SHOW_NOTIFY] == 1 && ds.notificationCount > 0) { show.add(3); }
         var n = show.size();
         if (n > 0) {
-            // Slightly left of the time column to stay clear of the 2 o'clock marker.
-            var step = sc(26);
-            var sx = x - sc(6) - step * (n - 1) / 2;
+            var step = sc(27);
             var color = col(_cfg[Opt.STATUS_COLOR]);
             for (var i = 0; i < n; i++) {
-                icon(dc, smallIcon(show[i], false), sx + i * step, sc(statusY), color);
+                var bmp = smallIcon(show[i]);
+                icon(dc, bmp, xr - bmp.getWidth() / 2 - (n - 1 - i) * step, sc(statusY), color);
             }
         }
     }
 
-    private function dateText() as String {
+    // Date as [text, isDay, text, isDay, ...] so month/weekday and day
+    // number can have different colours.
+    private function dateParts() as Array {
         var f = _cfg[Opt.DATE_FORMAT];
         var now = Time.now();
         var info = Gregorian.info(now, Time.FORMAT_MEDIUM);
         var wd = trimDot(info.day_of_week as String);
         var mon = trimDot(info.month as String);
         var day = info.day as Number;
-        if (f == 1) { return mon + " " + day; }
-        if (f == 2) { return day + " " + mon; }
-        if (f == 3) { return wd + " " + day; }
-        if (f == 6) { return wd + " " + day + " " + mon; }
-        var num = (Gregorian.info(now, Time.FORMAT_SHORT).month as Number).format("%02d");
-        var short = day.format("%02d") + "." + num + ".";
-        return f == 4 ? wd + " " + short : short;
+        if (f == 1) { return [mon + " ", false, day.toString(), true]; }
+        if (f == 2) { return [day.toString(), true, " " + mon, false]; }
+        if (f == 3) { return [wd + " ", false, day.toString(), true]; }
+        if (f == 6) { return [wd + " ", false, day.toString(), true, " " + mon, false]; }
+        var num = "." + (Gregorian.info(now, Time.FORMAT_SHORT).month as Number).format("%02d") + ".";
+        var dd = day.format("%02d");
+        return f == 4 ? [wd + " ", false, dd, true, num, false] : [dd, true, num, false];
     }
 
     private function trimDot(s as String) as String {
@@ -338,29 +397,36 @@ class Face extends WatchUi.WatchFace {
     private function hands(dc as Graphics.Dc, t as System.ClockTime) as Void {
         var style = _cfg[Opt.HAND_STYLE];
         _hub = col(_cfg[Opt.MIN_HAND]);
-        hand(dc, ((t.hour % 12) * 60 + t.min) * 0.5, 112, 10, style, col(_cfg[Opt.HOUR_HAND]));
-        hand(dc, t.min * 6.0, 180, 7, style, _hub);
+        hand(dc, ((t.hour % 12) * 60 + t.min) * 0.5, 116, 12, style, col(_cfg[Opt.HOUR_HAND]));
+        hand(dc, t.min * 6.0, 184, 9, style, _hub);
         hub(dc);
     }
 
+    // Styles: 0 modern (rounded, shadowed, dark lume channel), 1 stick,
+    // 2 sword, 3 skeleton sword.
     private function hand(dc as Graphics.Dc, deg as Float, len as Number, width as Number,
                           style as Number, color as Number) as Void {
         var a = Math.toRadians(deg);
         var vx = Math.sin(a);
         var vy = -Math.cos(a);
         var w = width / 2.0;
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        if (style == 0) {
-            dc.fillPolygon([pt(vx, vy, -16, -w), pt(vx, vy, len, -w),
-                            pt(vx, vy, len, w), pt(vx, vy, -16, w)]);
-            var tip = pt(vx, vy, len, 0);
-            dc.fillCircle(tip[0], tip[1], sc(w));
+        if (style <= 1) {
+            if (style == 1) { w = w * 0.75; }
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            bar(dc, vx, vy, -16, len, 0, w + 2.5, true);
+            dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            bar(dc, vx, vy, -16, len, 0, w, true);
+            if (style == 0) {
+                dc.setColor(shade(color, 22), Graphics.COLOR_TRANSPARENT);
+                bar(dc, vx, vy, len * 0.36, len - w * 1.3, 0, w * 0.4, true);
+            }
             return;
         }
         var b = len * 0.28;
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon([pt(vx, vy, -16, -w * 0.5), pt(vx, vy, b, -w * 1.15), pt(vx, vy, len, 0),
                         pt(vx, vy, b, w * 1.15), pt(vx, vy, -16, w * 0.5)]);
-        if (style == 2) {
+        if (style == 3) {
             dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
             dc.fillPolygon([pt(vx, vy, 16, -w * 0.35), pt(vx, vy, b, -w * 0.62),
                             pt(vx, vy, len - 15, 0), pt(vx, vy, b, w * 0.62), pt(vx, vy, 16, w * 0.35)]);
@@ -368,23 +434,24 @@ class Face extends WatchUi.WatchFace {
     }
 
     private function hub(dc as Graphics.Dc) as Void {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(_c, _c, sc(13));
         dc.setColor(_hub, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(_c, _c, sc(10));
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(_c, _c, sc(5));
+        dc.fillCircle(_c, _c, sc(4.5));
     }
 
     private function secondHand(dc as Graphics.Dc, sec as Number, color as Number) as Void {
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
-        pen(dc, color, 2);
         var vx = _sin[sec];
         var vy = -(_cos[sec] as Float);
-        var a = pt(vx, vy, -32, 0);
-        var b = pt(vx, vy, 192, 0);
-        dc.drawLine(a[0], a[1], b[0], b[1]);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        bar(dc, vx, vy, -36, 196, 0, 1.2, false);
+        bar(dc, vx, vy, -36, -16, 0, 2.6, true);   // counterweight
         hub(dc);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(_c, _c, sc(3));
+        dc.fillCircle(_c, _c, sc(4));
     }
 
     // ------------------------------------------------------------ always-on
@@ -402,11 +469,11 @@ class Face extends WatchUi.WatchFace {
         for (var k = 0; k < 60; k += 5) {
             var x = _sin[k] * _s;
             var y = _cos[k] * _s;
-            dc.drawLine(cx + x * 196, cy - y * 196, cx + x * 212, cy - y * 212);
+            dc.drawLine(cx + x * 205, cy - y * 205, cx + x * 222, cy - y * 222);
         }
         var hands = tone(0x8E99A4);
-        aodHand(dc, cx, cy, ((t.hour % 12) * 60 + t.min) * 0.5, 108, 5, hands);
-        aodHand(dc, cx, cy, t.min * 6.0, 172, 3, hands);
+        aodHand(dc, cx, cy, ((t.hour % 12) * 60 + t.min) * 0.5, 112, 5, hands);
+        aodHand(dc, cx, cy, t.min * 6.0, 178, 3, hands);
         pen(dc, hands, 2);
         dc.drawCircle(cx, cy, sc(6));
     }
@@ -456,19 +523,21 @@ class Face extends WatchUi.WatchFace {
                ((c & 0xFF) * pct / 100);
     }
 
-    private function smallIcon(k as Number, data as Boolean) {
+    private function wrap(a as Number) as Number { return (a % 360 + 360) % 360; }
+
+    private function smallIcon(k as Number) {
         if (_small[k] == null) {
             var ids = [Rez.Drawables.S_alarm, Rez.Drawables.S_dnd, Rez.Drawables.S_btoff,
-                       Rez.Drawables.S_bell, Rez.Drawables.S_battery, Rez.Drawables.I_sunset];
+                       Rez.Drawables.S_notify, Rez.Drawables.S_battery, Rez.Drawables.I_sunset];
             _small[k] = WatchUi.loadResource(ids[k]);
         }
         return _small[k];
     }
 
-    private function icon(dc as Graphics.Dc, bmp, x as Number, y as Number, color as Number) as Void {
+    private function icon(dc as Graphics.Dc, bmp, x as Numeric, y as Numeric, color as Number) as Void {
         if (bmp == null) { return; }
-        var bx = x - bmp.getWidth() / 2;
-        var by = y - bmp.getHeight() / 2;
+        var bx = (x - bmp.getWidth() / 2).toNumber();
+        var by = (y - bmp.getHeight() / 2).toNumber();
         if (dc has :drawBitmap2) {
             dc.drawBitmap2(bx, by, bmp, {:tintColor => color});
         } else {
@@ -481,6 +550,11 @@ class Face extends WatchUi.WatchFace {
         dc.drawText(x, y, fnt, s, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
+    private function right(dc as Graphics.Dc, x as Numeric, y as Numeric, fnt, s as String, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y, fnt, s, Graphics.TEXT_JUSTIFY_RIGHT | Graphics.TEXT_JUSTIFY_VCENTER);
+    }
+
     private function pen(dc as Graphics.Dc, color as Number, width as Number) as Void {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         var w = (width * _s + 0.5).toNumber();
@@ -491,22 +565,43 @@ class Face extends WatchUi.WatchFace {
         dc.drawLine(px(k, r1, true), px(k, r1, false), px(k, r2, true), px(k, r2, false));
     }
 
+    // Filled bar along direction (vx, vy) from `from` to `to` (reference px),
+    // shifted sideways by `off`, half width `hw`. Round ends are part of the
+    // polygon (exact half circles), so they are never wider than the bar.
+    // Uses the colour already set on dc.
+    private function bar(dc as Graphics.Dc, vx, vy, from, to, off, hw, round as Boolean) as Void {
+        if (!round) {
+            dc.fillPolygon([pt(vx, vy, from, off - hw), pt(vx, vy, to, off - hw),
+                            pt(vx, vy, to, off + hw), pt(vx, vy, from, off + hw)]);
+            return;
+        }
+        var pts = [];
+        for (var i = 0; i < 7; i++) {
+            pts.add(pt(vx, vy, to + hw * CAP_C[i], off + hw * CAP_S[i]));
+        }
+        for (var i = 0; i < 7; i++) {
+            pts.add(pt(vx, vy, from - hw * CAP_C[i], off - hw * CAP_S[i]));
+        }
+        dc.fillPolygon(pts);
+    }
+
     // Point on the dial at minute position k and radius r (reference px).
     private function px(k as Number, r as Number, isX as Boolean) as Number {
         return isX ? (_c + _sin[k] * r * _s).toNumber() : (_c - _cos[k] * r * _s).toNumber();
     }
 
-    // Point along a hand: `along` from the centre, `across` perpendicular.
+    // Point along a direction: `along` from the centre, `across` perpendicular.
     private function pt(vx, vy, along, across) as Array {
         return [_c + (vx * along - vy * across) * _s, _c + (vy * along + vx * across) * _s];
     }
 
     private function sc(v as Numeric) as Number { return (v * _s + 0.5).toNumber(); }
 
-    private function font(size as Number, fallback) {
+    private function font(size as Number, bold as Boolean, fallback) {
         if (Graphics has :getVectorFont) {
             var f = Graphics.getVectorFont({
-                :face => ["RobotoCondensedBold", "RobotoBold", "RobotoRegular"],
+                :face => bold ? ["RobotoCondensedBold", "RobotoRegular"]
+                              : ["RobotoCondensedRegular", "RobotoRegular"],
                 :size => (size * _s + 0.5).toNumber()
             });
             if (f != null) { return f; }

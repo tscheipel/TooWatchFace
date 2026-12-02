@@ -3,32 +3,39 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Leer</listEntry>
             <listEntry value="1">@Strings.S_Schritte</listEntry>
-            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
-            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
-            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
-            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
-            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="2">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="4">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="5">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="6">@Strings.S_Schlafwert</listEntry>
             <listEntry value="7">@Strings.S_Stress</listEntry>
             <listEntry value="8">@Strings.S_H_he</listEntry>
-            <listEntry value="9">@Strings.S_Etagen</listEntry>
-            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
-            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
-            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
-            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
-            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
-            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
-            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
-            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
-            <listEntry value="18">@Strings.S_Temperatur</listEntry>
-            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
-            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
-            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
-            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
-            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
-            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
-            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
-            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
-            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+            <listEntry value="9">@Strings.S_H_henmeter_heute</listEntry>
+            <listEntry value="10">@Strings.S_Etagen</listEntry>
+            <listEntry value="11">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="12">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="13">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="14">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="15">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="17">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="18">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="19">@Strings.S_Temperatur</listEntry>
+            <listEntry value="20">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="21">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="22">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="23">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="24">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="25">@Strings.S_VO2max_Rad</listEntry>
+            <listEntry value="26">@Strings.S_Trainingsstatus</listEntry>
+            <listEntry value="27">@Strings.S_Prognose_5_km</listEntry>
+            <listEntry value="28">@Strings.S_Prognose_10_km</listEntry>
+            <listEntry value="29">@Strings.S_Prognose_Halbmarathon</listEntry>
+            <listEntry value="30">@Strings.S_Prognose_Marathon</listEntry>
+            <listEntry value="31">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="32">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="33">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="34">@Strings.S_N_chster_Termin</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.f1r" title="@Strings.T_f1r">
@@ -61,32 +68,39 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Leer</listEntry>
             <listEntry value="1">@Strings.S_Schritte</listEntry>
-            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
-            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
-            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
-            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
-            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="2">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="4">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="5">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="6">@Strings.S_Schlafwert</listEntry>
             <listEntry value="7">@Strings.S_Stress</listEntry>
             <listEntry value="8">@Strings.S_H_he</listEntry>
-            <listEntry value="9">@Strings.S_Etagen</listEntry>
-            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
-            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
-            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
-            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
-            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
-            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
-            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
-            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
-            <listEntry value="18">@Strings.S_Temperatur</listEntry>
-            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
-            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
-            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
-            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
-            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
-            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
-            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
-            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
-            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+            <listEntry value="9">@Strings.S_H_henmeter_heute</listEntry>
+            <listEntry value="10">@Strings.S_Etagen</listEntry>
+            <listEntry value="11">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="12">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="13">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="14">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="15">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="17">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="18">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="19">@Strings.S_Temperatur</listEntry>
+            <listEntry value="20">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="21">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="22">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="23">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="24">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="25">@Strings.S_VO2max_Rad</listEntry>
+            <listEntry value="26">@Strings.S_Trainingsstatus</listEntry>
+            <listEntry value="27">@Strings.S_Prognose_5_km</listEntry>
+            <listEntry value="28">@Strings.S_Prognose_10_km</listEntry>
+            <listEntry value="29">@Strings.S_Prognose_Halbmarathon</listEntry>
+            <listEntry value="30">@Strings.S_Prognose_Marathon</listEntry>
+            <listEntry value="31">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="32">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="33">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="34">@Strings.S_N_chster_Termin</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.f2r" title="@Strings.T_f2r">
@@ -119,32 +133,39 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Leer</listEntry>
             <listEntry value="1">@Strings.S_Schritte</listEntry>
-            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
-            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
-            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
-            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
-            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="2">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="4">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="5">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="6">@Strings.S_Schlafwert</listEntry>
             <listEntry value="7">@Strings.S_Stress</listEntry>
             <listEntry value="8">@Strings.S_H_he</listEntry>
-            <listEntry value="9">@Strings.S_Etagen</listEntry>
-            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
-            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
-            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
-            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
-            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
-            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
-            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
-            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
-            <listEntry value="18">@Strings.S_Temperatur</listEntry>
-            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
-            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
-            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
-            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
-            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
-            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
-            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
-            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
-            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+            <listEntry value="9">@Strings.S_H_henmeter_heute</listEntry>
+            <listEntry value="10">@Strings.S_Etagen</listEntry>
+            <listEntry value="11">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="12">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="13">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="14">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="15">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="17">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="18">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="19">@Strings.S_Temperatur</listEntry>
+            <listEntry value="20">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="21">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="22">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="23">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="24">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="25">@Strings.S_VO2max_Rad</listEntry>
+            <listEntry value="26">@Strings.S_Trainingsstatus</listEntry>
+            <listEntry value="27">@Strings.S_Prognose_5_km</listEntry>
+            <listEntry value="28">@Strings.S_Prognose_10_km</listEntry>
+            <listEntry value="29">@Strings.S_Prognose_Halbmarathon</listEntry>
+            <listEntry value="30">@Strings.S_Prognose_Marathon</listEntry>
+            <listEntry value="31">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="32">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="33">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="34">@Strings.S_N_chster_Termin</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.f3r" title="@Strings.T_f3r">
@@ -177,32 +198,39 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Leer</listEntry>
             <listEntry value="1">@Strings.S_Schritte</listEntry>
-            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
-            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
-            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
-            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
-            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="2">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="4">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="5">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="6">@Strings.S_Schlafwert</listEntry>
             <listEntry value="7">@Strings.S_Stress</listEntry>
             <listEntry value="8">@Strings.S_H_he</listEntry>
-            <listEntry value="9">@Strings.S_Etagen</listEntry>
-            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
-            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
-            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
-            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
-            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
-            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
-            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
-            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
-            <listEntry value="18">@Strings.S_Temperatur</listEntry>
-            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
-            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
-            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
-            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
-            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
-            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
-            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
-            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
-            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+            <listEntry value="9">@Strings.S_H_henmeter_heute</listEntry>
+            <listEntry value="10">@Strings.S_Etagen</listEntry>
+            <listEntry value="11">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="12">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="13">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="14">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="15">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="17">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="18">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="19">@Strings.S_Temperatur</listEntry>
+            <listEntry value="20">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="21">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="22">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="23">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="24">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="25">@Strings.S_VO2max_Rad</listEntry>
+            <listEntry value="26">@Strings.S_Trainingsstatus</listEntry>
+            <listEntry value="27">@Strings.S_Prognose_5_km</listEntry>
+            <listEntry value="28">@Strings.S_Prognose_10_km</listEntry>
+            <listEntry value="29">@Strings.S_Prognose_Halbmarathon</listEntry>
+            <listEntry value="30">@Strings.S_Prognose_Marathon</listEntry>
+            <listEntry value="31">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="32">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="33">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="34">@Strings.S_N_chster_Termin</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.s1c" title="@Strings.T_s1c">
@@ -228,32 +256,39 @@
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Leer</listEntry>
             <listEntry value="1">@Strings.S_Schritte</listEntry>
-            <listEntry value="2">@Strings.S_Aktivkalorien</listEntry>
-            <listEntry value="3">@Strings.S_Gesamtkalorien</listEntry>
-            <listEntry value="4">@Strings.S_Herzfrequenz</listEntry>
-            <listEntry value="5">@Strings.S_Ruhepuls</listEntry>
-            <listEntry value="6">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="2">@Strings.S_Gesamtkalorien</listEntry>
+            <listEntry value="3">@Strings.S_Herzfrequenz</listEntry>
+            <listEntry value="4">@Strings.S_Ruhepuls</listEntry>
+            <listEntry value="5">@Strings.S_Body_Battery</listEntry>
+            <listEntry value="6">@Strings.S_Schlafwert</listEntry>
             <listEntry value="7">@Strings.S_Stress</listEntry>
             <listEntry value="8">@Strings.S_H_he</listEntry>
-            <listEntry value="9">@Strings.S_Etagen</listEntry>
-            <listEntry value="10">@Strings.S_Intensit_tsminuten</listEntry>
-            <listEntry value="11">@Strings.S_Distanz_heute</listEntry>
-            <listEntry value="12">@Strings.S_Uhrenakku</listEntry>
-            <listEntry value="13">@Strings.S_Akku_Restlaufzeit</listEntry>
-            <listEntry value="14">@Strings.S_Benachrichtigungen</listEntry>
-            <listEntry value="15">@Strings.S_Sonnenaufgang</listEntry>
-            <listEntry value="16">@Strings.S_Sonnenuntergang</listEntry>
-            <listEntry value="17">@Strings.S_N_chster_Sonnenstand</listEntry>
-            <listEntry value="18">@Strings.S_Temperatur</listEntry>
-            <listEntry value="19">@Strings.S_Luftdruck</listEntry>
-            <listEntry value="20">@Strings.S_Pulsoxymetrie</listEntry>
-            <listEntry value="21">@Strings.S_Atemfrequenz</listEntry>
-            <listEntry value="22">@Strings.S_Erholungszeit</listEntry>
-            <listEntry value="23">@Strings.S_VO2max_Laufen</listEntry>
-            <listEntry value="24">@Strings.S_Laufdistanz_Woche</listEntry>
-            <listEntry value="25">@Strings.S_Raddistanz_Woche</listEntry>
-            <listEntry value="26">@Strings.S_Kalenderwoche</listEntry>
-            <listEntry value="27">@Strings.S_N_chster_Termin</listEntry>
+            <listEntry value="9">@Strings.S_H_henmeter_heute</listEntry>
+            <listEntry value="10">@Strings.S_Etagen</listEntry>
+            <listEntry value="11">@Strings.S_Intensit_tsminuten</listEntry>
+            <listEntry value="12">@Strings.S_Distanz_heute</listEntry>
+            <listEntry value="13">@Strings.S_Uhrenakku</listEntry>
+            <listEntry value="14">@Strings.S_Akku_Restlaufzeit</listEntry>
+            <listEntry value="15">@Strings.S_Benachrichtigungen</listEntry>
+            <listEntry value="16">@Strings.S_Sonnenaufgang</listEntry>
+            <listEntry value="17">@Strings.S_Sonnenuntergang</listEntry>
+            <listEntry value="18">@Strings.S_N_chster_Sonnenstand</listEntry>
+            <listEntry value="19">@Strings.S_Temperatur</listEntry>
+            <listEntry value="20">@Strings.S_Luftdruck</listEntry>
+            <listEntry value="21">@Strings.S_Pulsoxymetrie</listEntry>
+            <listEntry value="22">@Strings.S_Atemfrequenz</listEntry>
+            <listEntry value="23">@Strings.S_Erholungszeit</listEntry>
+            <listEntry value="24">@Strings.S_VO2max_Laufen</listEntry>
+            <listEntry value="25">@Strings.S_VO2max_Rad</listEntry>
+            <listEntry value="26">@Strings.S_Trainingsstatus</listEntry>
+            <listEntry value="27">@Strings.S_Prognose_5_km</listEntry>
+            <listEntry value="28">@Strings.S_Prognose_10_km</listEntry>
+            <listEntry value="29">@Strings.S_Prognose_Halbmarathon</listEntry>
+            <listEntry value="30">@Strings.S_Prognose_Marathon</listEntry>
+            <listEntry value="31">@Strings.S_Laufdistanz_Woche</listEntry>
+            <listEntry value="32">@Strings.S_Raddistanz_Woche</listEntry>
+            <listEntry value="33">@Strings.S_Kalenderwoche</listEntry>
+            <listEntry value="34">@Strings.S_N_chster_Termin</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.s2c" title="@Strings.T_s2c">
@@ -294,16 +329,10 @@
             <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.cg" title="@Strings.T_cg">
+    <setting propertyKey="@Properties.fb" title="@Strings.T_fb">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_200_kcal</listEntry>
-            <listEntry value="1">@Strings.S_300_kcal</listEntry>
-            <listEntry value="2">@Strings.S_400_kcal</listEntry>
-            <listEntry value="3">@Strings.S_500_kcal</listEntry>
-            <listEntry value="4">@Strings.S_600_kcal</listEntry>
-            <listEntry value="5">@Strings.S_800_kcal</listEntry>
-            <listEntry value="6">@Strings.S_1000_kcal</listEntry>
-            <listEntry value="7">@Strings.S_1500_kcal</listEntry>
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Ein</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.dg" title="@Strings.T_dg">
@@ -351,6 +380,12 @@
             <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.ts" title="@Strings.T_ts">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Fett</listEntry>
+            <listEntry value="1">@Strings.S_Schlank</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.df" title="@Strings.T_df">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Aus</listEntry>
@@ -363,6 +398,25 @@
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.dc" title="@Strings.T_dc">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Wei</listEntry>
+            <listEntry value="1">@Strings.S_Silber</listEntry>
+            <listEntry value="2">@Strings.S_Grau</listEntry>
+            <listEntry value="3">@Strings.S_Eisblau</listEntry>
+            <listEntry value="4">@Strings.S_Blau</listEntry>
+            <listEntry value="5">@Strings.S_T_rkis</listEntry>
+            <listEntry value="6">@Strings.S_Gr_n</listEntry>
+            <listEntry value="7">@Strings.S_Gelb</listEntry>
+            <listEntry value="8">@Strings.S_Orange</listEntry>
+            <listEntry value="9">@Strings.S_Rot</listEntry>
+            <listEntry value="10">@Strings.S_Bordeaux</listEntry>
+            <listEntry value="11">@Strings.S_Pink</listEntry>
+            <listEntry value="12">@Strings.S_Lavendel</listEntry>
+            <listEntry value="13">@Strings.S_Violett</listEntry>
+            <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.dy" title="@Strings.T_dy">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Wei</listEntry>
             <listEntry value="1">@Strings.S_Silber</listEntry>
@@ -490,31 +544,12 @@
             <listEntry value="14">@Strings.S_Dunkelgrau</listEntry>
         </settingConfig>
     </setting>
-    <setting propertyKey="@Properties.bz" title="@Strings.T_bz">
-        <settingConfig type="list">
-            <listEntry value="0">@Strings.S_Aus</listEntry>
-            <listEntry value="1">@Strings.S_Wei</listEntry>
-            <listEntry value="2">@Strings.S_Silber</listEntry>
-            <listEntry value="3">@Strings.S_Grau</listEntry>
-            <listEntry value="4">@Strings.S_Eisblau</listEntry>
-            <listEntry value="5">@Strings.S_Blau</listEntry>
-            <listEntry value="6">@Strings.S_T_rkis</listEntry>
-            <listEntry value="7">@Strings.S_Gr_n</listEntry>
-            <listEntry value="8">@Strings.S_Gelb</listEntry>
-            <listEntry value="9">@Strings.S_Orange</listEntry>
-            <listEntry value="10">@Strings.S_Rot</listEntry>
-            <listEntry value="11">@Strings.S_Bordeaux</listEntry>
-            <listEntry value="12">@Strings.S_Pink</listEntry>
-            <listEntry value="13">@Strings.S_Lavendel</listEntry>
-            <listEntry value="14">@Strings.S_Violett</listEntry>
-            <listEntry value="15">@Strings.S_Dunkelgrau</listEntry>
-        </settingConfig>
-    </setting>
     <setting propertyKey="@Properties.hs" title="@Strings.T_hs">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_Stab</listEntry>
-            <listEntry value="1">@Strings.S_Schwert</listEntry>
-            <listEntry value="2">@Strings.S_Skelett</listEntry>
+            <listEntry value="0">@Strings.S_Modern</listEntry>
+            <listEntry value="1">@Strings.S_Stab</listEntry>
+            <listEntry value="2">@Strings.S_Schwert</listEntry>
+            <listEntry value="3">@Strings.S_Skelett</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.hh" title="@Strings.T_hh">

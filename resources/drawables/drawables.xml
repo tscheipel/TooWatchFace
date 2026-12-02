@@ -1,33 +1,40 @@
 <drawables>
     <bitmap id="LauncherIcon" filename="launcher.svg"/>
     <!-- Data icons: 7.5 % of the screen width (34 px on 454 px). -->
+    <bitmap id="I_altitude" filename="icons/altitude.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_ascent" filename="icons/ascent.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_battdays" filename="icons/battdays.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_battery" filename="icons/battery.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_bell" filename="icons/bell.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_bike" filename="icons/bike.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_bodybattery" filename="icons/bodybattery.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_calendar" filename="icons/calendar.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_distance" filename="icons/distance.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_flame" filename="icons/flame.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_heart" filename="icons/heart.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_event" filename="icons/event.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_floors" filename="icons/floors.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_hr" filename="icons/hr.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_intensity" filename="icons/intensity.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_lungs" filename="icons/lungs.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_mountain" filename="icons/mountain.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_notify" filename="icons/notify.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_pressure" filename="icons/pressure.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_race" filename="icons/race.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_recovery" filename="icons/recovery.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_resp" filename="icons/resp.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_resthr" filename="icons/resthr.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_run" filename="icons/run.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_sleep" filename="icons/sleep.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_spo2" filename="icons/spo2.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_stairs" filename="icons/stairs.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_steps" filename="icons/steps.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_stress" filename="icons/stress.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_sunrise" filename="icons/sunrise.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_sunset" filename="icons/sunset.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
-    <bitmap id="I_thermo" filename="icons/thermo.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_temp" filename="icons/temp.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_totalcal" filename="icons/totalcal.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_training" filename="icons/training.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_vo2" filename="icons/vo2.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_vo2bike" filename="icons/vo2bike.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
+    <bitmap id="I_week" filename="icons/week.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <!-- Status icons: 5 % of the screen width (23 px on 454 px). -->
     <bitmap id="S_alarm" filename="icons/alarm.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
     <bitmap id="S_dnd" filename="icons/dnd.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
     <bitmap id="S_btoff" filename="icons/btoff.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
-    <bitmap id="S_bell" filename="icons/bell.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
+    <bitmap id="S_notify" filename="icons/notify.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
     <bitmap id="S_battery" filename="icons/battery.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
-    <bitmap id="S_sunset" filename="icons/sunset.svg" scaleX="5%" scaleY="5%" automaticPalette="false"/>
 </drawables>

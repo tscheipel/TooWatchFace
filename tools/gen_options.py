@@ -27,41 +27,50 @@ COLORS = [
 ]
 C = {name: i for i, (name, _) in enumerate(COLORS)}
 
-# Data fields: (label, icon). The order is the metric id used in Metrics.mc.
+# Data fields: (label, icon, enum name). The enum names become Met.<NAME>
+# in source/Options.mc and are used by Metrics.mc; the list order is the
+# order in the menus and the stored property value.
 METRICS = [
-    ("Leer", None),
-    ("Schritte", "steps"),
-    ("Aktivkalorien", "flame"),
-    ("Gesamtkalorien", "flame"),
-    ("Herzfrequenz", "heart"),
-    ("Ruhepuls", "heart"),
-    ("Body Battery", "bodybattery"),
-    ("Stress", "stress"),
-    ("Höhe", "mountain"),
-    ("Etagen", "stairs"),
-    ("Intensitätsminuten", "intensity"),
-    ("Distanz heute", "distance"),
-    ("Uhrenakku", "battery"),
-    ("Akku-Restlaufzeit", "battery"),
-    ("Benachrichtigungen", "bell"),
-    ("Sonnenaufgang", "sunrise"),
-    ("Sonnenuntergang", "sunset"),
-    ("Nächster Sonnenstand", "sunrise"),
-    ("Temperatur", "thermo"),
-    ("Luftdruck", "pressure"),
-    ("Pulsoxymetrie", "spo2"),
-    ("Atemfrequenz", "lungs"),
-    ("Erholungszeit", "recovery"),
-    ("VO2max Laufen", "vo2"),
-    ("Laufdistanz Woche", "run"),
-    ("Raddistanz Woche", "bike"),
-    ("Kalenderwoche", "calendar"),
-    ("Nächster Termin", "calendar"),
+    ("Leer", None, "NONE"),
+    ("Schritte", "steps", "STEPS"),
+    ("Gesamtkalorien", "totalcal", "TOTAL_CAL"),
+    ("Herzfrequenz", "hr", "HEART_RATE"),
+    ("Ruhepuls", "resthr", "RESTING_HR"),
+    ("Body Battery", "bodybattery", "BODY_BATTERY"),
+    ("Schlafwert", "sleep", "SLEEP_SCORE"),
+    ("Stress", "stress", "STRESS"),
+    ("Höhe", "altitude", "ALTITUDE"),
+    ("Höhenmeter heute", "ascent", "ASCENT"),
+    ("Etagen", "floors", "FLOORS"),
+    ("Intensitätsminuten", "intensity", "INTENSITY"),
+    ("Distanz heute", "distance", "DISTANCE"),
+    ("Uhrenakku", "battery", "BATTERY"),
+    ("Akku-Restlaufzeit", "battdays", "BATTERY_DAYS"),
+    ("Benachrichtigungen", "notify", "NOTIFICATIONS"),
+    ("Sonnenaufgang", "sunrise", "SUNRISE"),
+    ("Sonnenuntergang", "sunset", "SUNSET"),
+    ("Nächster Sonnenstand", "sunrise", "NEXT_SUN"),
+    ("Temperatur", "temp", "TEMPERATURE"),
+    ("Luftdruck", "pressure", "PRESSURE"),
+    ("Pulsoxymetrie", "spo2", "SPO2"),
+    ("Atemfrequenz", "resp", "RESPIRATION"),
+    ("Erholungszeit", "recovery", "RECOVERY"),
+    ("VO2max Laufen", "vo2", "VO2MAX"),
+    ("VO2max Rad", "vo2bike", "VO2MAX_BIKE"),
+    ("Trainingsstatus", "training", "TRAINING_STATUS"),
+    ("Prognose 5 km", "race", "RACE_5K"),
+    ("Prognose 10 km", "race", "RACE_10K"),
+    ("Prognose Halbmarathon", "race", "RACE_HALF"),
+    ("Prognose Marathon", "race", "RACE_FULL"),
+    ("Laufdistanz Woche", "run", "RUN_WEEK"),
+    ("Raddistanz Woche", "bike", "BIKE_WEEK"),
+    ("Kalenderwoche", "week", "WEEK_NUMBER"),
+    ("Nächster Termin", "event", "NEXT_EVENT"),
 ]
-M = {name: i for i, (name, _) in enumerate(METRICS)}
+M = {m[0]: i for i, m in enumerate(METRICS)}
 
-# Small status icons (separate, smaller bitmaps)
-STATUS_ICONS = ["alarm", "dnd", "btoff", "bell", "battery", "sunset"]
+# Small status icons (separate, smaller bitmaps): S_<name>
+STATUS_ICONS = ["alarm", "dnd", "btoff", "notify", "battery"]
 
 HOURS = ["%d:00" % h for h in range(24)]
 
@@ -78,12 +87,11 @@ LISTS = {
              "unter 30 %", "unter 50 %", "Immer"],
     "HTICKS": ["Aus", "Striche", "Lange Striche", "Punkte", "Striche + Ziffern"],
     "MTICKS": ["Aus", "Striche", "Punkte"],
-    "HANDS": ["Stab", "Schwert", "Skelett"],
+    "HANDS": ["Modern", "Stab", "Schwert", "Skelett"],
+    "TSTYLE": ["Fett", "Schlank"],
     "NIGHT": ["Aus", "Gedimmt", "Rot"],
     "NFROM": ["Schlafenszeit (Uhr)"] + HOURS,
     "NTO": ["Weckzeit (Uhr)"] + HOURS,
-    "CALGOAL": ["200 kcal", "300 kcal", "400 kcal", "500 kcal", "600 kcal",
-                "800 kcal", "1000 kcal", "1500 kcal"],
 }
 
 # Settings: (key, enum name, title, list, default, group)
@@ -93,7 +101,7 @@ OPTIONS = [
     ("f1d", "F1_DATA", "Feld oben: Wert", "METRIC", M["Schritte"], 0),
     ("f1r", "F1_RING", "Feld oben: Kreis", "RING", 1, 0),
     ("f1c", "F1_COLOR", "Feld oben: Farbe", "COLOR", C["Türkis"], 0),
-    ("f2d", "F2_DATA", "Feld links: Wert", "METRIC", M["Aktivkalorien"], 0),
+    ("f2d", "F2_DATA", "Feld links: Wert", "METRIC", M["Gesamtkalorien"], 0),
     ("f2r", "F2_RING", "Feld links: Kreis", "RING", 1, 0),
     ("f2c", "F2_COLOR", "Feld links: Farbe", "COLOR", C["Lavendel"], 0),
     ("f3d", "F3_DATA", "Feld unten: Wert", "METRIC", M["Herzfrequenz"], 0),
@@ -104,12 +112,14 @@ OPTIONS = [
     ("s2d", "S2_DATA", "Klein unten: Wert", "METRIC", M["Stress"], 0),
     ("s2c", "S2_COLOR", "Klein unten: Farbe", "COLOR", C["Eisblau"], 0),
     ("vc", "VALUE_COLOR", "Farbe der Werte", "COLOR", C["Eisblau"], 0),
-    ("cg", "CAL_GOAL", "Ziel Aktivkalorien", "CALGOAL", 3, 0),
+    ("fb", "FIELD_BG", "Feldhintergrund", "ONOFF", 1, 0),
     ("dg", "DIGITAL", "Digitaluhr", "DIGITAL", 1, 1),
     ("hc", "HOUR_COLOR", "Farbe Stunden", "COLOR", C["Türkis"], 1),
     ("mc", "MIN_COLOR", "Farbe Minuten", "COLOR", C["Weiß"], 1),
+    ("ts", "TIME_STYLE", "Schrift Uhrzeit", "TSTYLE", 0, 1),
     ("df", "DATE_FORMAT", "Datum", "DATE", 1, 1),
-    ("dc", "DATE_COLOR", "Farbe Datum", "COLOR", C["Türkis"], 1),
+    ("dc", "DATE_COLOR", "Farbe Monat/Wochentag", "COLOR", C["Türkis"], 1),
+    ("dy", "DAY_COLOR", "Farbe Tag", "COLOR", C["Weiß"], 1),
     ("bt", "BATT_LIMIT", "Akku unter Datum", "BATT", 3, 1),
     ("al", "SHOW_ALARM", "Wecker", "ONOFF", 1, 2),
     ("dn", "SHOW_DND", "Nicht stören", "ONOFF", 1, 2),
@@ -120,7 +130,6 @@ OPTIONS = [
     ("hk", "HOUR_TICK_COLOR", "Farbe Stundenmarken", "COLOR", C["Eisblau"], 3),
     ("mt", "MIN_TICKS", "Minutenmarken", "MTICKS", 1, 3),
     ("mk", "MIN_TICK_COLOR", "Farbe Minutenmarken", "COLOR", C["Grau"], 3),
-    ("bz", "BEZEL", "Lünettenring", "COLOR_OFF", C["Bordeaux"] + 1, 3),
     ("hs", "HAND_STYLE", "Zeigerstil", "HANDS", 0, 4),
     ("hh", "HOUR_HAND", "Farbe Stundenzeiger", "COLOR", C["Silber"], 4),
     ("mh", "MIN_HAND", "Farbe Minutenzeiger", "COLOR", C["Weiß"], 4),
@@ -210,6 +219,13 @@ def gen_monkeyc():
     o.append("import Toybox.Lang;")
     o.append("import Toybox.Application.Properties;")
     o.append("")
+    o.append("// Metric ids, see METRICS.")
+    o.append("module Met {")
+    o.append("    enum {")
+    o.append(",\n".join("        %s = %d" % (m[2], i) for i, m in enumerate(METRICS)))
+    o.append("    }")
+    o.append("}")
+    o.append("")
     o.append("module Opt {")
     o.append("    enum {")
     for i, opt in enumerate(OPTIONS):
@@ -224,7 +240,6 @@ def gen_monkeyc():
     o.append("    const SIZES = [%s];" % ", ".join(str(len(LISTS[n])) for n in LIST_NAMES))
     o.append("    const COLORS = [%s];" % ", ".join("0x%06X" % c[1] for c in COLORS))
     o.append("    const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];")
-    o.append("    const CAL_GOALS = [200, 300, 400, 500, 600, 800, 1000, 1500];")
     o.append("")
     o.append("    function read(i as Number) as Number {")
     o.append("        var v = Properties.getValue(KEYS[i]);")
