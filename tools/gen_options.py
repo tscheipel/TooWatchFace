@@ -17,13 +17,19 @@ ROOT = Path(__file__).resolve().parent.parent
 
 APP_NAME = "TooWatchFace"
 
-# Colour palette shared by every colour option: (label, RGB)
+# Colour palette shared by every colour option: (label, RGB).
+# Hues follow the dark-mode system colours of current phone/watch UIs: similar
+# perceived brightness across hues, saturated enough for AMOLED, readable as
+# text on black. Neutrals cover text, ticks and quiet elements.
 COLORS = [
-    ("Weiß", 0xFFFFFF), ("Silber", 0xC5CED6), ("Grau", 0x6E7A86),
-    ("Eisblau", 0x8DB9F5), ("Blau", 0x3D8BFF), ("Türkis", 0x4FB5A5),
-    ("Grün", 0x5CCB6A), ("Gelb", 0xF2CF4A), ("Orange", 0xFF9640),
-    ("Rot", 0xE8463C), ("Bordeaux", 0x6A1828), ("Pink", 0xEE6AAE),
-    ("Lavendel", 0xB49CDF), ("Violett", 0x8B63D6), ("Dunkelgrau", 0x2E353C),
+    ("Weiß", 0xFFFFFF), ("Warmweiß", 0xFFF0DC), ("Hellgrau", 0xE3E6E8),
+    ("Silber", 0xC5CED6),
+    ("Grau", 0x6E7A86), ("Dunkelgrau", 0x2E353C),
+    ("Rot", 0xFF3B30), ("Orange", 0xFF8A00), ("Bernstein", 0xFFB300),
+    ("Gelb", 0xFFD60A), ("Limette", 0xA8E000), ("Grün", 0x30D158),
+    ("Türkis", 0x3CC8B4), ("Cyan", 0x40C8F5), ("Eisblau", 0x8DB9F5),
+    ("Blau", 0x2F8CFF), ("Violett", 0x9F6BFF), ("Lavendel", 0xB49CDF),
+    ("Pink", 0xFF4F9A), ("Magenta", 0xE040FB),
 ]
 C = {name: i for i, (name, _) in enumerate(COLORS)}
 
@@ -34,6 +40,7 @@ METRICS = [
     ("Leer", None, "NONE"),
     ("Schritte", "steps", "STEPS"),
     ("Gesamtkalorien", "totalcal", "TOTAL_CAL"),
+    ("Aktivkalorien", "activecal", "ACTIVE_CAL"),
     ("Herzfrequenz", "hr", "HEART_RATE"),
     ("Ruhepuls", "resthr", "RESTING_HR"),
     ("Body Battery", "bodybattery", "BODY_BATTERY"),
@@ -69,18 +76,45 @@ METRICS = [
 ]
 M = {m[0]: i for i, m in enumerate(METRICS)}
 
+# Colour themes. Selecting one writes all role colours at once; afterwards
+# single colours can still be changed (the theme then counts as "Eigene").
+# Design rules: one leading hue family, values and digits in a light neutral or
+# light tint, quiet ticks, one contrasting accent for the second hand.
+THEME_ROLES = ["f1c", "f2c", "f3c", "s1c", "s2c", "vc", "hc", "mc", "dc", "dy",
+               "sc", "hk", "mk", "hh", "mh", "sh"]
+THEMES = [
+    # name       f1        f2          f3        s1          s2          values      hour       minute     date        day        status    hTicks      mTicks        hHand     mHand     second
+    ("Standard", ["Grün", "Orange", "Rot", "Eisblau", "Eisblau", "Hellgrau", "Grün", "Weiß", "Grün", "Weiß", "Silber", "Hellgrau", "Grau", "Silber", "Weiß", "Rot"]),
+    ("Summit", ["Türkis", "Lavendel", "Lavendel", "Eisblau", "Eisblau", "Eisblau", "Türkis", "Weiß", "Türkis", "Weiß", "Silber", "Eisblau", "Grau", "Silber", "Weiß", "Rot"]),
+    ("Polar", ["Eisblau", "Cyan", "Blau", "Eisblau", "Eisblau", "Weiß", "Eisblau", "Weiß", "Eisblau", "Weiß", "Silber", "Silber", "Grau", "Silber", "Weiß", "Orange"]),
+    ("Glut", ["Orange", "Bernstein", "Rot", "Bernstein", "Bernstein", "Warmweiß", "Orange", "Warmweiß", "Orange", "Warmweiß", "Bernstein", "Bernstein", "Grau", "Warmweiß", "Warmweiß", "Gelb"]),
+    ("Wald", ["Grün", "Limette", "Türkis", "Limette", "Limette", "Weiß", "Grün", "Weiß", "Limette", "Weiß", "Silber", "Grün", "Grau", "Silber", "Weiß", "Orange"]),
+    ("Lavendel", ["Lavendel", "Pink", "Violett", "Lavendel", "Lavendel", "Weiß", "Lavendel", "Weiß", "Pink", "Weiß", "Silber", "Lavendel", "Grau", "Silber", "Weiß", "Türkis"]),
+    ("Neon", ["Magenta", "Cyan", "Limette", "Cyan", "Magenta", "Weiß", "Cyan", "Weiß", "Magenta", "Weiß", "Silber", "Cyan", "Dunkelgrau", "Weiß", "Weiß", "Gelb"]),
+    ("Mono", ["Silber", "Silber", "Silber", "Silber", "Silber", "Weiß", "Weiß", "Silber", "Silber", "Weiß", "Silber", "Weiß", "Dunkelgrau", "Weiß", "Weiß", "Rot"]),
+]
+STD = dict(zip(THEME_ROLES, THEMES[0][1]))
+
+
 # Small status icons (separate, smaller bitmaps): S_<name>
 STATUS_ICONS = ["alarm", "dnd", "btoff", "notify", "battery"]
 
 HOURS = ["%d:00" % h for h in range(24)]
+
+# Calorie goals (Garmin offers no calorie goal via the API).
+TOTAL_GOALS = [1500, 1800, 2000, 2200, 2400, 2500, 2600, 2800, 3000, 3200, 3500, 4000]
+ACTIVE_GOALS = [200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500]
 
 # Choice lists: name -> labels
 LISTS = {
     "METRIC": [m[0] for m in METRICS],
     "COLOR": [c[0] for c in COLORS],
     "COLOR_OFF": ["Aus"] + [c[0] for c in COLORS],
+    "THEME": ["Eigene"] + [t[0] for t in THEMES],
     "RING": ["Aus", "Erfüllungskreis", "Voller Kreis"],
     "ONOFF": ["Aus", "Ein"],
+    "KCAL_TOTAL": ["%d kcal" % g for g in TOTAL_GOALS],
+    "KCAL_ACTIVE": ["%d kcal" % g for g in ACTIVE_GOALS],
     "DIGITAL": ["Aus", "Zweizeilig", "Einzeilig"],
     "DATE": ["Aus", "Nov 29", "29 Nov", "Sa 29", "Sa 29.11.", "29.11.", "Sa 29 Nov"],
     "BATT": ["Aus", "unter 10 %", "unter 15 %", "unter 20 %", "unter 25 %",
@@ -95,49 +129,54 @@ LISTS = {
 }
 
 # Settings: (key, enum name, title, list, default, group)
-GROUPS = ["Datenfelder", "Uhrzeit & Datum", "Statussymbole", "Zifferblatt",
+GROUPS = ["Farbschema", "Datenfelder", "Uhrzeit & Datum", "Statussymbole", "Zifferblatt",
           "Zeiger", "Nachtmodus"]
 OPTIONS = [
     ("f1d", "F1_DATA", "Feld oben: Wert", "METRIC", M["Schritte"], 0),
     ("f1r", "F1_RING", "Feld oben: Kreis", "RING", 1, 0),
-    ("f1c", "F1_COLOR", "Feld oben: Farbe", "COLOR", C["Türkis"], 0),
+    ("f1c", "F1_COLOR", "Feld oben: Farbe", "COLOR", C[STD["f1c"]], 0),
     ("f2d", "F2_DATA", "Feld links: Wert", "METRIC", M["Gesamtkalorien"], 0),
     ("f2r", "F2_RING", "Feld links: Kreis", "RING", 1, 0),
-    ("f2c", "F2_COLOR", "Feld links: Farbe", "COLOR", C["Lavendel"], 0),
+    ("f2c", "F2_COLOR", "Feld links: Farbe", "COLOR", C[STD["f2c"]], 0),
     ("f3d", "F3_DATA", "Feld unten: Wert", "METRIC", M["Herzfrequenz"], 0),
     ("f3r", "F3_RING", "Feld unten: Kreis", "RING", 0, 0),
-    ("f3c", "F3_COLOR", "Feld unten: Farbe", "COLOR", C["Lavendel"], 0),
+    ("f3c", "F3_COLOR", "Feld unten: Farbe", "COLOR", C[STD["f3c"]], 0),
     ("s1d", "S1_DATA", "Klein oben: Wert", "METRIC", M["Höhe"], 0),
-    ("s1c", "S1_COLOR", "Klein oben: Farbe", "COLOR", C["Eisblau"], 0),
-    ("s2d", "S2_DATA", "Klein unten: Wert", "METRIC", M["Stress"], 0),
-    ("s2c", "S2_COLOR", "Klein unten: Farbe", "COLOR", C["Eisblau"], 0),
-    ("vc", "VALUE_COLOR", "Farbe der Werte", "COLOR", C["Eisblau"], 0),
+    ("s1c", "S1_COLOR", "Klein oben: Farbe", "COLOR", C[STD["s1c"]], 0),
+    ("s2d", "S2_DATA", "Klein unten: Wert", "METRIC", M["Body Battery"], 0),
+    ("s2c", "S2_COLOR", "Klein unten: Farbe", "COLOR", C[STD["s2c"]], 0),
+    ("vc", "VALUE_COLOR", "Farbe der Werte", "COLOR", C[STD["vc"]], 0),
     ("fb", "FIELD_BG", "Feldhintergrund", "ONOFF", 1, 0),
+    ("tg", "TOTAL_CAL_GOAL", "Ziel Gesamtkalorien", "KCAL_TOTAL", TOTAL_GOALS.index(2500), 0),
+    ("ag", "ACTIVE_CAL_GOAL", "Ziel Aktivkalorien", "KCAL_ACTIVE", ACTIVE_GOALS.index(500), 0),
     ("dg", "DIGITAL", "Digitaluhr", "DIGITAL", 1, 1),
-    ("hc", "HOUR_COLOR", "Farbe Stunden", "COLOR", C["Türkis"], 1),
-    ("mc", "MIN_COLOR", "Farbe Minuten", "COLOR", C["Weiß"], 1),
+    ("hc", "HOUR_COLOR", "Farbe Stunden", "COLOR", C[STD["hc"]], 1),
+    ("mc", "MIN_COLOR", "Farbe Minuten", "COLOR", C[STD["mc"]], 1),
     ("ts", "TIME_STYLE", "Schrift Uhrzeit", "TSTYLE", 0, 1),
     ("df", "DATE_FORMAT", "Datum", "DATE", 1, 1),
-    ("dc", "DATE_COLOR", "Farbe Monat/Wochentag", "COLOR", C["Türkis"], 1),
-    ("dy", "DAY_COLOR", "Farbe Tag", "COLOR", C["Weiß"], 1),
+    ("dc", "DATE_COLOR", "Farbe Monat/Wochentag", "COLOR", C[STD["dc"]], 1),
+    ("dy", "DAY_COLOR", "Farbe Tag", "COLOR", C[STD["dy"]], 1),
     ("bt", "BATT_LIMIT", "Akku unter Datum", "BATT", 3, 1),
     ("al", "SHOW_ALARM", "Wecker", "ONOFF", 1, 2),
     ("dn", "SHOW_DND", "Nicht stören", "ONOFF", 1, 2),
     ("bl", "SHOW_BT", "Bluetooth getrennt", "ONOFF", 1, 2),
     ("nt", "SHOW_NOTIFY", "Benachrichtigungen", "ONOFF", 0, 2),
-    ("sc", "STATUS_COLOR", "Farbe Symbole", "COLOR", C["Silber"], 2),
+    ("sc", "STATUS_COLOR", "Farbe Symbole", "COLOR", C[STD["sc"]], 2),
     ("ht", "HOUR_TICKS", "Stundenmarken", "HTICKS", 1, 3),
-    ("hk", "HOUR_TICK_COLOR", "Farbe Stundenmarken", "COLOR", C["Eisblau"], 3),
+    ("hk", "HOUR_TICK_COLOR", "Farbe Stundenmarken", "COLOR", C[STD["hk"]], 3),
     ("mt", "MIN_TICKS", "Minutenmarken", "MTICKS", 1, 3),
-    ("mk", "MIN_TICK_COLOR", "Farbe Minutenmarken", "COLOR", C["Grau"], 3),
+    ("mk", "MIN_TICK_COLOR", "Farbe Minutenmarken", "COLOR", C[STD["mk"]], 3),
     ("hs", "HAND_STYLE", "Zeigerstil", "HANDS", 0, 4),
-    ("hh", "HOUR_HAND", "Farbe Stundenzeiger", "COLOR", C["Silber"], 4),
-    ("mh", "MIN_HAND", "Farbe Minutenzeiger", "COLOR", C["Weiß"], 4),
-    ("sh", "SEC_HAND", "Sekundenzeiger", "COLOR_OFF", C["Rot"] + 1, 4),
+    ("hh", "HOUR_HAND", "Farbe Stundenzeiger", "COLOR", C[STD["hh"]], 4),
+    ("mh", "MIN_HAND", "Farbe Minutenzeiger", "COLOR", C[STD["mh"]], 4),
+    ("sh", "SEC_HAND", "Sekundenzeiger", "COLOR_OFF", C[STD["sh"]] + 1, 4),
     ("nm", "NIGHT_MODE", "Nachtmodus", "NIGHT", 0, 5),
     ("nf", "NIGHT_FROM", "Nacht ab", "NFROM", 0, 5),
     ("nu", "NIGHT_TO", "Nacht bis", "NTO", 0, 5),
 ]
+
+OPTIONS = [("th", "THEME", "Farbschema", "THEME", 1, 0)] + \
+    [o[:5] + (o[5] + 1,) for o in OPTIONS]
 
 LIST_NAMES = list(LISTS)
 
@@ -240,6 +279,15 @@ def gen_monkeyc():
     o.append("    const SIZES = [%s];" % ", ".join(str(len(LISTS[n])) for n in LIST_NAMES))
     o.append("    const COLORS = [%s];" % ", ".join("0x%06X" % c[1] for c in COLORS))
     o.append("    const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];")
+    o.append("    const TOTAL_GOALS = [%s];" % ", ".join(map(str, TOTAL_GOALS)))
+    o.append("    const ACTIVE_GOALS = [%s];" % ", ".join(map(str, ACTIVE_GOALS)))
+    enum = {opt[0]: opt[1] for opt in OPTIONS}
+    o.append("    // Colour options set by a theme, and per theme the colour index per role.")
+    o.append("    const THEME_ROLES = [%s];" % ", ".join(enum[r] for r in THEME_ROLES))
+    o.append("    const THEMES = [")
+    for name, cols in THEMES:
+        o.append("        [%s], // %s" % (", ".join(str(C[c]) for c in cols), name))
+    o.append("    ];")
     o.append("")
     o.append("    function read(i as Number) as Number {")
     o.append("        var v = Properties.getValue(KEYS[i]);")

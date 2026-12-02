@@ -15,11 +15,27 @@ import Toybox.UserProfile;
 // tools/gen_options.py.
 class Metrics {
     var sunsetNext as Boolean = false;   // set by read() for the sun fields
+    var totalGoal as Number = 2500;      // kcal, from the settings
+    var activeGoal as Number = 500;      // kcal, from the settings
 
     private var _info as ActivityMonitor.Info or Null;
     private var _ds as System.DeviceSettings or Null;
+    private var _bmr as Float = 0.0;     // resting kcal per day (estimate)
 
     function initialize() {}
+
+    // Resting metabolic rate for the active-calorie estimate, from weight,
+    // height, age and gender in the user profile (Mifflin-St Jeor).
+    function loadProfile(p as UserProfile.Profile) as Void {
+        var w = p.weight;
+        var h = p.height;
+        var born = p.birthYear;
+        if (w != null && h != null && born != null) {
+            var age = Gregorian.info(Time.now(), Time.FORMAT_SHORT).year - born;
+            _bmr = 10.0 * w / 1000.0 + 6.25 * h - 5.0 * age +
+                   (p.gender == UserProfile.GENDER_FEMALE ? -161 : 5);
+        }
+    }
 
     function begin() as Void {
         _info = null;
@@ -39,6 +55,16 @@ class Metrics {
             if (v != null && v >= 100000) { return [(v / 1000) + "k", f]; }
         } else if (m == Met.TOTAL_CAL) {
             v = act().calories;
+            f = part(v, totalGoal);
+        } else if (m == Met.ACTIVE_CAL) {
+            // Estimate: total calories minus the resting share since midnight.
+            v = act().calories;
+            if (v != null) {
+                var t = System.getClockTime();
+                v = v - (_bmr * (t.hour * 60 + t.min) / 1440.0).toNumber();
+                if (v < 0) { v = 0; }
+            }
+            f = part(v, activeGoal);
         } else if (m == Met.HEART_RATE) {
             v = comp(Complications.COMPLICATION_TYPE_HEART_RATE);
             if (v == null) {

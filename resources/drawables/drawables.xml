@@ -1,6 +1,7 @@
 <drawables>
     <bitmap id="LauncherIcon" filename="launcher.svg"/>
     <!-- Data icons: 7.5 % of the screen width (34 px on 454 px). -->
+    <bitmap id="I_activecal" filename="icons/activecal.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_altitude" filename="icons/altitude.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_ascent" filename="icons/ascent.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>
     <bitmap id="I_battdays" filename="icons/battdays.svg" scaleX="7.5%" scaleY="7.5%" automaticPalette="false"/>

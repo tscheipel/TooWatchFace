@@ -1,4 +1,6 @@
 import Toybox.Application;
+import Toybox.Application.Properties;
+import Toybox.Application.Storage;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
@@ -23,7 +25,7 @@ class Face extends WatchUi.WatchFace {
     // top, left, bottom. Small fields share the left column, mirrored
     // above and below the horizontal axis (block centre = icon + value).
     private const MAIN = [[227, 114], [114, 227], [227, 340]];
-    private const SMALL = [[114, 127], [114, 327]];
+    private const SMALL = [[114, 122], [114, 332]];
     private const RING_R = 58;
     private const TIME_RIGHT = 382;   // right edge of the digital time column
     private const AOD_SHIFT = [[0, 0], [3, 0], [0, 3], [-3, 0], [0, -3]];
@@ -54,6 +56,10 @@ class Face extends WatchUi.WatchFace {
     private var _nightFrom as Number = -1;
     private var _nightTo as Number = -1;
     private var _hub as Number = 0xFFFFFF;
+    // Dial geometry, rebuilt only when size or tick settings change.
+    private var _tickPolys as Array = [];   // hour bars (polygons) or dots ([x, y])
+    private var _tickNums as Array = [];    // numerals [x, y, text]
+    private var _minTicks as Array = [];    // flat: x1, y1, x2, y2 (lines) or x, y (dots)
 
     function initialize() {
         WatchFace.initialize();
@@ -85,12 +91,15 @@ class Face extends WatchUi.WatchFace {
         ];
         _buf = null;
         _stamp = -1;
+        buildDial();
     }
 
     // Called on start and whenever a setting changed (app or watch menu).
     function reload() as Void {
         _cfg = [];
         for (var i = 0; i < Opt.COUNT; i++) { _cfg.add(Opt.read(i)); }
+        applyTheme();
+        buildDial();
 
         var data = [_cfg[Opt.F1_DATA], _cfg[Opt.F2_DATA], _cfg[Opt.F3_DATA],
                     _cfg[Opt.S1_DATA], _cfg[Opt.S2_DATA]];
@@ -100,11 +109,35 @@ class Face extends WatchUi.WatchFace {
         }
 
         var p = UserProfile.getProfile();
+        _metrics.totalGoal = Opt.TOTAL_GOALS[_cfg[Opt.TOTAL_CAL_GOAL]];
+        _metrics.activeGoal = Opt.ACTIVE_GOALS[_cfg[Opt.ACTIVE_CAL_GOAL]];
+        _metrics.loadProfile(p);
         var nf = _cfg[Opt.NIGHT_FROM];
         var nt = _cfg[Opt.NIGHT_TO];
         _nightFrom = nf > 0 ? (nf - 1) * 60 : minutes(p.sleepTime);
         _nightTo = nt > 0 ? (nt - 1) * 60 : minutes(p.wakeTime);
         _stamp = -1;
+    }
+
+    // A newly selected colour theme writes its colours into the single colour
+    // options once; afterwards they stay editable one by one.
+    private function applyTheme() as Void {
+        var th = _cfg[Opt.THEME];
+        if (th > 0 && Storage.getValue("theme") != th) {
+            var roles = Opt.THEME_ROLES;
+            var vals = Opt.THEMES[th - 1];
+            for (var k = 0; k < roles.size(); k++) {
+                var key = roles[k];
+                var v = vals[k];
+                if (key == Opt.SEC_HAND) {
+                    if (_cfg[key] == 0) { continue; }   // keep the second hand off
+                    v += 1;
+                }
+                _cfg[key] = v;
+                Properties.setValue(Opt.KEYS[key], v);
+            }
+        }
+        Storage.setValue("theme", th);
     }
 
     function onShow() as Void { _stamp = -1; }
@@ -161,38 +194,73 @@ class Face extends WatchUi.WatchFace {
     // ------------------------------------------------------------ dial
 
     // Hour marks run to the very edge of the display; minute marks are short
-    // and dim between them.
-    private function dial(dc as Graphics.Dc) as Void {
+    // and dim between them. The shapes are computed once in buildDial(), so
+    // the per-minute redraw only fills ready-made polygons.
+    private function buildDial() as Void {
         var ht = _cfg[Opt.HOUR_TICKS];
         var mt = _cfg[Opt.MIN_TICKS];
-        var hc = col(_cfg[Opt.HOUR_TICK_COLOR]);
-        var mc = col(_cfg[Opt.MIN_TICK_COLOR]);
+        _tickPolys = [];
+        _tickNums = [];
+        _minTicks = [];
         for (var k = 0; k < 60; k++) {
             var vx = _sin[k];
             var vy = -(_cos[k] as Float);
             if (k % 5 == 0) {
                 if (ht == 0) { continue; }
-                dc.setColor(hc, Graphics.COLOR_TRANSPARENT);
                 if (ht == 4 && k % 15 == 0) {
-                    text(dc, px(k, 198, true), px(k, 198, false), _fonts[3],
-                         ["12", "3", "6", "9"][k / 15], hc);
+                    _tickNums.add([px(k, 198, true), px(k, 198, false), ["12", "3", "6", "9"][k / 15]]);
                 } else if (ht == 3) {
-                    dc.fillCircle(px(k, 217, true), px(k, 217, false), sc(6));
+                    _tickPolys.add([px(k, 217, true), px(k, 217, false)]);
                 } else {
                     var from = ht == 2 ? 186 : 203;
                     if (k == 0) {
-                        bar(dc, vx, vy, from, 230, -5.5, 2.5, true);
-                        bar(dc, vx, vy, from, 230, 5.5, 2.5, true);
+                        _tickPolys.add(tickPoly(vx, vy, from, -5.5, 2.5));
+                        _tickPolys.add(tickPoly(vx, vy, from, 5.5, 2.5));
                     } else {
-                        bar(dc, vx, vy, from, 230, 0, 3.2, true);
+                        _tickPolys.add(tickPoly(vx, vy, from, 0, 3.2));
                     }
                 }
             } else if (mt == 1) {
-                pen(dc, mc, 2);
-                radial(dc, k, 217, 226);
+                _minTicks.addAll([px(k, 217, true), px(k, 217, false), px(k, 226, true), px(k, 226, false)]);
             } else if (mt == 2) {
-                dc.setColor(mc, Graphics.COLOR_TRANSPARENT);
-                dc.fillCircle(px(k, 221, true), px(k, 221, false), sc(2));
+                _minTicks.addAll([px(k, 221, true), px(k, 221, false)]);
+            }
+        }
+    }
+
+    // Hour bar from radius `from` to beyond the edge, round inner end only.
+    private function tickPoly(vx, vy, from, off, hw) as Array {
+        var pts = [pt(vx, vy, 232, off - hw), pt(vx, vy, 232, off + hw)];
+        for (var i = 0; i < 7; i++) {
+            pts.add(pt(vx, vy, from - hw * CAP_C[i], off - hw * CAP_S[i]));
+        }
+        return pts;
+    }
+
+    private function dial(dc as Graphics.Dc) as Void {
+        var hc = col(_cfg[Opt.HOUR_TICK_COLOR]);
+        dc.setColor(hc, Graphics.COLOR_TRANSPARENT);
+        var dots = _cfg[Opt.HOUR_TICKS] == 3;
+        for (var i = 0; i < _tickPolys.size(); i++) {
+            var t = _tickPolys[i] as Array;
+            if (dots) { dc.fillCircle(t[0], t[1], sc(6)); } else { dc.fillPolygon(t); }
+        }
+        for (var i = 0; i < _tickNums.size(); i++) {
+            var t = _tickNums[i] as Array;
+            text(dc, t[0], t[1], _fonts[3], t[2] as String, hc);
+        }
+        var mt = _cfg[Opt.MIN_TICKS];
+        var mc = col(_cfg[Opt.MIN_TICK_COLOR]);
+        if (mt == 1) {
+            pen(dc, mc, 2);
+            for (var i = 0; i < _minTicks.size(); i += 4) {
+                dc.drawLine(_minTicks[i], _minTicks[i + 1], _minTicks[i + 2], _minTicks[i + 3]);
+            }
+        } else if (mt == 2) {
+            dc.setColor(mc, Graphics.COLOR_TRANSPARENT);
+            var r = sc(2);
+            for (var i = 0; i < _minTicks.size(); i += 2) {
+                dc.fillCircle(_minTicks[i], _minTicks[i + 1], r);
             }
         }
     }
@@ -238,7 +306,7 @@ class Face extends WatchUi.WatchFace {
     private function progressArc(dc as Graphics.Dc, x as Number, y as Number, r as Number,
                                  f as Float, color as Number) as Void {
         var total = f * 360.0;
-        var n = (total / 12).toNumber() + 1;
+        var n = (total / 18).toNumber() + 1;
         for (var k = 0; k < n; k++) {
             var a0 = 90 - (total * k / n).toNumber();
             var a1 = 90 - (total * (k + 1) / n).toNumber() - (k < n - 1 ? 1 : 0);
@@ -343,7 +411,7 @@ class Face extends WatchUi.WatchFace {
         if (limit > 0) {
             var b = System.getSystemStats().battery.toNumber();
             if (b < limit) {
-                var bc = b <= 15 ? col(9) : col(_cfg[Opt.DATE_COLOR]);
+                var bc = b <= 15 ? tone(0xFF3B30) : col(_cfg[Opt.DATE_COLOR]);
                 var label = b + "%";
                 right(dc, xr, sc(dateY), _fonts[4], label, bc);
                 var bmp = smallIcon(4);
@@ -559,10 +627,6 @@ class Face extends WatchUi.WatchFace {
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         var w = (width * _s + 0.5).toNumber();
         dc.setPenWidth(w < 1 ? 1 : w);
-    }
-
-    private function radial(dc as Graphics.Dc, k as Number, r1 as Number, r2 as Number) as Void {
-        dc.drawLine(px(k, r1, true), px(k, r1, false), px(k, r2, true), px(k, r2, false));
     }
 
     // Filled bar along direction (vx, vy) from `from` to `to` (reference px),

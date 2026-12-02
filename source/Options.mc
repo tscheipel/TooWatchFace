@@ -8,92 +8,110 @@ module Met {
         NONE = 0,
         STEPS = 1,
         TOTAL_CAL = 2,
-        HEART_RATE = 3,
-        RESTING_HR = 4,
-        BODY_BATTERY = 5,
-        SLEEP_SCORE = 6,
-        STRESS = 7,
-        ALTITUDE = 8,
-        ASCENT = 9,
-        FLOORS = 10,
-        INTENSITY = 11,
-        DISTANCE = 12,
-        BATTERY = 13,
-        BATTERY_DAYS = 14,
-        NOTIFICATIONS = 15,
-        SUNRISE = 16,
-        SUNSET = 17,
-        NEXT_SUN = 18,
-        TEMPERATURE = 19,
-        PRESSURE = 20,
-        SPO2 = 21,
-        RESPIRATION = 22,
-        RECOVERY = 23,
-        VO2MAX = 24,
-        VO2MAX_BIKE = 25,
-        TRAINING_STATUS = 26,
-        RACE_5K = 27,
-        RACE_10K = 28,
-        RACE_HALF = 29,
-        RACE_FULL = 30,
-        RUN_WEEK = 31,
-        BIKE_WEEK = 32,
-        WEEK_NUMBER = 33,
-        NEXT_EVENT = 34
+        ACTIVE_CAL = 3,
+        HEART_RATE = 4,
+        RESTING_HR = 5,
+        BODY_BATTERY = 6,
+        SLEEP_SCORE = 7,
+        STRESS = 8,
+        ALTITUDE = 9,
+        ASCENT = 10,
+        FLOORS = 11,
+        INTENSITY = 12,
+        DISTANCE = 13,
+        BATTERY = 14,
+        BATTERY_DAYS = 15,
+        NOTIFICATIONS = 16,
+        SUNRISE = 17,
+        SUNSET = 18,
+        NEXT_SUN = 19,
+        TEMPERATURE = 20,
+        PRESSURE = 21,
+        SPO2 = 22,
+        RESPIRATION = 23,
+        RECOVERY = 24,
+        VO2MAX = 25,
+        VO2MAX_BIKE = 26,
+        TRAINING_STATUS = 27,
+        RACE_5K = 28,
+        RACE_10K = 29,
+        RACE_HALF = 30,
+        RACE_FULL = 31,
+        RUN_WEEK = 32,
+        BIKE_WEEK = 33,
+        WEEK_NUMBER = 34,
+        NEXT_EVENT = 35
     }
 }
 
 module Opt {
     enum {
-        F1_DATA = 0,
-        F1_RING = 1,
-        F1_COLOR = 2,
-        F2_DATA = 3,
-        F2_RING = 4,
-        F2_COLOR = 5,
-        F3_DATA = 6,
-        F3_RING = 7,
-        F3_COLOR = 8,
-        S1_DATA = 9,
-        S1_COLOR = 10,
-        S2_DATA = 11,
-        S2_COLOR = 12,
-        VALUE_COLOR = 13,
-        FIELD_BG = 14,
-        DIGITAL = 15,
-        HOUR_COLOR = 16,
-        MIN_COLOR = 17,
-        TIME_STYLE = 18,
-        DATE_FORMAT = 19,
-        DATE_COLOR = 20,
-        DAY_COLOR = 21,
-        BATT_LIMIT = 22,
-        SHOW_ALARM = 23,
-        SHOW_DND = 24,
-        SHOW_BT = 25,
-        SHOW_NOTIFY = 26,
-        STATUS_COLOR = 27,
-        HOUR_TICKS = 28,
-        HOUR_TICK_COLOR = 29,
-        MIN_TICKS = 30,
-        MIN_TICK_COLOR = 31,
-        HAND_STYLE = 32,
-        HOUR_HAND = 33,
-        MIN_HAND = 34,
-        SEC_HAND = 35,
-        NIGHT_MODE = 36,
-        NIGHT_FROM = 37,
-        NIGHT_TO = 38,
-        COUNT = 39
+        THEME = 0,
+        F1_DATA = 1,
+        F1_RING = 2,
+        F1_COLOR = 3,
+        F2_DATA = 4,
+        F2_RING = 5,
+        F2_COLOR = 6,
+        F3_DATA = 7,
+        F3_RING = 8,
+        F3_COLOR = 9,
+        S1_DATA = 10,
+        S1_COLOR = 11,
+        S2_DATA = 12,
+        S2_COLOR = 13,
+        VALUE_COLOR = 14,
+        FIELD_BG = 15,
+        TOTAL_CAL_GOAL = 16,
+        ACTIVE_CAL_GOAL = 17,
+        DIGITAL = 18,
+        HOUR_COLOR = 19,
+        MIN_COLOR = 20,
+        TIME_STYLE = 21,
+        DATE_FORMAT = 22,
+        DATE_COLOR = 23,
+        DAY_COLOR = 24,
+        BATT_LIMIT = 25,
+        SHOW_ALARM = 26,
+        SHOW_DND = 27,
+        SHOW_BT = 28,
+        SHOW_NOTIFY = 29,
+        STATUS_COLOR = 30,
+        HOUR_TICKS = 31,
+        HOUR_TICK_COLOR = 32,
+        MIN_TICKS = 33,
+        MIN_TICK_COLOR = 34,
+        HAND_STYLE = 35,
+        HOUR_HAND = 36,
+        MIN_HAND = 37,
+        SEC_HAND = 38,
+        NIGHT_MODE = 39,
+        NIGHT_FROM = 40,
+        NIGHT_TO = 41,
+        COUNT = 42
     }
 
-    const KEYS = ["f1d", "f1r", "f1c", "f2d", "f2r", "f2c", "f3d", "f3r", "f3c", "s1d", "s1c", "s2d", "s2c", "vc", "fb", "dg", "hc", "mc", "ts", "df", "dc", "dy", "bt", "al", "dn", "bl", "nt", "sc", "ht", "hk", "mt", "mk", "hs", "hh", "mh", "sh", "nm", "nf", "nu"];
-    const DEFAULTS = [1, 1, 5, 2, 1, 12, 3, 0, 12, 8, 3, 7, 3, 3, 1, 1, 5, 0, 0, 1, 5, 0, 3, 1, 1, 1, 0, 1, 1, 3, 1, 2, 0, 1, 0, 10, 0, 0, 0];
+    const KEYS = ["th", "f1d", "f1r", "f1c", "f2d", "f2r", "f2c", "f3d", "f3r", "f3c", "s1d", "s1c", "s2d", "s2c", "vc", "fb", "tg", "ag", "dg", "hc", "mc", "ts", "df", "dc", "dy", "bt", "al", "dn", "bl", "nt", "sc", "ht", "hk", "mt", "mk", "hs", "hh", "mh", "sh", "nm", "nf", "nu"];
+    const DEFAULTS = [1, 1, 1, 11, 2, 1, 7, 4, 0, 6, 9, 14, 6, 14, 2, 1, 5, 3, 1, 11, 0, 0, 1, 11, 0, 3, 1, 1, 1, 0, 3, 1, 2, 1, 4, 0, 3, 0, 7, 0, 0, 0];
     // Index into list() per option, and the number of choices per list.
-    const LIST = [0, 3, 1, 0, 3, 1, 0, 3, 1, 0, 1, 0, 1, 1, 4, 5, 1, 1, 11, 6, 1, 1, 7, 4, 4, 4, 4, 1, 8, 1, 9, 1, 10, 1, 1, 2, 12, 13, 14];
-    const SIZES = [35, 15, 16, 3, 2, 3, 7, 8, 5, 3, 4, 2, 3, 25, 25];
-    const COLORS = [0xFFFFFF, 0xC5CED6, 0x6E7A86, 0x8DB9F5, 0x3D8BFF, 0x4FB5A5, 0x5CCB6A, 0xF2CF4A, 0xFF9640, 0xE8463C, 0x6A1828, 0xEE6AAE, 0xB49CDF, 0x8B63D6, 0x2E353C];
+    const LIST = [3, 0, 4, 1, 0, 4, 1, 0, 4, 1, 0, 1, 0, 1, 1, 5, 6, 7, 8, 1, 1, 14, 9, 1, 1, 10, 5, 5, 5, 5, 1, 11, 1, 12, 1, 13, 1, 1, 2, 15, 16, 17];
+    const SIZES = [36, 20, 21, 9, 3, 2, 12, 10, 3, 7, 8, 5, 3, 4, 2, 3, 25, 25];
+    const COLORS = [0xFFFFFF, 0xFFF0DC, 0xE3E6E8, 0xC5CED6, 0x6E7A86, 0x2E353C, 0xFF3B30, 0xFF8A00, 0xFFB300, 0xFFD60A, 0xA8E000, 0x30D158, 0x3CC8B4, 0x40C8F5, 0x8DB9F5, 0x2F8CFF, 0x9F6BFF, 0xB49CDF, 0xFF4F9A, 0xE040FB];
     const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];
+    const TOTAL_GOALS = [1500, 1800, 2000, 2200, 2400, 2500, 2600, 2800, 3000, 3200, 3500, 4000];
+    const ACTIVE_GOALS = [200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500];
+    // Colour options set by a theme, and per theme the colour index per role.
+    const THEME_ROLES = [F1_COLOR, F2_COLOR, F3_COLOR, S1_COLOR, S2_COLOR, VALUE_COLOR, HOUR_COLOR, MIN_COLOR, DATE_COLOR, DAY_COLOR, STATUS_COLOR, HOUR_TICK_COLOR, MIN_TICK_COLOR, HOUR_HAND, MIN_HAND, SEC_HAND];
+    const THEMES = [
+        [11, 7, 6, 14, 14, 2, 11, 0, 11, 0, 3, 2, 4, 3, 0, 6], // Standard
+        [12, 17, 17, 14, 14, 14, 12, 0, 12, 0, 3, 14, 4, 3, 0, 6], // Summit
+        [14, 13, 15, 14, 14, 0, 14, 0, 14, 0, 3, 3, 4, 3, 0, 7], // Polar
+        [7, 8, 6, 8, 8, 1, 7, 1, 7, 1, 8, 8, 4, 1, 1, 9], // Glut
+        [11, 10, 12, 10, 10, 0, 11, 0, 10, 0, 3, 11, 4, 3, 0, 7], // Wald
+        [17, 18, 16, 17, 17, 0, 17, 0, 18, 0, 3, 17, 4, 3, 0, 12], // Lavendel
+        [19, 13, 10, 13, 19, 0, 13, 0, 19, 0, 3, 13, 5, 0, 0, 9], // Neon
+        [3, 3, 3, 3, 3, 0, 0, 3, 3, 0, 3, 0, 5, 0, 0, 6], // Mono
+    ];
 
     function read(i as Number) as Number {
         var v = Properties.getValue(KEYS[i]);
@@ -103,17 +121,18 @@ module Opt {
 
     // Icon bitmap per metric id (null = no icon).
     function icon(metric as Number) as ResourceId or Null {
-        return [null, Rez.Drawables.I_steps, Rez.Drawables.I_totalcal, Rez.Drawables.I_hr, Rez.Drawables.I_resthr, Rez.Drawables.I_bodybattery, Rez.Drawables.I_sleep, Rez.Drawables.I_stress, Rez.Drawables.I_altitude, Rez.Drawables.I_ascent, Rez.Drawables.I_floors, Rez.Drawables.I_intensity, Rez.Drawables.I_distance, Rez.Drawables.I_battery, Rez.Drawables.I_battdays, Rez.Drawables.I_notify, Rez.Drawables.I_sunrise, Rez.Drawables.I_sunset, Rez.Drawables.I_sunrise, Rez.Drawables.I_temp, Rez.Drawables.I_pressure, Rez.Drawables.I_spo2, Rez.Drawables.I_resp, Rez.Drawables.I_recovery, Rez.Drawables.I_vo2, Rez.Drawables.I_vo2bike, Rez.Drawables.I_training, Rez.Drawables.I_race, Rez.Drawables.I_race, Rez.Drawables.I_race, Rez.Drawables.I_race, Rez.Drawables.I_run, Rez.Drawables.I_bike, Rez.Drawables.I_week, Rez.Drawables.I_event][metric];
+        return [null, Rez.Drawables.I_steps, Rez.Drawables.I_totalcal, Rez.Drawables.I_activecal, Rez.Drawables.I_hr, Rez.Drawables.I_resthr, Rez.Drawables.I_bodybattery, Rez.Drawables.I_sleep, Rez.Drawables.I_stress, Rez.Drawables.I_altitude, Rez.Drawables.I_ascent, Rez.Drawables.I_floors, Rez.Drawables.I_intensity, Rez.Drawables.I_distance, Rez.Drawables.I_battery, Rez.Drawables.I_battdays, Rez.Drawables.I_notify, Rez.Drawables.I_sunrise, Rez.Drawables.I_sunset, Rez.Drawables.I_sunrise, Rez.Drawables.I_temp, Rez.Drawables.I_pressure, Rez.Drawables.I_spo2, Rez.Drawables.I_resp, Rez.Drawables.I_recovery, Rez.Drawables.I_vo2, Rez.Drawables.I_vo2bike, Rez.Drawables.I_training, Rez.Drawables.I_race, Rez.Drawables.I_race, Rez.Drawables.I_race, Rez.Drawables.I_race, Rez.Drawables.I_run, Rez.Drawables.I_bike, Rez.Drawables.I_week, Rez.Drawables.I_event][metric];
     }
 
     // ---- on-device menu tables (only loaded while the menu is open) ----
     function groupTitles() as Array<ResourceId> {
-        return [Rez.Strings.G0, Rez.Strings.G1, Rez.Strings.G2, Rez.Strings.G3, Rez.Strings.G4, Rez.Strings.G5];
+        return [Rez.Strings.G0, Rez.Strings.G1, Rez.Strings.G2, Rez.Strings.G3, Rez.Strings.G4, Rez.Strings.G5, Rez.Strings.G6];
     }
 
     function groupItems(g as Number) as Array<Number> {
         return [
-            [F1_DATA, F1_RING, F1_COLOR, F2_DATA, F2_RING, F2_COLOR, F3_DATA, F3_RING, F3_COLOR, S1_DATA, S1_COLOR, S2_DATA, S2_COLOR, VALUE_COLOR, FIELD_BG],
+            [THEME],
+            [F1_DATA, F1_RING, F1_COLOR, F2_DATA, F2_RING, F2_COLOR, F3_DATA, F3_RING, F3_COLOR, S1_DATA, S1_COLOR, S2_DATA, S2_COLOR, VALUE_COLOR, FIELD_BG, TOTAL_CAL_GOAL, ACTIVE_CAL_GOAL],
             [DIGITAL, HOUR_COLOR, MIN_COLOR, TIME_STYLE, DATE_FORMAT, DATE_COLOR, DAY_COLOR, BATT_LIMIT],
             [SHOW_ALARM, SHOW_DND, SHOW_BT, SHOW_NOTIFY, STATUS_COLOR],
             [HOUR_TICKS, HOUR_TICK_COLOR, MIN_TICKS, MIN_TICK_COLOR],
@@ -123,26 +142,29 @@ module Opt {
     }
 
     function title(i as Number) as ResourceId {
-        return [Rez.Strings.T_f1d, Rez.Strings.T_f1r, Rez.Strings.T_f1c, Rez.Strings.T_f2d, Rez.Strings.T_f2r, Rez.Strings.T_f2c, Rez.Strings.T_f3d, Rez.Strings.T_f3r, Rez.Strings.T_f3c, Rez.Strings.T_s1d, Rez.Strings.T_s1c, Rez.Strings.T_s2d, Rez.Strings.T_s2c, Rez.Strings.T_vc, Rez.Strings.T_fb, Rez.Strings.T_dg, Rez.Strings.T_hc, Rez.Strings.T_mc, Rez.Strings.T_ts, Rez.Strings.T_df, Rez.Strings.T_dc, Rez.Strings.T_dy, Rez.Strings.T_bt, Rez.Strings.T_al, Rez.Strings.T_dn, Rez.Strings.T_bl, Rez.Strings.T_nt, Rez.Strings.T_sc, Rez.Strings.T_ht, Rez.Strings.T_hk, Rez.Strings.T_mt, Rez.Strings.T_mk, Rez.Strings.T_hs, Rez.Strings.T_hh, Rez.Strings.T_mh, Rez.Strings.T_sh, Rez.Strings.T_nm, Rez.Strings.T_nf, Rez.Strings.T_nu][i];
+        return [Rez.Strings.T_th, Rez.Strings.T_f1d, Rez.Strings.T_f1r, Rez.Strings.T_f1c, Rez.Strings.T_f2d, Rez.Strings.T_f2r, Rez.Strings.T_f2c, Rez.Strings.T_f3d, Rez.Strings.T_f3r, Rez.Strings.T_f3c, Rez.Strings.T_s1d, Rez.Strings.T_s1c, Rez.Strings.T_s2d, Rez.Strings.T_s2c, Rez.Strings.T_vc, Rez.Strings.T_fb, Rez.Strings.T_tg, Rez.Strings.T_ag, Rez.Strings.T_dg, Rez.Strings.T_hc, Rez.Strings.T_mc, Rez.Strings.T_ts, Rez.Strings.T_df, Rez.Strings.T_dc, Rez.Strings.T_dy, Rez.Strings.T_bt, Rez.Strings.T_al, Rez.Strings.T_dn, Rez.Strings.T_bl, Rez.Strings.T_nt, Rez.Strings.T_sc, Rez.Strings.T_ht, Rez.Strings.T_hk, Rez.Strings.T_mt, Rez.Strings.T_mk, Rez.Strings.T_hs, Rez.Strings.T_hh, Rez.Strings.T_mh, Rez.Strings.T_sh, Rez.Strings.T_nm, Rez.Strings.T_nf, Rez.Strings.T_nu][i];
     }
 
     function choices(i as Number) as Array<ResourceId> {
         var l = LIST[i];
-        if (l == 0) { return [Rez.Strings.S_Leer, Rez.Strings.S_Schritte, Rez.Strings.S_Gesamtkalorien, Rez.Strings.S_Herzfrequenz, Rez.Strings.S_Ruhepuls, Rez.Strings.S_Body_Battery, Rez.Strings.S_Schlafwert, Rez.Strings.S_Stress, Rez.Strings.S_H_he, Rez.Strings.S_H_henmeter_heute, Rez.Strings.S_Etagen, Rez.Strings.S_Intensit_tsminuten, Rez.Strings.S_Distanz_heute, Rez.Strings.S_Uhrenakku, Rez.Strings.S_Akku_Restlaufzeit, Rez.Strings.S_Benachrichtigungen, Rez.Strings.S_Sonnenaufgang, Rez.Strings.S_Sonnenuntergang, Rez.Strings.S_N_chster_Sonnenstand, Rez.Strings.S_Temperatur, Rez.Strings.S_Luftdruck, Rez.Strings.S_Pulsoxymetrie, Rez.Strings.S_Atemfrequenz, Rez.Strings.S_Erholungszeit, Rez.Strings.S_VO2max_Laufen, Rez.Strings.S_VO2max_Rad, Rez.Strings.S_Trainingsstatus, Rez.Strings.S_Prognose_5_km, Rez.Strings.S_Prognose_10_km, Rez.Strings.S_Prognose_Halbmarathon, Rez.Strings.S_Prognose_Marathon, Rez.Strings.S_Laufdistanz_Woche, Rez.Strings.S_Raddistanz_Woche, Rez.Strings.S_Kalenderwoche, Rez.Strings.S_N_chster_Termin]; }
-        if (l == 1) { return [Rez.Strings.S_Wei, Rez.Strings.S_Silber, Rez.Strings.S_Grau, Rez.Strings.S_Eisblau, Rez.Strings.S_Blau, Rez.Strings.S_T_rkis, Rez.Strings.S_Gr_n, Rez.Strings.S_Gelb, Rez.Strings.S_Orange, Rez.Strings.S_Rot, Rez.Strings.S_Bordeaux, Rez.Strings.S_Pink, Rez.Strings.S_Lavendel, Rez.Strings.S_Violett, Rez.Strings.S_Dunkelgrau]; }
-        if (l == 2) { return [Rez.Strings.S_Aus, Rez.Strings.S_Wei, Rez.Strings.S_Silber, Rez.Strings.S_Grau, Rez.Strings.S_Eisblau, Rez.Strings.S_Blau, Rez.Strings.S_T_rkis, Rez.Strings.S_Gr_n, Rez.Strings.S_Gelb, Rez.Strings.S_Orange, Rez.Strings.S_Rot, Rez.Strings.S_Bordeaux, Rez.Strings.S_Pink, Rez.Strings.S_Lavendel, Rez.Strings.S_Violett, Rez.Strings.S_Dunkelgrau]; }
-        if (l == 3) { return [Rez.Strings.S_Aus, Rez.Strings.S_Erf_llungskreis, Rez.Strings.S_Voller_Kreis]; }
-        if (l == 4) { return [Rez.Strings.S_Aus, Rez.Strings.S_Ein]; }
-        if (l == 5) { return [Rez.Strings.S_Aus, Rez.Strings.S_Zweizeilig, Rez.Strings.S_Einzeilig]; }
-        if (l == 6) { return [Rez.Strings.S_Aus, Rez.Strings.S_Nov_29, Rez.Strings.S_29_Nov, Rez.Strings.S_Sa_29, Rez.Strings.S_Sa_29_11, Rez.Strings.S_29_11, Rez.Strings.S_Sa_29_Nov]; }
-        if (l == 7) { return [Rez.Strings.S_Aus, Rez.Strings.S_unter_10, Rez.Strings.S_unter_15, Rez.Strings.S_unter_20, Rez.Strings.S_unter_25, Rez.Strings.S_unter_30, Rez.Strings.S_unter_50, Rez.Strings.S_Immer]; }
-        if (l == 8) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Lange_Striche, Rez.Strings.S_Punkte, Rez.Strings.S_Striche___Ziffern]; }
-        if (l == 9) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Punkte]; }
-        if (l == 10) { return [Rez.Strings.S_Modern, Rez.Strings.S_Stab, Rez.Strings.S_Schwert, Rez.Strings.S_Skelett]; }
-        if (l == 11) { return [Rez.Strings.S_Fett, Rez.Strings.S_Schlank]; }
-        if (l == 12) { return [Rez.Strings.S_Aus, Rez.Strings.S_Gedimmt, Rez.Strings.S_Rot]; }
-        if (l == 13) { return [Rez.Strings.S_Schlafenszeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
-        if (l == 14) { return [Rez.Strings.S_Weckzeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
+        if (l == 0) { return [Rez.Strings.S_Leer, Rez.Strings.S_Schritte, Rez.Strings.S_Gesamtkalorien, Rez.Strings.S_Aktivkalorien, Rez.Strings.S_Herzfrequenz, Rez.Strings.S_Ruhepuls, Rez.Strings.S_Body_Battery, Rez.Strings.S_Schlafwert, Rez.Strings.S_Stress, Rez.Strings.S_H_he, Rez.Strings.S_H_henmeter_heute, Rez.Strings.S_Etagen, Rez.Strings.S_Intensit_tsminuten, Rez.Strings.S_Distanz_heute, Rez.Strings.S_Uhrenakku, Rez.Strings.S_Akku_Restlaufzeit, Rez.Strings.S_Benachrichtigungen, Rez.Strings.S_Sonnenaufgang, Rez.Strings.S_Sonnenuntergang, Rez.Strings.S_N_chster_Sonnenstand, Rez.Strings.S_Temperatur, Rez.Strings.S_Luftdruck, Rez.Strings.S_Pulsoxymetrie, Rez.Strings.S_Atemfrequenz, Rez.Strings.S_Erholungszeit, Rez.Strings.S_VO2max_Laufen, Rez.Strings.S_VO2max_Rad, Rez.Strings.S_Trainingsstatus, Rez.Strings.S_Prognose_5_km, Rez.Strings.S_Prognose_10_km, Rez.Strings.S_Prognose_Halbmarathon, Rez.Strings.S_Prognose_Marathon, Rez.Strings.S_Laufdistanz_Woche, Rez.Strings.S_Raddistanz_Woche, Rez.Strings.S_Kalenderwoche, Rez.Strings.S_N_chster_Termin]; }
+        if (l == 1) { return [Rez.Strings.S_Wei, Rez.Strings.S_Warmwei, Rez.Strings.S_Hellgrau, Rez.Strings.S_Silber, Rez.Strings.S_Grau, Rez.Strings.S_Dunkelgrau, Rez.Strings.S_Rot, Rez.Strings.S_Orange, Rez.Strings.S_Bernstein, Rez.Strings.S_Gelb, Rez.Strings.S_Limette, Rez.Strings.S_Gr_n, Rez.Strings.S_T_rkis, Rez.Strings.S_Cyan, Rez.Strings.S_Eisblau, Rez.Strings.S_Blau, Rez.Strings.S_Violett, Rez.Strings.S_Lavendel, Rez.Strings.S_Pink, Rez.Strings.S_Magenta]; }
+        if (l == 2) { return [Rez.Strings.S_Aus, Rez.Strings.S_Wei, Rez.Strings.S_Warmwei, Rez.Strings.S_Hellgrau, Rez.Strings.S_Silber, Rez.Strings.S_Grau, Rez.Strings.S_Dunkelgrau, Rez.Strings.S_Rot, Rez.Strings.S_Orange, Rez.Strings.S_Bernstein, Rez.Strings.S_Gelb, Rez.Strings.S_Limette, Rez.Strings.S_Gr_n, Rez.Strings.S_T_rkis, Rez.Strings.S_Cyan, Rez.Strings.S_Eisblau, Rez.Strings.S_Blau, Rez.Strings.S_Violett, Rez.Strings.S_Lavendel, Rez.Strings.S_Pink, Rez.Strings.S_Magenta]; }
+        if (l == 3) { return [Rez.Strings.S_Eigene, Rez.Strings.S_Standard, Rez.Strings.S_Summit, Rez.Strings.S_Polar, Rez.Strings.S_Glut, Rez.Strings.S_Wald, Rez.Strings.S_Lavendel, Rez.Strings.S_Neon, Rez.Strings.S_Mono]; }
+        if (l == 4) { return [Rez.Strings.S_Aus, Rez.Strings.S_Erf_llungskreis, Rez.Strings.S_Voller_Kreis]; }
+        if (l == 5) { return [Rez.Strings.S_Aus, Rez.Strings.S_Ein]; }
+        if (l == 6) { return [Rez.Strings.S_1500_kcal, Rez.Strings.S_1800_kcal, Rez.Strings.S_2000_kcal, Rez.Strings.S_2200_kcal, Rez.Strings.S_2400_kcal, Rez.Strings.S_2500_kcal, Rez.Strings.S_2600_kcal, Rez.Strings.S_2800_kcal, Rez.Strings.S_3000_kcal, Rez.Strings.S_3200_kcal, Rez.Strings.S_3500_kcal, Rez.Strings.S_4000_kcal]; }
+        if (l == 7) { return [Rez.Strings.S_200_kcal, Rez.Strings.S_300_kcal, Rez.Strings.S_400_kcal, Rez.Strings.S_500_kcal, Rez.Strings.S_600_kcal, Rez.Strings.S_700_kcal, Rez.Strings.S_800_kcal, Rez.Strings.S_1000_kcal, Rez.Strings.S_1200_kcal, Rez.Strings.S_1500_kcal]; }
+        if (l == 8) { return [Rez.Strings.S_Aus, Rez.Strings.S_Zweizeilig, Rez.Strings.S_Einzeilig]; }
+        if (l == 9) { return [Rez.Strings.S_Aus, Rez.Strings.S_Nov_29, Rez.Strings.S_29_Nov, Rez.Strings.S_Sa_29, Rez.Strings.S_Sa_29_11, Rez.Strings.S_29_11, Rez.Strings.S_Sa_29_Nov]; }
+        if (l == 10) { return [Rez.Strings.S_Aus, Rez.Strings.S_unter_10, Rez.Strings.S_unter_15, Rez.Strings.S_unter_20, Rez.Strings.S_unter_25, Rez.Strings.S_unter_30, Rez.Strings.S_unter_50, Rez.Strings.S_Immer]; }
+        if (l == 11) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Lange_Striche, Rez.Strings.S_Punkte, Rez.Strings.S_Striche___Ziffern]; }
+        if (l == 12) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Punkte]; }
+        if (l == 13) { return [Rez.Strings.S_Modern, Rez.Strings.S_Stab, Rez.Strings.S_Schwert, Rez.Strings.S_Skelett]; }
+        if (l == 14) { return [Rez.Strings.S_Fett, Rez.Strings.S_Schlank]; }
+        if (l == 15) { return [Rez.Strings.S_Aus, Rez.Strings.S_Gedimmt, Rez.Strings.S_Rot]; }
+        if (l == 16) { return [Rez.Strings.S_Schlafenszeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
+        if (l == 17) { return [Rez.Strings.S_Weckzeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
         return [];
     }
 }

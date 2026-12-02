@@ -1,40 +1,43 @@
 <properties>
+    <property id="th" type="number">1</property>
     <property id="f1d" type="number">1</property>
     <property id="f1r" type="number">1</property>
-    <property id="f1c" type="number">5</property>
+    <property id="f1c" type="number">11</property>
     <property id="f2d" type="number">2</property>
     <property id="f2r" type="number">1</property>
-    <property id="f2c" type="number">12</property>
-    <property id="f3d" type="number">3</property>
+    <property id="f2c" type="number">7</property>
+    <property id="f3d" type="number">4</property>
     <property id="f3r" type="number">0</property>
-    <property id="f3c" type="number">12</property>
-    <property id="s1d" type="number">8</property>
-    <property id="s1c" type="number">3</property>
-    <property id="s2d" type="number">7</property>
-    <property id="s2c" type="number">3</property>
-    <property id="vc" type="number">3</property>
+    <property id="f3c" type="number">6</property>
+    <property id="s1d" type="number">9</property>
+    <property id="s1c" type="number">14</property>
+    <property id="s2d" type="number">6</property>
+    <property id="s2c" type="number">14</property>
+    <property id="vc" type="number">2</property>
     <property id="fb" type="number">1</property>
+    <property id="tg" type="number">5</property>
+    <property id="ag" type="number">3</property>
     <property id="dg" type="number">1</property>
-    <property id="hc" type="number">5</property>
+    <property id="hc" type="number">11</property>
     <property id="mc" type="number">0</property>
     <property id="ts" type="number">0</property>
     <property id="df" type="number">1</property>
-    <property id="dc" type="number">5</property>
+    <property id="dc" type="number">11</property>
     <property id="dy" type="number">0</property>
     <property id="bt" type="number">3</property>
     <property id="al" type="number">1</property>
     <property id="dn" type="number">1</property>
     <property id="bl" type="number">1</property>
     <property id="nt" type="number">0</property>
-    <property id="sc" type="number">1</property>
+    <property id="sc" type="number">3</property>
     <property id="ht" type="number">1</property>
-    <property id="hk" type="number">3</property>
+    <property id="hk" type="number">2</property>
     <property id="mt" type="number">1</property>
-    <property id="mk" type="number">2</property>
+    <property id="mk" type="number">4</property>
     <property id="hs" type="number">0</property>
-    <property id="hh" type="number">1</property>
+    <property id="hh" type="number">3</property>
     <property id="mh" type="number">0</property>
-    <property id="sh" type="number">10</property>
+    <property id="sh" type="number">7</property>
     <property id="nm" type="number">0</property>
     <property id="nf" type="number">0</property>
     <property id="nu" type="number">0</property>
