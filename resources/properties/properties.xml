@@ -15,6 +15,11 @@
     <property id="s2c" type="number">14</property>
     <property id="vc" type="number">2</property>
     <property id="fb" type="number">1</property>
+    <property id="og" type="number">0</property>
+    <property id="ov" type="number">0</property>
+    <property id="ogr" type="number">0</property>
+    <property id="ogk" type="number">0</property>
+    <property id="oi" type="number">0</property>
     <property id="tg" type="number">5</property>
     <property id="ag" type="number">3</property>
     <property id="dg" type="number">1</property>

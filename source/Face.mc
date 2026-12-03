@@ -507,6 +507,8 @@ class Face extends WatchUi.WatchFace {
         var d = _metrics.read(m);
         if (m == Met.HEART_RATE) { _hrShown = d[0] as String; }
 
+        var reached = ring == 1 && d[1] != null && (d[1] as Float) >= 1.0 && m != Met.HEART_RATE;
+        var addOn = _cfg[Opt.OVER_ICON];   // 1 check + factor, 2 percent, 3 icon check, 4 icon factor, 5 factor below
         if (_cfg[Opt.FIELD_BG] == 1) {
             dc.setColor(shade(fc, 13), Graphics.COLOR_TRANSPARENT);
             dc.fillCircle(x, y, r - sc(3));
@@ -527,31 +529,179 @@ class Face extends WatchUi.WatchFace {
         }
 
         iconRow(dc, iconFor(i, m), d, x, y - sc(24), fc);
+        var times = reached ? (d[1] as Float).toNumber() : 0;
+        if (reached && (addOn == 3 || (addOn == 4 && times < 2))) {
+            dc.setColor(fc, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x + sc(17), y - sc(14), sc(8));
+            check(dc, x + sc(17), y - sc(14), sc(10), Graphics.COLOR_BLACK, 2);
+        } else if (reached && addOn == 4) {
+            // Factor in the filled badge from 2x on.
+            var t = times + "\u00d7";
+            var tf = fontAt(17, true);
+            var bw = dc.getTextWidthInPixels(t, tf) + sc(8);
+            var bh = sc(18);
+            if (bw < bh) { bw = bh; }
+            dc.setColor(fc, Graphics.COLOR_TRANSPARENT);
+            dc.fillRoundedRectangle(x + sc(17) - bw / 2, y - sc(14) - bh / 2, bw, bh, bh / 2);
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + sc(17), y - sc(14), tf, t, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        }
         var value = d[0] as String;
         var p = pct(Opt.F1_SIZE + i);
         var fnt = fit(dc, value, sc(102), [fsz(40, p), fsz(33, p), fsz(26, p), fsz(21, p)]);
         text(dc, x, y + sc(15), fnt, value, col(_cfg[Opt.VALUE_COLOR]));
+        if (reached && addOn == 2) {
+            text(dc, x, y + sc(42), fontAt(fsz(18, p), true), ((d[1] as Float) * 100).toNumber() + " %", fc);
+        } else if (reached && addOn == 5) {
+            // Factor below the value from 2x on, a small check before that.
+            if (times >= 2) {
+                text(dc, x, y + sc(42), fontAt(fsz(18, p), true), times + "\u00d7", fc);
+            } else {
+                check(dc, x, y + sc(42), sc(12), fc, 2);
+            }
+        }
     }
 
-    // Arc from 12 o'clock clockwise, dark-to-bright gradient, round caps.
+    // Goal ring from 12 o'clock clockwise. Below 100 %: dark-to-bright gradient.
+    // From 100 %: "Ring bei erreichtem Ziel" (gradient or solid), optionally
+    // "Übererfüllung Ring" (keeps running over the first lap) and the
+    // "Übererfüllung Zusatzicon" check + factor at 12 o'clock.
     private function progressArc(dc as Graphics.Dc, x as Number, y as Number, r as Number,
                                  f as Float, color as Number) as Void {
-        var total = f * 360.0;
-        var n = (total / 18).toNumber() + 1;
+        if (f < 1.0) {
+            gradArc(dc, x, y, r, f * 360.0, color, 8, true);
+            return;
+        }
+        var full = _cfg[Opt.GOAL_RING] == 1;
+        var over = f - 1.0;
+        var rest = over - over.toNumber();       // part of the running lap
+        var turn = _cfg[Opt.OVER_GRAD];
+        if (_cfg[Opt.OVER_RING] == 1 && !full && turn > 0 && rest > 0.004) {
+            // Gradient turns with the head instead of restarting at 12 o'clock.
+            var head = rest * 360.0;
+            // 360: darkest right behind the head. 540: the gradient spans one and a
+            // half laps, so the visible lap starts mid-bright behind the head.
+            // Optional bright head: right after the goal the new lap is fully
+            // bright from 12 o'clock; once it is as long as the setting, the bright
+            // part travels with the head and the gradient follows behind it.
+            var core = [0, 60, 120, 180][_cfg[Opt.OVER_CORE]];
+            var b = head < core ? head : core;
+            // Same slope as without the bright head: the gradient (virtually 360
+            // or 540 degrees long, 15 % -> 100 %) is shifted by the bright part,
+            // so its dark end only reaches the brightness it has there.
+            var span = turn == 1 ? 360.0 : 540.0;
+            var lo = (100 - 85 * (360.0 - b) / span + 0.5).toNumber();
+            gradFrom(dc, x, y, r, head, 360.0 - b, color, 8, lo);
+            if (b > 0) {
+                pen(dc, color, 8);
+                dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, wrap((90 - (head - b)).toNumber()), wrap((90 - head).toNumber()));
+                var cap = ((8 * _s + 0.5).toNumber()) / 2.0 - 0.5;
+                var e = Math.toRadians(90 - head);
+                dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+                dc.fillCircle(x + r * Math.cos(e), y - r * Math.sin(e), cap);
+            }
+        } else {
+            lap(dc, x, y, r, color, full);
+        }
+        if (_cfg[Opt.OVER_RING] == 1 && (full || turn == 0)) {
+            if (rest > 0.004) {
+                headShadow(dc, x, y, r, rest * 360.0, 8);
+                if (full) {
+                    solidArc(dc, x, y, r, rest * 360.0, color, 8);
+                } else {
+                    gradArc(dc, x, y, r, rest * 360.0, color, 8, true);
+                }
+            }
+        }
+        if (_cfg[Opt.OVER_ICON] == 1) {
+            // Check mark at 12 o'clock, factor beside it from 2x on.
+            dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(x, y - r, sc(10));
+            check(dc, x, y - r, sc(12), Graphics.COLOR_WHITE, 3);
+            var n = f.toNumber();
+            if (n >= 2) {
+                var t = n + "\u00d7";
+                var tf = fontAt(18, true);
+                var tw = dc.getTextWidthInPixels(t, tf);
+                dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+                dc.fillRoundedRectangle(x + sc(10), y - r - sc(10), tw + sc(6), sc(20), sc(5));
+                dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+                dc.drawText(x + sc(13), y - r, tf, t, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+            }
+        }
+    }
+
+    // Gradient arc starting `from` degrees clockwise of 12 o'clock, `deg` long,
+    // from `lo` % brightness to full colour; bright round cap at the head.
+    private function gradFrom(dc as Graphics.Dc, x as Number, y as Number, r as Number, from as Float,
+                              deg as Float, color as Number, width as Number, lo as Number) as Void {
+        var n = (deg / 18).toNumber() + 1;
         for (var k = 0; k < n; k++) {
-            var a0 = 90 - (total * k / n).toNumber();
-            var a1 = 90 - (total * (k + 1) / n).toNumber() - (k < n - 1 ? 1 : 0);
-            pen(dc, shade(color, 35 + 65 * (k + 1) / n), 8);
+            var a0 = (90 - (from + deg * k / n)).toNumber();
+            var a1 = (90 - (from + deg * (k + 1) / n)).toNumber() - (k < n - 1 ? 1 : 0);
+            pen(dc, shade(color, lo + (100 - lo) * (k + 1) / n), width);
             dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, wrap(a0), wrap(a1));
         }
-        // Cap radius = exactly half the pen width, so the ends do not bulge.
-        var w = (8 * _s + 0.5).toNumber();
-        var cap = w / 2.0 - 0.5;
-        dc.setColor(shade(color, 35 + 65 / n), Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y - r, cap);
-        var e = Math.toRadians(90 - total);
+        var cap = ((width * _s + 0.5).toNumber()) / 2.0 - 0.5;
+        var e = Math.toRadians(90 - from - deg);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.fillCircle(x + r * Math.cos(e), y - r * Math.sin(e), cap);
+    }
+
+    // One full lap: solid, or the usual gradient.
+    private function lap(dc as Graphics.Dc, x as Number, y as Number, r as Number, color as Number, solid as Boolean) as Void {
+        if (solid) {
+            pen(dc, color, 8);
+            dc.drawCircle(x, y, r);
+        } else {
+            gradArc(dc, x, y, r, 360.0, color, 8, true);
+        }
+    }
+
+    // Arc of `deg` degrees from 12 o'clock, dark-to-bright gradient, round caps.
+    private function gradArc(dc as Graphics.Dc, x as Number, y as Number, r as Number,
+                             deg as Float, color as Number, width as Number, caps as Boolean) as Void {
+        var n = (deg / 18).toNumber() + 1;
+        for (var k = 0; k < n; k++) {
+            var a0 = 90 - (deg * k / n).toNumber();
+            var a1 = 90 - (deg * (k + 1) / n).toNumber() - (k < n - 1 ? 1 : 0);
+            pen(dc, shade(color, 35 + 65 * (k + 1) / n), width);
+            dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, wrap(a0), wrap(a1));
+        }
+        if (!caps) { return; }
+        // Cap radius = exactly half the pen width, so the ends do not bulge.
+        var cap = ((width * _s + 0.5).toNumber()) / 2.0 - 0.5;
+        dc.setColor(shade(color, 35 + 65 / n), Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y - r, cap);
+        var e = Math.toRadians(90 - deg);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x + r * Math.cos(e), y - r * Math.sin(e), cap);
+    }
+
+    private function solidArc(dc as Graphics.Dc, x as Number, y as Number, r as Number,
+                              deg as Float, color as Number, width as Number) as Void {
+        pen(dc, color, width);
+        dc.drawArc(x, y, r, Graphics.ARC_CLOCKWISE, 90, wrap(90 - deg.toNumber()));
+        var cap = ((width * _s + 0.5).toNumber()) / 2.0 - 0.5;
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x, y - r, cap);
+        var e = Math.toRadians(90 - deg);
+        dc.fillCircle(x + r * Math.cos(e), y - r * Math.sin(e), cap);
+    }
+
+    // Dark crescent just ahead of the head of a running lap, so it reads on top.
+    private function headShadow(dc as Graphics.Dc, x as Number, y as Number, r as Number, deg as Float, width as Number) as Void {
+        var e = Math.toRadians(90 - deg - 4);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(x + r * Math.cos(e), y - r * Math.sin(e), (width * _s) / 2.0 + sc(1));
+    }
+
+    // Check mark centred at (cx, cy), `size` px wide.
+    private function check(dc as Graphics.Dc, cx as Number, cy as Number, size as Number, color as Number, width as Number) as Void {
+        pen(dc, color, width);
+        var h = size / 2.0;
+        dc.drawLine(cx - h, cy, cx - h * 0.25, cy + h * 0.7);
+        dc.drawLine(cx - h * 0.25, cy + h * 0.7, cx + h, cy - h * 0.6);
     }
 
     private function smallField(dc as Graphics.Dc, i as Number) as Void {

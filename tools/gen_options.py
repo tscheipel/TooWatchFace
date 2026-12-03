@@ -151,6 +151,11 @@ LISTS = {
     "THEME": ["Eigene"] + [t[0] for t in THEMES],
     "RING": ["Aus", "Erfüllungskreis", "Voller Kreis"],
     "ONOFF": ["Aus", "Ein"],
+    "GOALRING": ["Verlauf", "Voll"],
+    "OVERRING": ["Aus", "Weiterlaufen"],
+    "OVERICON": ["Aus", "Haken + Faktor", "Prozent", "Icon-Haken", "Icon-Faktor", "Faktor unter Wert"],
+    "OVERGRAD": ["Neustart oben", "Mitdrehen 360°", "Mitdrehen 540°"],
+    "OVERCORE": ["Aus", "60°", "120°", "180°"],
     "SCALE": ["%d %%" % v for v in SCALES],
     "KCAL_TOTAL": ["%d kcal" % g for g in TOTAL_GOALS],
     "KCAL_ACTIVE": ["%d kcal" % g for g in ACTIVE_GOALS],
@@ -169,7 +174,7 @@ LISTS = {
 
 # Settings: (key, enum name, title, list, default, group)
 GROUPS = ["Farbschema", "Datenfelder", "Uhrzeit & Datum", "Statussymbole", "Zifferblatt",
-          "Zeiger", "Nachtmodus", "Schriftgrößen"]
+          "Zeiger", "Nachtmodus", "Schriftgrößen", "Übererfüllung"]
 OPTIONS = [
     ("f1d", "F1_DATA", "Feld oben: Wert", "METRIC", M["Schritte"], 0),
     ("f1r", "F1_RING", "Feld oben: Kreis", "RING", 1, 0),
@@ -186,6 +191,11 @@ OPTIONS = [
     ("s2c", "S2_COLOR", "Klein unten: Farbe", "COLOR", C[STD["s2c"]], 0),
     ("vc", "VALUE_COLOR", "Farbe der Werte", "COLOR", C[STD["vc"]], 0),
     ("fb", "FIELD_BG", "Feldhintergrund", "ONOFF", 1, 0),
+    ("og", "GOAL_RING", "Ring bei erreichtem Ziel", "GOALRING", 0, 7),
+    ("ov", "OVER_RING", "Übererfüllung Ring", "OVERRING", 0, 7),
+    ("ogr", "OVER_GRAD", "Verlauf bei Übererfüllung", "OVERGRAD", 0, 7),
+    ("ogk", "OVER_CORE", "Heller Kopf bei Mitdrehen", "OVERCORE", 0, 7),
+    ("oi", "OVER_ICON", "Übererfüllung Zusatzicon", "OVERICON", 0, 7),
     ("tg", "TOTAL_CAL_GOAL", "Ziel Gesamtkalorien", "KCAL_TOTAL", TOTAL_GOALS.index(2500), 0),
     ("ag", "ACTIVE_CAL_GOAL", "Ziel Aktivkalorien", "KCAL_ACTIVE", ACTIVE_GOALS.index(500), 0),
     ("dg", "DIGITAL", "Digitaluhr", "DIGITAL", 1, 1),

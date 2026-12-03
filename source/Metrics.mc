@@ -205,7 +205,8 @@ class Metrics {
     private function part(v, goal) as Float or Null {
         if (v == null || goal == null || goal <= 0) { return null; }
         var f = v.toFloat() / goal;
-        return f < 0 ? 0.0 : (f > 1 ? 1.0 : f);
+        // Not capped at 1: over-fulfilment is shown by the rings (capped at 10x).
+        return f < 0 ? 0.0 : (f > 9.99 ? 9.99 : f);
     }
 
     // Race time: h:mm:ss from one hour on, otherwise m:ss.

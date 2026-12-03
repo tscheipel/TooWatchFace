@@ -383,6 +383,43 @@
             <listEntry value="1">@Strings.S_Ein</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.og" title="@Strings.T_og">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Verlauf</listEntry>
+            <listEntry value="1">@Strings.S_Voll</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ov" title="@Strings.T_ov">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Weiterlaufen</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ogr" title="@Strings.T_ogr">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Neustart_oben</listEntry>
+            <listEntry value="1">@Strings.S_Mitdrehen_360</listEntry>
+            <listEntry value="2">@Strings.S_Mitdrehen_540</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.ogk" title="@Strings.T_ogk">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_60</listEntry>
+            <listEntry value="2">@Strings.S_120</listEntry>
+            <listEntry value="3">@Strings.S_180</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.oi" title="@Strings.T_oi">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_Aus</listEntry>
+            <listEntry value="1">@Strings.S_Haken___Faktor</listEntry>
+            <listEntry value="2">@Strings.S_Prozent</listEntry>
+            <listEntry value="3">@Strings.S_Icon_Haken</listEntry>
+            <listEntry value="4">@Strings.S_Icon_Faktor</listEntry>
+            <listEntry value="5">@Strings.S_Faktor_unter_Wert</listEntry>
+        </settingConfig>
+    </setting>
     <setting propertyKey="@Properties.tg" title="@Strings.T_tg">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_1500_kcal</listEntry>
