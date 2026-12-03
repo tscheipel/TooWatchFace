@@ -109,17 +109,25 @@ module Opt {
         NIGHT_MODE = 41,
         NIGHT_FROM = 42,
         NIGHT_TO = 43,
-        COUNT = 44
+        F1_SIZE = 44,
+        F2_SIZE = 45,
+        F3_SIZE = 46,
+        S1_SIZE = 47,
+        S2_SIZE = 48,
+        TIME_SIZE = 49,
+        DATE_SIZE = 50,
+        COUNT = 51
     }
 
-    const KEYS = ["th", "f1d", "f1r", "f1c", "f2d", "f2r", "f2c", "f3d", "f3r", "f3c", "s1d", "s1c", "s2d", "s2c", "vc", "fb", "tg", "ag", "dg", "hc", "mc", "ts", "hz", "df", "dz", "dc", "dy", "bt", "al", "dn", "bl", "nt", "sc", "ht", "hk", "mt", "mk", "hs", "hh", "mh", "sh", "nm", "nf", "nu"];
-    const DEFAULTS = [1, 1, 1, 11, 2, 1, 7, 4, 0, 6, 9, 14, 6, 14, 2, 1, 5, 3, 1, 11, 0, 0, 1, 1, 1, 11, 0, 3, 1, 1, 1, 0, 3, 1, 2, 1, 4, 0, 3, 0, 7, 0, 0, 0];
+    const KEYS = ["th", "f1d", "f1r", "f1c", "f2d", "f2r", "f2c", "f3d", "f3r", "f3c", "s1d", "s1c", "s2d", "s2c", "vc", "fb", "tg", "ag", "dg", "hc", "mc", "ts", "hz", "df", "dz", "dc", "dy", "bt", "al", "dn", "bl", "nt", "sc", "ht", "hk", "mt", "mk", "hs", "hh", "mh", "sh", "nm", "nf", "nu", "z1", "z2", "z3", "z4", "z5", "zt", "zd"];
+    const DEFAULTS = [1, 1, 1, 11, 2, 1, 7, 4, 0, 6, 9, 14, 6, 14, 2, 1, 5, 3, 1, 11, 0, 0, 1, 1, 1, 11, 0, 3, 1, 1, 1, 0, 3, 1, 2, 1, 4, 0, 3, 0, 7, 0, 0, 0, 6, 6, 6, 6, 6, 6, 6];
     // Index into list() per option, and the number of choices per list.
-    const LIST = [3, 0, 4, 1, 0, 4, 1, 0, 4, 1, 0, 1, 0, 1, 1, 5, 6, 7, 8, 1, 1, 14, 5, 9, 5, 1, 1, 10, 5, 5, 5, 5, 1, 11, 1, 12, 1, 13, 1, 1, 2, 15, 16, 17];
-    const SIZES = [36, 20, 21, 9, 3, 2, 12, 10, 3, 7, 8, 5, 3, 4, 2, 3, 25, 25];
+    const LIST = [3, 0, 4, 1, 0, 4, 1, 0, 4, 1, 0, 1, 0, 1, 1, 5, 7, 8, 9, 1, 1, 15, 5, 10, 5, 1, 1, 11, 5, 5, 5, 5, 1, 12, 1, 13, 1, 14, 1, 1, 2, 16, 17, 18, 6, 6, 6, 6, 6, 6, 6];
+    const SIZES = [36, 20, 21, 9, 3, 2, 13, 12, 10, 3, 7, 8, 5, 3, 4, 2, 3, 25, 25];
     const COLORS = [0xFFFFFF, 0xFFF0DC, 0xE3E6E8, 0xC5CED6, 0x6E7A86, 0x2E353C, 0xFF3B30, 0xFF8A00, 0xFFB300, 0xFFD60A, 0xA8E000, 0x30D158, 0x3CC8B4, 0x40C8F5, 0x8DB9F5, 0x2F8CFF, 0x9F6BFF, 0xB49CDF, 0xFF4F9A, 0xE040FB];
     const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];
     const TOTAL_GOALS = [1500, 1800, 2000, 2200, 2400, 2500, 2600, 2800, 3000, 3200, 3500, 4000];
+    const SCALES = [70, 75, 80, 85, 90, 95, 100, 105, 110, 115, 120, 125, 130];
     // Data option of each editor complication slot (ids 1..5).
     const SLOT_KEYS = [F1_DATA, F2_DATA, F3_DATA, S1_DATA, S2_DATA];
     const ACTIVE_GOALS = [200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500];
@@ -149,7 +157,7 @@ module Opt {
 
     // ---- on-device menu tables (only loaded while the menu is open) ----
     function groupTitles() as Array<ResourceId> {
-        return [Rez.Strings.G0, Rez.Strings.G1, Rez.Strings.G2, Rez.Strings.G3, Rez.Strings.G4, Rez.Strings.G5, Rez.Strings.G6];
+        return [Rez.Strings.G0, Rez.Strings.G1, Rez.Strings.G2, Rez.Strings.G3, Rez.Strings.G4, Rez.Strings.G5, Rez.Strings.G6, Rez.Strings.G7];
     }
 
     function groupItems(g as Number) as Array<Number> {
@@ -161,11 +169,12 @@ module Opt {
             [HOUR_TICKS, HOUR_TICK_COLOR, MIN_TICKS, MIN_TICK_COLOR],
             [HAND_STYLE, HOUR_HAND, MIN_HAND, SEC_HAND],
             [NIGHT_MODE, NIGHT_FROM, NIGHT_TO],
+            [F1_SIZE, F2_SIZE, F3_SIZE, S1_SIZE, S2_SIZE, TIME_SIZE, DATE_SIZE],
         ][g];
     }
 
     function title(i as Number) as ResourceId {
-        return [Rez.Strings.T_th, Rez.Strings.T_f1d, Rez.Strings.T_f1r, Rez.Strings.T_f1c, Rez.Strings.T_f2d, Rez.Strings.T_f2r, Rez.Strings.T_f2c, Rez.Strings.T_f3d, Rez.Strings.T_f3r, Rez.Strings.T_f3c, Rez.Strings.T_s1d, Rez.Strings.T_s1c, Rez.Strings.T_s2d, Rez.Strings.T_s2c, Rez.Strings.T_vc, Rez.Strings.T_fb, Rez.Strings.T_tg, Rez.Strings.T_ag, Rez.Strings.T_dg, Rez.Strings.T_hc, Rez.Strings.T_mc, Rez.Strings.T_ts, Rez.Strings.T_hz, Rez.Strings.T_df, Rez.Strings.T_dz, Rez.Strings.T_dc, Rez.Strings.T_dy, Rez.Strings.T_bt, Rez.Strings.T_al, Rez.Strings.T_dn, Rez.Strings.T_bl, Rez.Strings.T_nt, Rez.Strings.T_sc, Rez.Strings.T_ht, Rez.Strings.T_hk, Rez.Strings.T_mt, Rez.Strings.T_mk, Rez.Strings.T_hs, Rez.Strings.T_hh, Rez.Strings.T_mh, Rez.Strings.T_sh, Rez.Strings.T_nm, Rez.Strings.T_nf, Rez.Strings.T_nu][i];
+        return [Rez.Strings.T_th, Rez.Strings.T_f1d, Rez.Strings.T_f1r, Rez.Strings.T_f1c, Rez.Strings.T_f2d, Rez.Strings.T_f2r, Rez.Strings.T_f2c, Rez.Strings.T_f3d, Rez.Strings.T_f3r, Rez.Strings.T_f3c, Rez.Strings.T_s1d, Rez.Strings.T_s1c, Rez.Strings.T_s2d, Rez.Strings.T_s2c, Rez.Strings.T_vc, Rez.Strings.T_fb, Rez.Strings.T_tg, Rez.Strings.T_ag, Rez.Strings.T_dg, Rez.Strings.T_hc, Rez.Strings.T_mc, Rez.Strings.T_ts, Rez.Strings.T_hz, Rez.Strings.T_df, Rez.Strings.T_dz, Rez.Strings.T_dc, Rez.Strings.T_dy, Rez.Strings.T_bt, Rez.Strings.T_al, Rez.Strings.T_dn, Rez.Strings.T_bl, Rez.Strings.T_nt, Rez.Strings.T_sc, Rez.Strings.T_ht, Rez.Strings.T_hk, Rez.Strings.T_mt, Rez.Strings.T_mk, Rez.Strings.T_hs, Rez.Strings.T_hh, Rez.Strings.T_mh, Rez.Strings.T_sh, Rez.Strings.T_nm, Rez.Strings.T_nf, Rez.Strings.T_nu, Rez.Strings.T_z1, Rez.Strings.T_z2, Rez.Strings.T_z3, Rez.Strings.T_z4, Rez.Strings.T_z5, Rez.Strings.T_zt, Rez.Strings.T_zd][i];
     }
 
     function choices(i as Number) as Array<ResourceId> {
@@ -176,18 +185,19 @@ module Opt {
         if (l == 3) { return [Rez.Strings.S_Eigene, Rez.Strings.S_Standard, Rez.Strings.S_Summit, Rez.Strings.S_Polar, Rez.Strings.S_Glut, Rez.Strings.S_Wald, Rez.Strings.S_Lavendel, Rez.Strings.S_Neon, Rez.Strings.S_Mono]; }
         if (l == 4) { return [Rez.Strings.S_Aus, Rez.Strings.S_Erf_llungskreis, Rez.Strings.S_Voller_Kreis]; }
         if (l == 5) { return [Rez.Strings.S_Aus, Rez.Strings.S_Ein]; }
-        if (l == 6) { return [Rez.Strings.S_1500_kcal, Rez.Strings.S_1800_kcal, Rez.Strings.S_2000_kcal, Rez.Strings.S_2200_kcal, Rez.Strings.S_2400_kcal, Rez.Strings.S_2500_kcal, Rez.Strings.S_2600_kcal, Rez.Strings.S_2800_kcal, Rez.Strings.S_3000_kcal, Rez.Strings.S_3200_kcal, Rez.Strings.S_3500_kcal, Rez.Strings.S_4000_kcal]; }
-        if (l == 7) { return [Rez.Strings.S_200_kcal, Rez.Strings.S_300_kcal, Rez.Strings.S_400_kcal, Rez.Strings.S_500_kcal, Rez.Strings.S_600_kcal, Rez.Strings.S_700_kcal, Rez.Strings.S_800_kcal, Rez.Strings.S_1000_kcal, Rez.Strings.S_1200_kcal, Rez.Strings.S_1500_kcal]; }
-        if (l == 8) { return [Rez.Strings.S_Aus, Rez.Strings.S_Zweizeilig, Rez.Strings.S_Einzeilig]; }
-        if (l == 9) { return [Rez.Strings.S_Aus, Rez.Strings.S_Nov_29, Rez.Strings.S_29_Nov, Rez.Strings.S_Sa_29, Rez.Strings.S_Sa_29_11, Rez.Strings.S_29_11, Rez.Strings.S_Sa_29_Nov]; }
-        if (l == 10) { return [Rez.Strings.S_Aus, Rez.Strings.S_unter_10, Rez.Strings.S_unter_15, Rez.Strings.S_unter_20, Rez.Strings.S_unter_25, Rez.Strings.S_unter_30, Rez.Strings.S_unter_50, Rez.Strings.S_Immer]; }
-        if (l == 11) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Lange_Striche, Rez.Strings.S_Punkte, Rez.Strings.S_Striche___Ziffern]; }
-        if (l == 12) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Punkte]; }
-        if (l == 13) { return [Rez.Strings.S_Modern, Rez.Strings.S_Stab, Rez.Strings.S_Schwert, Rez.Strings.S_Skelett]; }
-        if (l == 14) { return [Rez.Strings.S_Fett, Rez.Strings.S_Schlank]; }
-        if (l == 15) { return [Rez.Strings.S_Aus, Rez.Strings.S_Gedimmt, Rez.Strings.S_Rot]; }
-        if (l == 16) { return [Rez.Strings.S_Schlafenszeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
-        if (l == 17) { return [Rez.Strings.S_Weckzeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
+        if (l == 6) { return [Rez.Strings.S_70, Rez.Strings.S_75, Rez.Strings.S_80, Rez.Strings.S_85, Rez.Strings.S_90, Rez.Strings.S_95, Rez.Strings.S_100, Rez.Strings.S_105, Rez.Strings.S_110, Rez.Strings.S_115, Rez.Strings.S_120, Rez.Strings.S_125, Rez.Strings.S_130]; }
+        if (l == 7) { return [Rez.Strings.S_1500_kcal, Rez.Strings.S_1800_kcal, Rez.Strings.S_2000_kcal, Rez.Strings.S_2200_kcal, Rez.Strings.S_2400_kcal, Rez.Strings.S_2500_kcal, Rez.Strings.S_2600_kcal, Rez.Strings.S_2800_kcal, Rez.Strings.S_3000_kcal, Rez.Strings.S_3200_kcal, Rez.Strings.S_3500_kcal, Rez.Strings.S_4000_kcal]; }
+        if (l == 8) { return [Rez.Strings.S_200_kcal, Rez.Strings.S_300_kcal, Rez.Strings.S_400_kcal, Rez.Strings.S_500_kcal, Rez.Strings.S_600_kcal, Rez.Strings.S_700_kcal, Rez.Strings.S_800_kcal, Rez.Strings.S_1000_kcal, Rez.Strings.S_1200_kcal, Rez.Strings.S_1500_kcal]; }
+        if (l == 9) { return [Rez.Strings.S_Aus, Rez.Strings.S_Zweizeilig, Rez.Strings.S_Einzeilig]; }
+        if (l == 10) { return [Rez.Strings.S_Aus, Rez.Strings.S_Nov_29, Rez.Strings.S_29_Nov, Rez.Strings.S_Sa_29, Rez.Strings.S_Sa_29_11, Rez.Strings.S_29_11, Rez.Strings.S_Sa_29_Nov]; }
+        if (l == 11) { return [Rez.Strings.S_Aus, Rez.Strings.S_unter_10, Rez.Strings.S_unter_15, Rez.Strings.S_unter_20, Rez.Strings.S_unter_25, Rez.Strings.S_unter_30, Rez.Strings.S_unter_50, Rez.Strings.S_Immer]; }
+        if (l == 12) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Lange_Striche, Rez.Strings.S_Punkte, Rez.Strings.S_Striche___Ziffern]; }
+        if (l == 13) { return [Rez.Strings.S_Aus, Rez.Strings.S_Striche, Rez.Strings.S_Punkte]; }
+        if (l == 14) { return [Rez.Strings.S_Modern, Rez.Strings.S_Stab, Rez.Strings.S_Schwert, Rez.Strings.S_Skelett]; }
+        if (l == 15) { return [Rez.Strings.S_Fett, Rez.Strings.S_Schlank]; }
+        if (l == 16) { return [Rez.Strings.S_Aus, Rez.Strings.S_Gedimmt, Rez.Strings.S_Rot]; }
+        if (l == 17) { return [Rez.Strings.S_Schlafenszeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
+        if (l == 18) { return [Rez.Strings.S_Weckzeit__Uhr, Rez.Strings.S_0_00, Rez.Strings.S_1_00, Rez.Strings.S_2_00, Rez.Strings.S_3_00, Rez.Strings.S_4_00, Rez.Strings.S_5_00, Rez.Strings.S_6_00, Rez.Strings.S_7_00, Rez.Strings.S_8_00, Rez.Strings.S_9_00, Rez.Strings.S_10_00, Rez.Strings.S_11_00, Rez.Strings.S_12_00, Rez.Strings.S_13_00, Rez.Strings.S_14_00, Rez.Strings.S_15_00, Rez.Strings.S_16_00, Rez.Strings.S_17_00, Rez.Strings.S_18_00, Rez.Strings.S_19_00, Rez.Strings.S_20_00, Rez.Strings.S_21_00, Rez.Strings.S_22_00, Rez.Strings.S_23_00]; }
         return [];
     }
 }

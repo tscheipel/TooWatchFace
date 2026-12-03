@@ -43,4 +43,11 @@
     <property id="nm" type="number">0</property>
     <property id="nf" type="number">0</property>
     <property id="nu" type="number">0</property>
+    <property id="z1" type="number">6</property>
+    <property id="z2" type="number">6</property>
+    <property id="z3" type="number">6</property>
+    <property id="z4" type="number">6</property>
+    <property id="z5" type="number">6</property>
+    <property id="zt" type="number">6</property>
+    <property id="zd" type="number">6</property>
 </properties>

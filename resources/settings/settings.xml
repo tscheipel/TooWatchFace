@@ -815,4 +815,123 @@
             <listEntry value="24">@Strings.S_23_00</listEntry>
         </settingConfig>
     </setting>
+    <setting propertyKey="@Properties.z1" title="@Strings.T_z1">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.z2" title="@Strings.T_z2">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.z3" title="@Strings.T_z3">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.z4" title="@Strings.T_z4">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.z5" title="@Strings.T_z5">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.zt" title="@Strings.T_zt">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.zd" title="@Strings.T_zd">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.S_70</listEntry>
+            <listEntry value="1">@Strings.S_75</listEntry>
+            <listEntry value="2">@Strings.S_80</listEntry>
+            <listEntry value="3">@Strings.S_85</listEntry>
+            <listEntry value="4">@Strings.S_90</listEntry>
+            <listEntry value="5">@Strings.S_95</listEntry>
+            <listEntry value="6">@Strings.S_100</listEntry>
+            <listEntry value="7">@Strings.S_105</listEntry>
+            <listEntry value="8">@Strings.S_110</listEntry>
+            <listEntry value="9">@Strings.S_115</listEntry>
+            <listEntry value="10">@Strings.S_120</listEntry>
+            <listEntry value="11">@Strings.S_125</listEntry>
+            <listEntry value="12">@Strings.S_130</listEntry>
+        </settingConfig>
+    </setting>
 </settings>

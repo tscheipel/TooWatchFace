@@ -37,9 +37,6 @@ class Face extends WatchUi.WatchFace {
     // Vertical rhythm of the time column (reference px).
     private const HOUR_Y = 186;
     private const MIN_Y = 243;
-    private const DATE_Y = 287;
-    private const BATT_GAP = 29;
-    private const STATUS_Y = 140;
 
     private var _s as Float = 1.0;
     private var _size as Number = 454;
@@ -47,6 +44,7 @@ class Face extends WatchUi.WatchFace {
     private var _sin as Array = [];
     private var _cos as Array = [];
     private var _fonts as Array = [];
+    private var _fontCache as Dictionary = {};  // vector fonts by pixel size
     private var _cfg as Array<Number> = [];
     private var _metrics as Metrics;
     private var _icons as Array = [null, null, null, null, null];
@@ -91,18 +89,10 @@ class Face extends WatchUi.WatchFace {
         _c = _size / 2;
         _s = _size / 454.0;
         _fonts = [
-            font(40, true, Graphics.FONT_MEDIUM),         // 0 main value
-            font(30, true, Graphics.FONT_SMALL),          // 1 small value
-            font(76, true, Graphics.FONT_NUMBER_MEDIUM),  // 2 digital hours, two lines
-            font(29, true, Graphics.FONT_SMALL),          // 3 date, numerals
-            font(24, true, Graphics.FONT_TINY),           // 4 battery percent
-            font(60, true, Graphics.FONT_NUMBER_MILD),    // 5 digital, one line
-            font(33, true, Graphics.FONT_SMALL),          // 6 main value, long text
-            font(26, true, Graphics.FONT_TINY),           // 7 main value, very long text
-            font(76, false, Graphics.FONT_NUMBER_MEDIUM), // 8 digital, two lines, slim
-            font(60, false, Graphics.FONT_NUMBER_MILD),   // 9 digital, one line, slim
-            font(21, true, Graphics.FONT_XTINY)           // 10 long text (training status)
+            font(29, true, Graphics.FONT_SMALL),   // 0 dial numerals
+            font(24, true, Graphics.FONT_TINY)     // 1 battery percent, race tags
         ];
+        _fontCache = {};
         _buf = null;
         _stamp = -1;
         buildDial();
@@ -114,6 +104,7 @@ class Face extends WatchUi.WatchFace {
         for (var i = 0; i < Opt.COUNT; i++) { _cfg.add(Opt.read(i)); }
         var persist = !_editMode;
         _themeDone = Storage.getValue("theme");
+        _fontCache = {};
         applyTheme(persist);
         if (Application has :WatchFaceConfig) {
             syncFromEditor(persist);
@@ -485,7 +476,7 @@ class Face extends WatchUi.WatchFace {
         }
         for (var i = 0; i < _tickNums.size(); i++) {
             var t = _tickNums[i] as Array;
-            text(dc, t[0], t[1], _fonts[3], t[2] as String, hc);
+            text(dc, t[0], t[1], _fonts[0], t[2] as String, hc);
         }
         var mt = _cfg[Opt.MIN_TICKS];
         var mc = col(_cfg[Opt.MIN_TICK_COLOR]);
@@ -537,7 +528,8 @@ class Face extends WatchUi.WatchFace {
 
         iconRow(dc, iconFor(i, m), d, x, y - sc(24), fc);
         var value = d[0] as String;
-        var fnt = fit(dc, value, sc(102), [0, 6, 7, 10]);
+        var p = pct(Opt.F1_SIZE + i);
+        var fnt = fit(dc, value, sc(102), [fsz(40, p), fsz(33, p), fsz(26, p), fsz(21, p)]);
         text(dc, x, y + sc(15), fnt, value, col(_cfg[Opt.VALUE_COLOR]));
     }
 
@@ -571,7 +563,8 @@ class Face extends WatchUi.WatchFace {
         if (m == Met.HEART_RATE) { _hrShown = d[0] as String; }
         iconRow(dc, iconFor(3 + i, m), d, x, y - sc(17), col(_cfg[Opt.S1_COLOR + 2 * i]));
         var value = d[0] as String;
-        var fnt = fit(dc, value, sc(84), [1, 4, 10]);
+        var p = pct(Opt.S1_SIZE + i);
+        var fnt = fit(dc, value, sc(84), [fsz(30, p), fsz(24, p), fsz(21, p)]);
         text(dc, x, y + sc(18), fnt, value, col(_cfg[Opt.VALUE_COLOR]));
     }
 
@@ -584,19 +577,65 @@ class Face extends WatchUi.WatchFace {
         var tag = d[2] as String;
         var iw = bmp.getWidth();
         var gap = sc(4);
-        var tw = dc.getTextWidthInPixels(tag, _fonts[4]);
+        var tw = dc.getTextWidthInPixels(tag, _fonts[1]);
         var x0 = x - (iw + gap + tw) / 2;
         icon(dc, bmp, x0 + iw / 2, y, color);
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x0 + iw + gap, y, _fonts[4], tag, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(x0 + iw + gap, y, _fonts[1], tag, Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
-    // First font from the list (indexes into _fonts) that fits the width.
-    private function fit(dc as Graphics.Dc, s as String, room as Number, order as Array<Number>) {
-        for (var k = 0; k < order.size() - 1; k++) {
-            if (dc.getTextWidthInPixels(s, _fonts[order[k]]) <= room) { return _fonts[order[k]]; }
+    // First size from the list (reference px) whose bold font fits the width.
+    private function fit(dc as Graphics.Dc, s as String, room as Number, sizes as Array<Number>) {
+        for (var k = 0; k < sizes.size() - 1; k++) {
+            var f = fontAt(sizes[k], true);
+            if (dc.getTextWidthInPixels(s, f) <= room) { return f; }
         }
-        return _fonts[order[order.size() - 1]];
+        return fontAt(sizes[sizes.size() - 1], true);
+    }
+
+    // Font size setting of an element as a factor (0.70 .. 1.30).
+    private function pct(opt as Number) as Float { return Opt.SCALES[_cfg[opt]] / 100.0; }
+
+    // Font size in reference px for a base size and a size factor.
+    private function fsz(base as Number, p as Float) as Number { return (base * p + 0.5).toNumber(); }
+
+    // Vector font of a reference pixel size, loaded once and kept until settings change.
+    private function fontAt(size as Number, bold as Boolean) {
+        var key = size * 2 + (bold ? 1 : 0);
+        var f = _fontCache.get(key);
+        if (f == null) {
+            f = font(size, bold, size >= 50 ? Graphics.FONT_NUMBER_MILD : (size >= 34 ? Graphics.FONT_MEDIUM : Graphics.FONT_SMALL));
+            _fontCache.put(key, f);
+        }
+        return f;
+    }
+
+    // Right edge (screen px) of the top/bottom main field rings at height y,
+    // so text in the time column can keep clear of them; 0 = nothing there.
+    private function leftLimit(y as Numeric) as Number {
+        var lim = 0;
+        var r = sc(RING_R + 8);
+        for (var i = 0; i < 3; i += 2) {
+            if (_cfg[Opt.SLOT_KEYS[i]] == 0) { continue; }
+            var dy = (y - sc(MAIN[i][1])).abs();
+            if (dy < r) {
+                var e = sc(MAIN[i][0]) + Math.sqrt(r * r - dy * dy).toNumber();
+                if (e > lim) { lim = e; }
+            }
+        }
+        return lim;
+    }
+
+    // Free width left of the time column for text centred at y with height h.
+    private function room(xr as Number, y as Numeric, h as Numeric) as Number {
+        var a = leftLimit(y - h / 2);
+        var b = leftLimit(y);
+        var c = leftLimit(y + h / 2);
+        var lim = a > b ? a : b;
+        lim = lim > c ? lim : c;
+        // never reach under the hub in the centre of the dial
+        var hub = sc(246);
+        return xr - (lim > hub ? lim : hub);
     }
 
     private function iconFor(slot as Number, m as Number) {
@@ -618,34 +657,58 @@ class Face extends WatchUi.WatchFace {
         var mText = t.min.format("%02d");
         var hc = col(_cfg[Opt.HOUR_COLOR]);
         var mc = col(_cfg[Opt.MIN_COLOR]);
-        var dateY = 227;
-        var statusY = 190;
+        var pt = pct(Opt.TIME_SIZE);
+        var pd = pct(Opt.DATE_SIZE);
+        var dateY = 227.0;
+        var statusY = 190.0;
 
         if (mode == 1) {
-            var f = _fonts[slim ? 8 : 2];
-            right(dc, xr, sc(HOUR_Y), f, hText, hc);
-            right(dc, xr, sc(MIN_Y), f, mText, mc);
-            dateY = DATE_Y;
-            statusY = STATUS_Y;
+            // Two lines around the same middle as at 100 %; spacing grows with the size.
+            var hy = (HOUR_Y + MIN_Y) / 2.0 - (MIN_Y - HOUR_Y) / 2.0 * pt;
+            var my = (HOUR_Y + MIN_Y) / 2.0 + (MIN_Y - HOUR_Y) / 2.0 * pt;
+            var size = fsz(76, pt);
+            var f = fontAt(size, !slim);
+            var free = room(xr, sc((hy + my) / 2), sc(my - hy + 0.72 * size));
+            while (size > 40 && (dc.getTextWidthInPixels(hText, f) > free || dc.getTextWidthInPixels(mText, f) > free)) {
+                size -= 2;
+                f = fontAt(size, !slim);
+            }
+            right(dc, xr, sc(hy), f, hText, hc);
+            right(dc, xr, sc(my), f, mText, mc);
+            dateY = my + 31 * pt + 13 * pd;
+            statusY = hy - 27 * pt - 19;
         } else if (mode == 2) {
-            var f = _fonts[slim ? 9 : 5];
+            var size = fsz(60, pt);
+            var f = fontAt(size, !slim);
+            var free = room(xr, sc(222), sc(0.72 * size));
+            while (size > 32 && dc.getTextWidthInPixels(hText + ":" + mText, f) > free) {
+                size -= 2;
+                f = fontAt(size, !slim);
+            }
             right(dc, xr, sc(222), f, mText, mc);
             right(dc, xr - dc.getTextWidthInPixels(mText, f), sc(222), f, hText + ":", hc);
-            dateY = 262;
-            statusY = 180;
+            dateY = 222 + 22 * pt + 18 * pd;
+            statusY = 222 - 22 * pt - 20;
         }
 
         if (_cfg[Opt.DATE_FORMAT] > 0) {
             var parts = dateParts();
+            var size = fsz(29, pd);
+            var df = fontAt(size, true);
+            var free = room(xr, sc(dateY), sc(0.75 * size));
+            while (size > 16 && partsWidth(dc, parts, df) > free) {
+                size -= 2;
+                df = fontAt(size, true);
+            }
             var x = xr;
             var dColor = col(_cfg[Opt.DATE_COLOR]);
             var yColor = col(_cfg[Opt.DAY_COLOR]);
             for (var i = parts.size() - 2; i >= 0; i -= 2) {
                 var s = parts[i] as String;
-                right(dc, x, sc(dateY), _fonts[3], s, parts[i + 1] ? yColor : dColor);
-                x -= dc.getTextWidthInPixels(s, _fonts[3]);
+                right(dc, x, sc(dateY), df, s, parts[i + 1] ? yColor : dColor);
+                x -= dc.getTextWidthInPixels(s, df);
             }
-            dateY += BATT_GAP;
+            dateY += 16 * pd + 13;
         }
 
         var limit = Opt.BATT_LIMITS[_cfg[Opt.BATT_LIMIT]];
@@ -654,9 +717,9 @@ class Face extends WatchUi.WatchFace {
             if (b < limit) {
                 var bc = b <= 15 ? tone(0xFF3B30) : col(_cfg[Opt.DATE_COLOR]);
                 var label = b + "%";
-                right(dc, xr, sc(dateY), _fonts[4], label, bc);
+                right(dc, xr, sc(dateY), _fonts[1], label, bc);
                 var bmp = smallIcon(4);
-                var tw = dc.getTextWidthInPixels(label, _fonts[4]);
+                var tw = dc.getTextWidthInPixels(label, _fonts[1]);
                 icon(dc, bmp, xr - tw - sc(4) - bmp.getWidth() / 2, sc(dateY), bc);
             }
         }
@@ -676,6 +739,12 @@ class Face extends WatchUi.WatchFace {
                 icon(dc, bmp, xr - bmp.getWidth() / 2 - (n - 1 - i) * step, sc(statusY), color);
             }
         }
+    }
+
+    private function partsWidth(dc as Graphics.Dc, parts as Array, f) as Number {
+        var w = 0;
+        for (var i = 0; i < parts.size(); i += 2) { w += dc.getTextWidthInPixels(parts[i] as String, f); }
+        return w;
     }
 
     // Date as [text, isDay, text, isDay, ...] so month/weekday and day

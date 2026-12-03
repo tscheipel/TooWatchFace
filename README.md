@@ -16,6 +16,7 @@ Analog-digitales Zifferblatt für die **Garmin Forerunner 970** (454 × 454 px, 
 - **Akkuanzeige unter dem Datum**, sobald der Akku unter eine einstellbare Schwelle fällt (10–50 %), oder immer. Ab 15 % wird sie rot.
 - **Gedrückt halten auf ein Feld** öffnet die passende Garmin-Ansicht (Puls, Body Battery, Schritte, Wetter …). Gedrückt halten außerhalb der Felder öffnet wie gewohnt das Zifferblatt-Menü.
 - **Puls live:** Im aktiven Modus wird der Puls alle 5 s gelesen; neu gezeichnet wird nur, wenn sich die Zahl ändert.
+- **Schriftgrößen** einzeln für jedes der 5 Felder, die Uhrzeit und das Datum, von 70 % bis 130 % in 5-%-Schritten (Menügruppe „Schriftgrößen“). Datum, Akkuanzeige und Statussymbole rücken mit der Uhrzeit mit; Texte, die sonst einen Ring oder die Zeigermitte berühren würden, verkleinern sich automatisch.
 - **Führende Null** für die Stunde („08“) und für das Datum („02.12.“) getrennt einstellbar.
 - **Statussymbole über der Digitaluhr**: Wecker gestellt, Nicht stören, Bluetooth getrennt, Benachrichtigungen. Jedes ist einzeln abschaltbar.
 - **Zifferblatt**: Stundenmarken ganz außen am Rand (abgerundete Striche mit Doppelstrich bei 12, lange Striche, Punkte, Striche + Ziffern, aus) und Minutenmarken (Striche, Punkte, aus).

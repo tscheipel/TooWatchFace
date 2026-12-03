@@ -136,6 +136,9 @@ STATUS_ICONS = ["alarm", "dnd", "btoff", "notify", "battery"]
 
 HOURS = ["%d:00" % h for h in range(24)]
 
+# Font size steps in percent of the normal size (100 % = default look).
+SCALES = list(range(70, 135, 5))
+
 # Calorie goals (Garmin offers no calorie goal via the API).
 TOTAL_GOALS = [1500, 1800, 2000, 2200, 2400, 2500, 2600, 2800, 3000, 3200, 3500, 4000]
 ACTIVE_GOALS = [200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500]
@@ -148,6 +151,7 @@ LISTS = {
     "THEME": ["Eigene"] + [t[0] for t in THEMES],
     "RING": ["Aus", "Erfüllungskreis", "Voller Kreis"],
     "ONOFF": ["Aus", "Ein"],
+    "SCALE": ["%d %%" % v for v in SCALES],
     "KCAL_TOTAL": ["%d kcal" % g for g in TOTAL_GOALS],
     "KCAL_ACTIVE": ["%d kcal" % g for g in ACTIVE_GOALS],
     "DIGITAL": ["Aus", "Zweizeilig", "Einzeilig"],
@@ -165,7 +169,7 @@ LISTS = {
 
 # Settings: (key, enum name, title, list, default, group)
 GROUPS = ["Farbschema", "Datenfelder", "Uhrzeit & Datum", "Statussymbole", "Zifferblatt",
-          "Zeiger", "Nachtmodus"]
+          "Zeiger", "Nachtmodus", "Schriftgrößen"]
 OPTIONS = [
     ("f1d", "F1_DATA", "Feld oben: Wert", "METRIC", M["Schritte"], 0),
     ("f1r", "F1_RING", "Feld oben: Kreis", "RING", 1, 0),
@@ -210,6 +214,13 @@ OPTIONS = [
     ("nm", "NIGHT_MODE", "Nachtmodus", "NIGHT", 0, 5),
     ("nf", "NIGHT_FROM", "Nacht ab", "NFROM", 0, 5),
     ("nu", "NIGHT_TO", "Nacht bis", "NTO", 0, 5),
+    ("z1", "F1_SIZE", "Schriftgröße Feld oben", "SCALE", SCALES.index(100), 6),
+    ("z2", "F2_SIZE", "Schriftgröße Feld links", "SCALE", SCALES.index(100), 6),
+    ("z3", "F3_SIZE", "Schriftgröße Feld unten", "SCALE", SCALES.index(100), 6),
+    ("z4", "S1_SIZE", "Schriftgröße Klein oben", "SCALE", SCALES.index(100), 6),
+    ("z5", "S2_SIZE", "Schriftgröße Klein unten", "SCALE", SCALES.index(100), 6),
+    ("zt", "TIME_SIZE", "Schriftgröße Uhrzeit", "SCALE", SCALES.index(100), 6),
+    ("zd", "DATE_SIZE", "Schriftgröße Datum", "SCALE", SCALES.index(100), 6),
 ]
 
 OPTIONS = [("th", "THEME", "Farbschema", "THEME", 1, 0)] + \
@@ -369,6 +380,7 @@ def gen_monkeyc():
     o.append("    const COLORS = [%s];" % ", ".join("0x%06X" % c[1] for c in COLORS))
     o.append("    const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];")
     o.append("    const TOTAL_GOALS = [%s];" % ", ".join(map(str, TOTAL_GOALS)))
+    o.append("    const SCALES = [%s];" % ", ".join(map(str, SCALES)))
     o.append("    // Data option of each editor complication slot (ids 1..5).")
     o.append("    const SLOT_KEYS = [F1_DATA, F2_DATA, F3_DATA, S1_DATA, S2_DATA];")
     o.append("    const ACTIVE_GOALS = [%s];" % ", ".join(map(str, ACTIVE_GOALS)))
