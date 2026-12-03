@@ -1,6 +1,7 @@
 import Toybox.Application;
 import Toybox.Application.Properties;
 import Toybox.Application.Storage;
+import Toybox.Application.WatchFaceConfig;
 import Toybox.Complications;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -64,9 +65,17 @@ class Face extends WatchUi.WatchFace {
     private var _tickPolys as Array = [];   // hour bars (polygons) or dots ([x, y])
     private var _tickNums as Array = [];    // numerals [x, y, text]
     private var _minTicks as Array = [];    // flat: x1, y1, x2, y2 (lines) or x, y (dots)
+    // Native watch face editor (API 5.1)
+    private var _configId = null;             // saved editor configuration to show
+    private var _editMode as Boolean = false; // started inside the editor
+    private var _editSlot as Number = 0;      // slot the editor highlights (1..5)
+    private var _editingField as Boolean = false;
+    private var _themeDone = null;            // theme whose colours are applied
 
-    function initialize() {
+    function initialize(configId, editMode as Boolean) {
         WatchFace.initialize();
+        _configId = configId;
+        _editMode = editMode;
         _metrics = new Metrics();
         for (var k = 0; k < 60; k++) {
             var a = k * Math.PI / 30;
@@ -102,7 +111,13 @@ class Face extends WatchUi.WatchFace {
     function reload() as Void {
         _cfg = [];
         for (var i = 0; i < Opt.COUNT; i++) { _cfg.add(Opt.read(i)); }
-        applyTheme();
+        var persist = !_editMode;
+        _themeDone = Storage.getValue("theme");
+        applyTheme(persist);
+        if (Application has :WatchFaceConfig) {
+            syncFromEditor(persist);
+            if (persist) { syncToEditor(); }
+        }
         buildDial();
 
         var data = [_cfg[Opt.F1_DATA], _cfg[Opt.F2_DATA], _cfg[Opt.F3_DATA],
@@ -126,9 +141,9 @@ class Face extends WatchUi.WatchFace {
 
     // A newly selected colour theme writes its colours into the single colour
     // options once; afterwards they stay editable one by one.
-    private function applyTheme() as Void {
+    private function applyTheme(persist as Boolean) as Void {
         var th = _cfg[Opt.THEME];
-        if (th > 0 && Storage.getValue("theme") != th) {
+        if (th > 0 && _themeDone != th) {
             var roles = Opt.THEME_ROLES;
             var vals = Opt.THEMES[th - 1];
             for (var k = 0; k < roles.size(); k++) {
@@ -138,11 +153,170 @@ class Face extends WatchUi.WatchFace {
                     if (_cfg[key] == 0) { continue; }   // keep the second hand off
                     v += 1;
                 }
-                _cfg[key] = v;
-                Properties.setValue(Opt.KEYS[key], v);
+                setOpt(key, v, persist);
             }
         }
-        Storage.setValue("theme", th);
+        _themeDone = th;
+        if (persist) { Storage.setValue("theme", th); }
+    }
+
+    private function setOpt(key as Number, v as Number, persist as Boolean) as Void {
+        _cfg[key] = v;
+        if (persist) { Properties.setValue(Opt.KEYS[key], v); }
+    }
+
+    // ------------------------------------------------------------ native editor
+    //
+    // The menu (watch menu / Connect app) holds the full settings and wins.
+    // From the editor only what was changed there since the last snapshot is
+    // taken over: style -> colour theme, data colour -> value colour, accent
+    // colour -> hour and date colour, the five data slots -> field values.
+    // Menu changes are written back into the editor where it can show them.
+
+    // [style, data colour, accent colour, slot 1..5 complication types]; -1 = unset
+    private function editorState(s as WatchFaceConfig.Settings) as Array {
+        var st = [s.styleId != null ? s.styleId : -1, colorOf(s.complicationColor), colorOf(s.accentColor),
+                  -1, -1, -1, -1, -1];
+        var refs = s.complicationSettings;
+        if (refs != null) {
+            for (var i = 0; i < refs.size(); i++) {
+                var id = refs[i].uniqueIdentifier;
+                var cid = refs[i].complicationId;
+                if (id != null && id >= 1 && id <= 5 && cid != null) { st[2 + id] = cid.getType(); }
+            }
+        }
+        return st;
+    }
+
+    private function colorOf(c) as Number {
+        return (c != null && c.color != null) ? c.color as Number : -1;
+    }
+
+    private function syncFromEditor(persist as Boolean) as Void {
+        var s = WatchFaceConfig.getSettings(_configId);
+        if (s == null) { return; }
+        var cur = editorState(s);
+        var old = Storage.getValue("wfc");
+        if (!(old instanceof Array) || old.size() != cur.size()) {
+            // First start with editor support: adopt it without touching the menu settings.
+            if (persist) { Storage.setValue("wfc", cur); }
+            return;
+        }
+        if (cur[0] != old[0] && cur[0] >= 1 && cur[0] <= Opt.THEMES.size()) {
+            setOpt(Opt.THEME, cur[0], persist);
+            applyTheme(persist);
+        }
+        var custom = false;
+        if (cur[1] != old[1] && cur[1] >= 0) {
+            setOpt(Opt.VALUE_COLOR, paletteIndex(cur[1]), persist);
+            custom = true;
+        }
+        if (cur[2] != old[2] && cur[2] >= 0) {
+            var c = paletteIndex(cur[2]);
+            setOpt(Opt.HOUR_COLOR, c, persist);
+            setOpt(Opt.DATE_COLOR, c, persist);
+            custom = true;
+        }
+        if (custom) {
+            // A single colour changed: the theme becomes "Eigene", as in the menu.
+            setOpt(Opt.THEME, 0, persist);
+            _themeDone = 0;
+            if (persist) { Storage.setValue("theme", 0); }
+        }
+        for (var k = 0; k < 5; k++) {
+            if (cur[3 + k] != old[3 + k] && cur[3 + k] >= 0) {
+                var m = Met.fromEditorType(cur[3 + k]);
+                if (m > 0) { setOpt(Opt.SLOT_KEYS[k], m, persist); }
+            }
+        }
+        if (persist) { Storage.setValue("wfc", cur); }
+    }
+
+    // Write the menu state into the editor where it can show it, then keep
+    // what the editor really holds as the new snapshot.
+    private function syncToEditor() as Void {
+        if (!(WatchFaceConfig has :setSettings)) { return; }
+        var s = WatchFaceConfig.getSettings(_configId);
+        if (s == null) { return; }
+        var cur = editorState(s);
+        var want = cur.slice(0, null);
+        if (_cfg[Opt.THEME] > 0) { want[0] = _cfg[Opt.THEME]; }
+        want[1] = Opt.COLORS[_cfg[Opt.VALUE_COLOR]];
+        want[2] = Opt.COLORS[_cfg[Opt.HOUR_COLOR]];
+        for (var k = 0; k < 5; k++) {
+            var t = Met.editorType(_cfg[Opt.SLOT_KEYS[k]]);
+            if (t != null) { want[3 + k] = t; }
+        }
+        var differs = false;
+        for (var i = 0; i < want.size(); i++) { if (want[i] != cur[i]) { differs = true; } }
+        if (differs) {
+            if (want[0] > 0) { s.styleId = want[0]; }
+            if (s.complicationColor != null) { s.complicationColor.color = want[1]; }
+            if (s.accentColor != null) { s.accentColor.color = want[2]; }
+            var refs = s.complicationSettings;
+            if (refs != null) {
+                for (var i = 0; i < refs.size(); i++) {
+                    var id = refs[i].uniqueIdentifier;
+                    if (id != null && id >= 1 && id <= 5 && want[2 + id] >= 0 && want[2 + id] != cur[2 + id]) {
+                        refs[i].complicationId = new Complications.Id(want[2 + id]);
+                    }
+                }
+            }
+            try {
+                WatchFaceConfig.setSettings(_configId, s);
+            } catch (e) {
+                // Editor not writable here: the snapshot below keeps the menu in charge.
+            }
+            s = WatchFaceConfig.getSettings(_configId);
+            if (s == null) { return; }
+            cur = editorState(s);
+        }
+        Storage.setValue("wfc", cur);
+    }
+
+    // Palette index of an editor colour (exact, else the closest).
+    private function paletteIndex(rgb as Number) as Number {
+        var best = 0;
+        var bestD = 999999;
+        for (var i = 0; i < Opt.COLORS.size(); i++) {
+            var c = Opt.COLORS[i];
+            var d = (((c >> 16) & 0xFF) - ((rgb >> 16) & 0xFF)).abs() +
+                    (((c >> 8) & 0xFF) - ((rgb >> 8) & 0xFF)).abs() +
+                    ((c & 0xFF) - (rgb & 0xFF)).abs();
+            if (d < bestD) { bestD = d; best = i; }
+        }
+        return best;
+    }
+
+    // Editor callbacks (WatchFaceDelegate). Inside the editor every change is
+    // only previewed; it is stored when the face runs normally again.
+    function editorEdited(configId, type) as Void {
+        if (configId != null) { _configId = configId; }
+        reload();
+        _editingField = (type == WatchUi.WATCH_FACE_CONFIG_TYPE_COMPLICATION);
+        _stamp = -1;
+        WatchUi.requestUpdate();
+    }
+
+    // Drawable the editor animates for the selected slot; the face itself
+    // leaves that slot out while it is being edited.
+    function fieldDrawable(slot as Number) as WatchUi.Drawable {
+        _editSlot = slot;
+        _stamp = -1;
+        var box;
+        if (slot <= 3) {
+            var r = sc(RING_R + 6);
+            box = [sc(MAIN[slot - 1][0]) - r, sc(MAIN[slot - 1][1]) - r, 2 * r, 2 * r];
+        } else {
+            box = [sc(SMALL[slot - 4][0]) - sc(44), sc(SMALL[slot - 4][1]) - sc(38), sc(88), sc(76)];
+        }
+        return new FieldDrawable(self, slot, box);
+    }
+
+    function drawSlot(dc as Graphics.Dc, slot as Number) as Void {
+        if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
+        _metrics.begin();
+        if (slot <= 3) { mainField(dc, slot - 1); } else { smallField(dc, slot - 4); }
     }
 
     function onShow() as Void { _stamp = -1; }
@@ -163,15 +337,21 @@ class Face extends WatchUi.WatchFace {
 
     // Metric of the field under (x, y), 0 if none.
     private function fieldAt(x as Number, y as Number) as Number {
+        var slot = slotAt(x, y);
+        return slot > 0 ? _cfg[Opt.SLOT_KEYS[slot - 1]] : 0;
+    }
+
+    // Field slot under (x, y): 1..3 main fields, 4..5 small fields, 0 none.
+    function slotAt(x as Number, y as Number) as Number {
         var r = sc(RING_R + 6);
         for (var i = 0; i < 3; i++) {
             var dx = x - sc(MAIN[i][0]);
             var dy = y - sc(MAIN[i][1]);
-            if (dx * dx + dy * dy <= r * r) { return _cfg[Opt.F1_DATA + 3 * i]; }
+            if (dx * dx + dy * dy <= r * r) { return i + 1; }
         }
         for (var i = 0; i < 2; i++) {
             if ((x - sc(SMALL[i][0])).abs() <= sc(44) && (y - sc(SMALL[i][1])).abs() <= sc(38)) {
-                return _cfg[Opt.S1_DATA + 2 * i];
+                return i + 4;
             }
         }
         return 0;
@@ -227,8 +407,12 @@ class Face extends WatchUi.WatchFace {
         if (dc has :setAntiAlias) { dc.setAntiAlias(true); }
         _metrics.begin();
         dial(dc);
-        for (var i = 0; i < 3; i++) { mainField(dc, i); }
-        for (var i = 0; i < 2; i++) { smallField(dc, i); }
+        for (var i = 0; i < 3; i++) {
+            if (!(_editingField && _editSlot == i + 1)) { mainField(dc, i); }
+        }
+        for (var i = 0; i < 2; i++) {
+            if (!(_editingField && _editSlot == i + 4)) { smallField(dc, i); }
+        }
         timeBlock(dc, t);
         hands(dc, t);
     }
@@ -717,5 +901,21 @@ class Face extends WatchUi.WatchFace {
             if (f != null) { return f; }
         }
         return fallback;
+    }
+}
+
+// One data field as a drawable for the native editor's highlight animation.
+class FieldDrawable extends WatchUi.Drawable {
+    private var _face as Face;
+    private var _slot as Number;
+
+    function initialize(face as Face, slot as Number, box as Array) {
+        Drawable.initialize({:locX => box[0], :locY => box[1], :width => box[2], :height => box[3]});
+        _face = face;
+        _slot = slot;
+    }
+
+    function draw(dc as Graphics.Dc) as Void {
+        _face.drawSlot(dc, _slot);
     }
 }

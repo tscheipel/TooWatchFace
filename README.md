@@ -43,6 +43,7 @@ Im Simulator startest du das Zifferblatt mit **F5**.
 
 ## Einstellen
 
+- **Nativer Garmin-Editor** (Zifferblatt gedrückt halten → Displaydesign → TooWatchFace → Bearbeiten): Felder antippen und Garmin-Werte wählen, Stil (= Farbschema), Datenfarbe (= Farbe der Werte) und Akzentfarbe (= Stunde und Datum) mit Live-Vorschau. Er kennt nur Werte, die Garmin direkt liefert, und nur diese drei Farben. **Das Menü gewinnt:** Vom Editor wird nur übernommen, was dort geändert wurde; alles, was nur das Menü kann (z. B. Aktivkalorien, 16 Einzelfarben, Marken, Zeiger), bleibt erhalten. Menü-Änderungen werden in den Editor zurückgeschrieben, soweit er sie darstellen kann.
 - **Auf der Uhr**: Zifferblatt gedrückt halten → Displaydesign → TooWatchFace → **Anpassen**. Die Einstellungen sind in sechs Gruppen geordnet: Datenfelder, Uhrzeit & Datum, Statussymbole, Zifferblatt, Zeiger, Nachtmodus.
 - **Am Handy**: Garmin Connect → Gerät → Displaydesigns bzw. Connect IQ → TooWatchFace → Einstellungen. Das funktioniert, sobald das Zifferblatt über den Connect IQ Store installiert ist.
 

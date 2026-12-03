@@ -1,0 +1,210 @@
+<resources>
+    <watchface-config>
+        <styles>
+            <style id="1" label="@Strings.S_Standard" default="true"/>
+            <style id="2" label="@Strings.S_Summit"/>
+            <style id="3" label="@Strings.S_Polar"/>
+            <style id="4" label="@Strings.S_Glut"/>
+            <style id="5" label="@Strings.S_Wald"/>
+            <style id="6" label="@Strings.S_Lavendel"/>
+            <style id="7" label="@Strings.S_Neon"/>
+            <style id="8" label="@Strings.S_Mono"/>
+        </styles>
+        <data>
+            <complication id="1">
+                <type default="true">Complications.COMPLICATION_TYPE_STEPS</type>
+                <type>Complications.COMPLICATION_TYPE_CALORIES</type>
+                <type>Complications.COMPLICATION_TYPE_HEART_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_BODY_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_SLEEP_SCORE</type>
+                <type>Complications.COMPLICATION_TYPE_STRESS</type>
+                <type>Complications.COMPLICATION_TYPE_ALTITUDE</type>
+                <type>Complications.COMPLICATION_TYPE_FLOORS_CLIMBED</type>
+                <type>Complications.COMPLICATION_TYPE_INTENSITY_MINUTES</type>
+                <type>Complications.COMPLICATION_TYPE_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT</type>
+                <type>Complications.COMPLICATION_TYPE_SUNRISE</type>
+                <type>Complications.COMPLICATION_TYPE_SUNSET</type>
+                <type>Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE</type>
+                <type>Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE</type>
+                <type>Complications.COMPLICATION_TYPE_PULSE_OX</type>
+                <type>Complications.COMPLICATION_TYPE_RESPIRATION_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_RECOVERY_TIME</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_RUN</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_BIKE</type>
+                <type>Complications.COMPLICATION_TYPE_TRAINING_STATUS</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_5K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_10K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_HALF_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_CALENDAR_EVENTS</type>
+            </complication>
+            <complication id="2">
+                <type>Complications.COMPLICATION_TYPE_STEPS</type>
+                <type default="true">Complications.COMPLICATION_TYPE_CALORIES</type>
+                <type>Complications.COMPLICATION_TYPE_HEART_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_BODY_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_SLEEP_SCORE</type>
+                <type>Complications.COMPLICATION_TYPE_STRESS</type>
+                <type>Complications.COMPLICATION_TYPE_ALTITUDE</type>
+                <type>Complications.COMPLICATION_TYPE_FLOORS_CLIMBED</type>
+                <type>Complications.COMPLICATION_TYPE_INTENSITY_MINUTES</type>
+                <type>Complications.COMPLICATION_TYPE_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT</type>
+                <type>Complications.COMPLICATION_TYPE_SUNRISE</type>
+                <type>Complications.COMPLICATION_TYPE_SUNSET</type>
+                <type>Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE</type>
+                <type>Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE</type>
+                <type>Complications.COMPLICATION_TYPE_PULSE_OX</type>
+                <type>Complications.COMPLICATION_TYPE_RESPIRATION_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_RECOVERY_TIME</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_RUN</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_BIKE</type>
+                <type>Complications.COMPLICATION_TYPE_TRAINING_STATUS</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_5K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_10K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_HALF_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_CALENDAR_EVENTS</type>
+            </complication>
+            <complication id="3">
+                <type>Complications.COMPLICATION_TYPE_STEPS</type>
+                <type>Complications.COMPLICATION_TYPE_CALORIES</type>
+                <type default="true">Complications.COMPLICATION_TYPE_HEART_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_BODY_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_SLEEP_SCORE</type>
+                <type>Complications.COMPLICATION_TYPE_STRESS</type>
+                <type>Complications.COMPLICATION_TYPE_ALTITUDE</type>
+                <type>Complications.COMPLICATION_TYPE_FLOORS_CLIMBED</type>
+                <type>Complications.COMPLICATION_TYPE_INTENSITY_MINUTES</type>
+                <type>Complications.COMPLICATION_TYPE_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT</type>
+                <type>Complications.COMPLICATION_TYPE_SUNRISE</type>
+                <type>Complications.COMPLICATION_TYPE_SUNSET</type>
+                <type>Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE</type>
+                <type>Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE</type>
+                <type>Complications.COMPLICATION_TYPE_PULSE_OX</type>
+                <type>Complications.COMPLICATION_TYPE_RESPIRATION_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_RECOVERY_TIME</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_RUN</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_BIKE</type>
+                <type>Complications.COMPLICATION_TYPE_TRAINING_STATUS</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_5K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_10K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_HALF_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_CALENDAR_EVENTS</type>
+            </complication>
+            <complication id="4">
+                <type>Complications.COMPLICATION_TYPE_STEPS</type>
+                <type>Complications.COMPLICATION_TYPE_CALORIES</type>
+                <type>Complications.COMPLICATION_TYPE_HEART_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_BODY_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_SLEEP_SCORE</type>
+                <type>Complications.COMPLICATION_TYPE_STRESS</type>
+                <type default="true">Complications.COMPLICATION_TYPE_ALTITUDE</type>
+                <type>Complications.COMPLICATION_TYPE_FLOORS_CLIMBED</type>
+                <type>Complications.COMPLICATION_TYPE_INTENSITY_MINUTES</type>
+                <type>Complications.COMPLICATION_TYPE_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT</type>
+                <type>Complications.COMPLICATION_TYPE_SUNRISE</type>
+                <type>Complications.COMPLICATION_TYPE_SUNSET</type>
+                <type>Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE</type>
+                <type>Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE</type>
+                <type>Complications.COMPLICATION_TYPE_PULSE_OX</type>
+                <type>Complications.COMPLICATION_TYPE_RESPIRATION_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_RECOVERY_TIME</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_RUN</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_BIKE</type>
+                <type>Complications.COMPLICATION_TYPE_TRAINING_STATUS</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_5K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_10K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_HALF_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_CALENDAR_EVENTS</type>
+            </complication>
+            <complication id="5">
+                <type>Complications.COMPLICATION_TYPE_STEPS</type>
+                <type>Complications.COMPLICATION_TYPE_CALORIES</type>
+                <type>Complications.COMPLICATION_TYPE_HEART_RATE</type>
+                <type default="true">Complications.COMPLICATION_TYPE_BODY_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_SLEEP_SCORE</type>
+                <type>Complications.COMPLICATION_TYPE_STRESS</type>
+                <type>Complications.COMPLICATION_TYPE_ALTITUDE</type>
+                <type>Complications.COMPLICATION_TYPE_FLOORS_CLIMBED</type>
+                <type>Complications.COMPLICATION_TYPE_INTENSITY_MINUTES</type>
+                <type>Complications.COMPLICATION_TYPE_BATTERY</type>
+                <type>Complications.COMPLICATION_TYPE_NOTIFICATION_COUNT</type>
+                <type>Complications.COMPLICATION_TYPE_SUNRISE</type>
+                <type>Complications.COMPLICATION_TYPE_SUNSET</type>
+                <type>Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE</type>
+                <type>Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE</type>
+                <type>Complications.COMPLICATION_TYPE_PULSE_OX</type>
+                <type>Complications.COMPLICATION_TYPE_RESPIRATION_RATE</type>
+                <type>Complications.COMPLICATION_TYPE_RECOVERY_TIME</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_RUN</type>
+                <type>Complications.COMPLICATION_TYPE_VO2MAX_BIKE</type>
+                <type>Complications.COMPLICATION_TYPE_TRAINING_STATUS</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_5K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_10K</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_HALF_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_RACE_PREDICTOR_MARATHON</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_RUN_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_WEEKLY_BIKE_DISTANCE</type>
+                <type>Complications.COMPLICATION_TYPE_CALENDAR_EVENTS</type>
+            </complication>
+        </data>
+        <dataColors>
+            <color label="@Strings.S_Wei">0xFFFFFF</color>
+            <color label="@Strings.S_Warmwei">0xFFF0DC</color>
+            <color label="@Strings.S_Hellgrau" default="true">0xE3E6E8</color>
+            <color label="@Strings.S_Silber">0xC5CED6</color>
+            <color label="@Strings.S_Grau">0x6E7A86</color>
+            <color label="@Strings.S_Dunkelgrau">0x2E353C</color>
+            <color label="@Strings.S_Rot">0xFF3B30</color>
+            <color label="@Strings.S_Orange">0xFF8A00</color>
+            <color label="@Strings.S_Bernstein">0xFFB300</color>
+            <color label="@Strings.S_Gelb">0xFFD60A</color>
+            <color label="@Strings.S_Limette">0xA8E000</color>
+            <color label="@Strings.S_Gr_n">0x30D158</color>
+            <color label="@Strings.S_T_rkis">0x3CC8B4</color>
+            <color label="@Strings.S_Cyan">0x40C8F5</color>
+            <color label="@Strings.S_Eisblau">0x8DB9F5</color>
+            <color label="@Strings.S_Blau">0x2F8CFF</color>
+            <color label="@Strings.S_Violett">0x9F6BFF</color>
+            <color label="@Strings.S_Lavendel">0xB49CDF</color>
+            <color label="@Strings.S_Pink">0xFF4F9A</color>
+            <color label="@Strings.S_Magenta">0xE040FB</color>
+        </dataColors>
+        <accentColors>
+            <color label="@Strings.S_Wei">0xFFFFFF</color>
+            <color label="@Strings.S_Warmwei">0xFFF0DC</color>
+            <color label="@Strings.S_Hellgrau">0xE3E6E8</color>
+            <color label="@Strings.S_Silber">0xC5CED6</color>
+            <color label="@Strings.S_Grau">0x6E7A86</color>
+            <color label="@Strings.S_Dunkelgrau">0x2E353C</color>
+            <color label="@Strings.S_Rot">0xFF3B30</color>
+            <color label="@Strings.S_Orange">0xFF8A00</color>
+            <color label="@Strings.S_Bernstein">0xFFB300</color>
+            <color label="@Strings.S_Gelb">0xFFD60A</color>
+            <color label="@Strings.S_Limette">0xA8E000</color>
+            <color label="@Strings.S_Gr_n" default="true">0x30D158</color>
+            <color label="@Strings.S_T_rkis">0x3CC8B4</color>
+            <color label="@Strings.S_Cyan">0x40C8F5</color>
+            <color label="@Strings.S_Eisblau">0x8DB9F5</color>
+            <color label="@Strings.S_Blau">0x2F8CFF</color>
+            <color label="@Strings.S_Violett">0x9F6BFF</color>
+            <color label="@Strings.S_Lavendel">0xB49CDF</color>
+            <color label="@Strings.S_Pink">0xFF4F9A</color>
+            <color label="@Strings.S_Magenta">0xE040FB</color>
+        </accentColors>
+    </watchface-config>
+</resources>
