@@ -71,6 +71,7 @@ class Face extends WatchUi.WatchFace {
     private var _editSlot as Number = 0;      // slot the editor highlights (1..5)
     private var _editingField as Boolean = false;
     private var _themeDone = null;            // theme whose colours are applied
+    private var _sessionStart = null;         // editor state when the editor opened (no snapshot case)
 
     function initialize(configId, editMode as Boolean) {
         WatchFace.initialize();
@@ -194,13 +195,22 @@ class Face extends WatchUi.WatchFace {
 
     private function syncFromEditor(persist as Boolean) as Void {
         var s = WatchFaceConfig.getSettings(_configId);
+        if (s == null && _configId != null) { s = WatchFaceConfig.getSettings(null); }
         if (s == null) { return; }
         var cur = editorState(s);
         var old = Storage.getValue("wfc");
         if (!(old instanceof Array) || old.size() != cur.size()) {
-            // First start with editor support: adopt it without touching the menu settings.
-            if (persist) { Storage.setValue("wfc", cur); }
-            return;
+            if (persist) {
+                // First start with editor support: adopt it without touching the menu settings.
+                Storage.setValue("wfc", cur);
+                return;
+            }
+            // Editor instance without a snapshot: always preview the style the
+            // editor shows; colours and fields only once they differ from the
+            // state the editor opened with.
+            if (_sessionStart == null) { _sessionStart = cur.slice(0, null); }
+            old = (_sessionStart as Array).slice(0, null);
+            old[0] = -2;
         }
         if (cur[0] != old[0] && cur[0] >= 1 && cur[0] <= Opt.THEMES.size()) {
             setOpt(Opt.THEME, cur[0], persist);
@@ -361,7 +371,9 @@ class Face extends WatchUi.WatchFace {
 
     function onUpdate(dc as Graphics.Dc) as Void {
         var t = System.getClockTime();
-        if (_sleep) {
+        // Inside the native editor always show the full colour face, even if
+        // the system puts the watch into low power: styles must be previewable.
+        if (_sleep && !_editMode) {
             alwaysOn(dc, t);
             return;
         }
