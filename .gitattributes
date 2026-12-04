@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Tobias Scheipel
+# SPDX-License-Identifier: MIT
+
+# Text files keep LF everywhere (the generator writes LF); binaries are never touched.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.prg binary
+*.iq binary
+*.der binary

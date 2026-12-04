@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Tobias Scheipel -->
+<!-- SPDX-License-Identifier: MIT -->
 <settings>
     <setting propertyKey="@Properties.th" title="@Strings.T_th">
         <settingConfig type="list">
@@ -398,22 +400,22 @@
     <setting propertyKey="@Properties.ogr" title="@Strings.T_ogr">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Neustart_oben</listEntry>
-            <listEntry value="1">@Strings.S_Mitdrehen_360</listEntry>
-            <listEntry value="2">@Strings.S_Mitdrehen_540</listEntry>
+            <listEntry value="1">@Strings.S_Mitdrehen_360_deg</listEntry>
+            <listEntry value="2">@Strings.S_Mitdrehen_540_deg</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.ogk" title="@Strings.T_ogk">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Aus</listEntry>
-            <listEntry value="1">@Strings.S_60</listEntry>
-            <listEntry value="2">@Strings.S_120</listEntry>
-            <listEntry value="3">@Strings.S_180</listEntry>
+            <listEntry value="1">@Strings.S_60_deg</listEntry>
+            <listEntry value="2">@Strings.S_120_deg</listEntry>
+            <listEntry value="3">@Strings.S_180_deg</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.oi" title="@Strings.T_oi">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Aus</listEntry>
-            <listEntry value="1">@Strings.S_Haken___Faktor</listEntry>
+            <listEntry value="1">@Strings.S_Haken_Faktor</listEntry>
             <listEntry value="2">@Strings.S_Prozent</listEntry>
             <listEntry value="3">@Strings.S_Icon_Haken</listEntry>
             <listEntry value="4">@Strings.S_Icon_Faktor</listEntry>
@@ -585,12 +587,12 @@
     <setting propertyKey="@Properties.bt" title="@Strings.T_bt">
         <settingConfig type="list">
             <listEntry value="0">@Strings.S_Aus</listEntry>
-            <listEntry value="1">@Strings.S_unter_10</listEntry>
-            <listEntry value="2">@Strings.S_unter_15</listEntry>
-            <listEntry value="3">@Strings.S_unter_20</listEntry>
-            <listEntry value="4">@Strings.S_unter_25</listEntry>
-            <listEntry value="5">@Strings.S_unter_30</listEntry>
-            <listEntry value="6">@Strings.S_unter_50</listEntry>
+            <listEntry value="1">@Strings.S_unter_10_pct</listEntry>
+            <listEntry value="2">@Strings.S_unter_15_pct</listEntry>
+            <listEntry value="3">@Strings.S_unter_20_pct</listEntry>
+            <listEntry value="4">@Strings.S_unter_25_pct</listEntry>
+            <listEntry value="5">@Strings.S_unter_30_pct</listEntry>
+            <listEntry value="6">@Strings.S_unter_50_pct</listEntry>
             <listEntry value="7">@Strings.S_Immer</listEntry>
         </settingConfig>
     </setting>
@@ -648,7 +650,7 @@
             <listEntry value="1">@Strings.S_Striche</listEntry>
             <listEntry value="2">@Strings.S_Lange_Striche</listEntry>
             <listEntry value="3">@Strings.S_Punkte</listEntry>
-            <listEntry value="4">@Strings.S_Striche___Ziffern</listEntry>
+            <listEntry value="4">@Strings.S_Striche_Ziffern</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.hk" title="@Strings.T_hk">
@@ -796,7 +798,7 @@
     </setting>
     <setting propertyKey="@Properties.nf" title="@Strings.T_nf">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_Schlafenszeit__Uhr</listEntry>
+            <listEntry value="0">@Strings.S_Schlafenszeit_Uhr</listEntry>
             <listEntry value="1">@Strings.S_0_00</listEntry>
             <listEntry value="2">@Strings.S_1_00</listEntry>
             <listEntry value="3">@Strings.S_2_00</listEntry>
@@ -825,7 +827,7 @@
     </setting>
     <setting propertyKey="@Properties.nu" title="@Strings.T_nu">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_Weckzeit__Uhr</listEntry>
+            <listEntry value="0">@Strings.S_Weckzeit_Uhr</listEntry>
             <listEntry value="1">@Strings.S_0_00</listEntry>
             <listEntry value="2">@Strings.S_1_00</listEntry>
             <listEntry value="3">@Strings.S_2_00</listEntry>
@@ -854,121 +856,121 @@
     </setting>
     <setting propertyKey="@Properties.z1" title="@Strings.T_z1">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.z2" title="@Strings.T_z2">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.z3" title="@Strings.T_z3">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.z4" title="@Strings.T_z4">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.z5" title="@Strings.T_z5">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.zt" title="@Strings.T_zt">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.zd" title="@Strings.T_zd">
         <settingConfig type="list">
-            <listEntry value="0">@Strings.S_70</listEntry>
-            <listEntry value="1">@Strings.S_75</listEntry>
-            <listEntry value="2">@Strings.S_80</listEntry>
-            <listEntry value="3">@Strings.S_85</listEntry>
-            <listEntry value="4">@Strings.S_90</listEntry>
-            <listEntry value="5">@Strings.S_95</listEntry>
-            <listEntry value="6">@Strings.S_100</listEntry>
-            <listEntry value="7">@Strings.S_105</listEntry>
-            <listEntry value="8">@Strings.S_110</listEntry>
-            <listEntry value="9">@Strings.S_115</listEntry>
-            <listEntry value="10">@Strings.S_120</listEntry>
-            <listEntry value="11">@Strings.S_125</listEntry>
-            <listEntry value="12">@Strings.S_130</listEntry>
+            <listEntry value="0">@Strings.S_70_pct</listEntry>
+            <listEntry value="1">@Strings.S_75_pct</listEntry>
+            <listEntry value="2">@Strings.S_80_pct</listEntry>
+            <listEntry value="3">@Strings.S_85_pct</listEntry>
+            <listEntry value="4">@Strings.S_90_pct</listEntry>
+            <listEntry value="5">@Strings.S_95_pct</listEntry>
+            <listEntry value="6">@Strings.S_100_pct</listEntry>
+            <listEntry value="7">@Strings.S_105_pct</listEntry>
+            <listEntry value="8">@Strings.S_110_pct</listEntry>
+            <listEntry value="9">@Strings.S_115_pct</listEntry>
+            <listEntry value="10">@Strings.S_120_pct</listEntry>
+            <listEntry value="11">@Strings.S_125_pct</listEntry>
+            <listEntry value="12">@Strings.S_130_pct</listEntry>
         </settingConfig>
     </setting>
 </settings>

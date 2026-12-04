@@ -1,1 +1,4 @@
+# SPDX-FileCopyrightText: 2026 Tobias Scheipel
+# SPDX-License-Identifier: MIT
+
 project.manifest = manifest.xml

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Tobias Scheipel
+// SPDX-License-Identifier: MIT
+
 import Toybox.Activity;
 import Toybox.ActivityMonitor;
 import Toybox.Complications;
@@ -6,6 +9,7 @@ import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.UserProfile;
+import Toybox.Weather;
 
 // Reads the values of the data fields. The face calls begin() once per
 // minute while the watch is awake and then read() only for the fields that
@@ -17,29 +21,54 @@ class Metrics {
     var sunsetNext as Boolean = false;   // set by read() for the sun fields
     var totalGoal as Number = 2500;      // kcal, from the settings
     var activeGoal as Number = 500;      // kcal, from the settings
+    var lastHeartRate as Number or Null = null;   // heart rate of the last read()
 
     private var _info as ActivityMonitor.Info or Null;
     private var _ds as System.DeviceSettings or Null;
     private var _bmr as Float = 0.0;     // resting kcal per day (estimate)
+    private var _hrId as Complications.Id or Null;
+    private var _riseDay as Number = -1; // day of month _riseNext was computed for
+    private var _riseNext = null;        // tomorrow's sunrise, s after midnight
 
     function initialize() {}
 
     // Resting metabolic rate for the active-calorie estimate, from weight,
-    // height, age and gender in the user profile (Mifflin-St Jeor).
+    // height, age and gender in the user profile (Mifflin-St Jeor). Missing
+    // profile values are replaced by typical ones, so the estimate never
+    // falls back to the total.
     function loadProfile(p as UserProfile.Profile) as Void {
-        var w = p.weight;
-        var h = p.height;
-        var born = p.birthYear;
-        if (w != null && h != null && born != null) {
-            var age = Gregorian.info(Time.now(), Time.FORMAT_SHORT).year - born;
-            _bmr = 10.0 * w / 1000.0 + 6.25 * h - 5.0 * age +
-                   (p.gender == UserProfile.GENDER_FEMALE ? -161 : 5);
-        }
+        var w = p.weight != null ? p.weight : 70000;     // g
+        var h = p.height != null ? p.height : 172;       // cm
+        var age = p.birthYear != null ? Gregorian.info(Time.now(), Time.FORMAT_SHORT).year - p.birthYear : 40;
+        _bmr = 10.0 * w / 1000.0 + 6.25 * h - 5.0 * age +
+               (p.gender == UserProfile.GENDER_FEMALE ? -161 : 5);
     }
 
     function begin() as Void {
         _info = null;
-        _ds = System.getDeviceSettings();
+        _ds = null;
+    }
+
+    // Device settings, fetched once per begin() and only when needed.
+    function ds() as System.DeviceSettings {
+        if (_ds == null) { _ds = System.getDeviceSettings(); }
+        return _ds as System.DeviceSettings;
+    }
+
+    // Current heart rate as a number (cheap enough for the 5 s check).
+    function heartRate() as Number or Null {
+        if (_hrId == null) { _hrId = new Complications.Id(Complications.COMPLICATION_TYPE_HEART_RATE); }
+        var v = null;
+        try {
+            v = Complications.getComplication(_hrId as Complications.Id).value;
+        } catch (e) {
+            v = null;
+        }
+        if (v == null) {
+            var a = Activity.getActivityInfo();
+            if (a != null) { v = a.currentHeartRate; }
+        }
+        return v != null ? v.toNumber() : null;
     }
 
     // Returns [text, fraction of goal 0..1 or null] and, for the race
@@ -66,11 +95,8 @@ class Metrics {
             }
             f = part(v, activeGoal);
         } else if (m == Met.HEART_RATE) {
-            v = comp(Complications.COMPLICATION_TYPE_HEART_RATE);
-            if (v == null) {
-                var a = Activity.getActivityInfo();
-                if (a != null) { v = a.currentHeartRate; }
-            }
+            v = heartRate();
+            lastHeartRate = v;
         } else if (m == Met.RESTING_HR) {
             var p = UserProfile.getProfile();
             v = (p has :averageRestingHeartRate) ? p.averageRestingHeartRate : null;
@@ -93,14 +119,14 @@ class Metrics {
         } else if (m == Met.ALTITUDE) {
             v = comp(Complications.COMPLICATION_TYPE_ALTITUDE);
             unit = "m";
-            if (v != null && _ds.elevationUnits == System.UNIT_STATUTE) {
+            if (v != null && ds().elevationUnits == System.UNIT_STATUTE) {
                 v = v * 3.28084;
                 unit = "ft";
             }
         } else if (m == Met.ASCENT) {
             v = act().metersClimbed;
             unit = "m";
-            if (v != null && _ds.elevationUnits == System.UNIT_STATUTE) {
+            if (v != null && ds().elevationUnits == System.UNIT_STATUTE) {
                 v = v * 3.28084;
                 unit = "ft";
             }
@@ -124,13 +150,15 @@ class Metrics {
             var s = System.getSystemStats();
             if (s has :batteryInDays) { v = s.batteryInDays; }
             unit = "d";
+            // Below one day the hours are more useful than "0d".
+            if (v != null && v < 1) { v = v * 24; unit = "h"; }
         } else if (m == Met.NOTIFICATIONS) {
-            v = _ds.notificationCount;
+            v = ds().notificationCount;
         } else if (m == Met.SUNRISE || m == Met.SUNSET || m == Met.NEXT_SUN) {
             return sun(m);
         } else if (m == Met.TEMPERATURE) {
             v = comp(Complications.COMPLICATION_TYPE_CURRENT_TEMPERATURE);
-            if (v != null && _ds.temperatureUnits == System.UNIT_STATUTE) { v = v * 1.8 + 32; }
+            if (v != null && ds().temperatureUnits == System.UNIT_STATUTE) { v = v * 1.8 + 32; }
             unit = "°";
         } else if (m == Met.PRESSURE) {
             v = comp(Complications.COMPLICATION_TYPE_SEA_LEVEL_PRESSURE);
@@ -185,7 +213,12 @@ class Metrics {
 
         if (v == null) { return ["--", null]; }
         if (v instanceof String) { return [v, f]; }
-        return [v.toNumber().toString() + unit, f];
+        return [round(v).toString() + unit, f];
+    }
+
+    // Nearest whole number (-2.8 -> -3, 9.6 -> 10), not truncated.
+    function round(v) as Number {
+        return (v < 0 ? v - 0.5 : v + 0.5).toNumber();
     }
 
     private function act() as ActivityMonitor.Info {
@@ -202,8 +235,10 @@ class Metrics {
         }
     }
 
-    private function part(v, goal) as Float or Null {
-        if (v == null || goal == null || goal <= 0) { return null; }
+    // Fraction of the goal. A metric with a goal but no value (or no goal set)
+    // gives 0, so its ring shows only the empty track, never a full ring.
+    private function part(v, goal) as Float {
+        if (v == null || goal == null || goal <= 0) { return 0.0; }
         var f = v.toFloat() / goal;
         // Not capped at 1: over-fulfilment is shown by the rings (capped at 10x).
         return f < 0 ? 0.0 : (f > 9.99 ? 9.99 : f);
@@ -219,7 +254,7 @@ class Metrics {
 
     // Kilometres or miles, one decimal below 100.
     private function dist(meters as Float) as String {
-        var d = meters / (_ds.distanceUnits == System.UNIT_STATUTE ? 1609.344 : 1000.0);
+        var d = meters / (ds().distanceUnits == System.UNIT_STATUTE ? 1609.344 : 1000.0);
         return d < 100 ? d.format("%.1f") : d.toNumber().toString();
     }
 
@@ -231,13 +266,40 @@ class Metrics {
             var t = System.getClockTime();
             var now = t.hour * 3600 + t.min * 60;
             useSet = now >= rise && now < set;
+            if (now >= set) {
+                // After sunset the next sunrise is tomorrow's.
+                var r = tomorrowRise();
+                if (r != null) { rise = r; }
+            }
         }
         sunsetNext = useSet;
         var v = useSet ? set : rise;
         if (v == null) { return ["--", null]; }
         var h = v / 3600;
-        if (!_ds.is24Hour) { h = (h + 11) % 12 + 1; }
+        if (!ds().is24Hour) { h = (h + 11) % 12 + 1; }
         return [h + ":" + ((v % 3600) / 60).format("%02d"), null];
+    }
+
+    // Tomorrow's sunrise in s after midnight, computed once per day from the
+    // last weather location; null if the watch has no location yet.
+    private function tomorrowRise() as Number or Null {
+        var day = Gregorian.info(Time.now(), Time.FORMAT_SHORT).day as Number;
+        if (day != _riseDay) {
+            _riseDay = day;
+            _riseNext = null;
+            if (Weather has :getSunrise) {
+                var c = Weather.getCurrentConditions();
+                var loc = c != null ? c.observationLocationPosition : null;
+                if (loc != null) {
+                    var mo = Weather.getSunrise(loc, Time.now().add(new Time.Duration(86400)));
+                    if (mo != null) {
+                        var i = Gregorian.info(mo, Time.FORMAT_SHORT);
+                        _riseNext = (i.hour as Number) * 3600 + (i.min as Number) * 60;
+                    }
+                }
+            }
+        }
+        return _riseNext;
     }
 
     // ISO 8601 week number from the local date, without Moment arithmetic.

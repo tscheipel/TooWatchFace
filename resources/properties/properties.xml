@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Tobias Scheipel -->
+<!-- SPDX-License-Identifier: MIT -->
 <properties>
     <property id="th" type="number">1</property>
     <property id="f1d" type="number">1</property>

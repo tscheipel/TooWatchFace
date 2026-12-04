@@ -1,15 +1,27 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Tobias Scheipel
+# SPDX-License-Identifier: MIT
 """Single source of truth for all TooWatchFace settings.
 
+Labels in the tables are German; English texts come from EN below.
+
 Generates from the tables below:
-  resources/strings/strings.xml        menu and Connect-app texts (German)
+  resources/strings/strings.xml        menu and Connect-app texts (English, default)
+  resources-deu/strings/strings.xml    the same texts in German
   resources/properties/properties.xml  stored values with defaults
   resources/settings/settings.xml      Garmin Connect app settings page
   resources/drawables/drawables.xml    icon bitmaps (scaled per device)
-  source/Options.mc                    option indexes, defaults, menu tables
+  resources/configs/watchface.xml      native watch face editor (styles, slots, colours)
+  source/Options.mc                    option indexes, defaults, value names, menu tables
 
 Run after every change:  python tools/gen_options.py
+Stored values are list positions, so lists may only grow at the end. The run
+checks this against tools/lists.lock.json; after a deliberate change (which
+remaps saved settings) run it once with --relock.
 """
+import json
+import re
+import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -143,6 +155,12 @@ SCALES = list(range(70, 135, 5))
 TOTAL_GOALS = [1500, 1800, 2000, 2200, 2400, 2500, 2600, 2800, 3000, 3200, 3500, 4000]
 ACTIVE_GOALS = [200, 300, 400, 500, 600, 700, 800, 1000, 1200, 1500]
 
+# Battery shown below the date when it is under this many percent (0 = off, 101 = always).
+BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101]
+
+# Length of the bright head of a turning over-fulfilment lap, in degrees (0 = off).
+OVER_CORE_DEG = [0, 60, 120, 180]
+
 # Choice lists: name -> labels
 LISTS = {
     "METRIC": [m[0] for m in METRICS],
@@ -155,14 +173,13 @@ LISTS = {
     "OVERRING": ["Aus", "Weiterlaufen"],
     "OVERICON": ["Aus", "Haken + Faktor", "Prozent", "Icon-Haken", "Icon-Faktor", "Faktor unter Wert"],
     "OVERGRAD": ["Neustart oben", "Mitdrehen 360°", "Mitdrehen 540°"],
-    "OVERCORE": ["Aus", "60°", "120°", "180°"],
+    "OVERCORE": ["Aus"] + ["%d°" % d for d in OVER_CORE_DEG[1:]],
     "SCALE": ["%d %%" % v for v in SCALES],
     "KCAL_TOTAL": ["%d kcal" % g for g in TOTAL_GOALS],
     "KCAL_ACTIVE": ["%d kcal" % g for g in ACTIVE_GOALS],
     "DIGITAL": ["Aus", "Zweizeilig", "Einzeilig"],
     "DATE": ["Aus", "Nov 29", "29 Nov", "Sa 29", "Sa 29.11.", "29.11.", "Sa 29 Nov"],
-    "BATT": ["Aus", "unter 10 %", "unter 15 %", "unter 20 %", "unter 25 %",
-             "unter 30 %", "unter 50 %", "Immer"],
+    "BATT": ["Aus"] + ["unter %d %%" % v for v in BATT_LIMITS[1:-1]] + ["Immer"],
     "HTICKS": ["Aus", "Striche", "Lange Striche", "Punkte", "Striche + Ziffern"],
     "MTICKS": ["Aus", "Striche", "Punkte"],
     "HANDS": ["Modern", "Stab", "Schwert", "Skelett"],
@@ -238,24 +255,187 @@ OPTIONS = [("th", "THEME", "Farbschema", "THEME", 1, 0)] + \
 
 LIST_NAMES = list(LISTS)
 
+# Names for the list values the code tests for; they become Opt.<NAME> = position.
+# A list may name only its first values.
+VALUE_NAMES = {
+    "THEME": ["THEME_CUSTOM"],
+    "COLOR_OFF": ["COLOR_NONE"],
+    "ONOFF": ["OFF", "ON"],
+    "RING": ["RING_OFF", "RING_GOAL", "RING_FULL"],
+    "GOALRING": ["GOAL_GRADIENT", "GOAL_SOLID"],
+    "OVERRING": ["OVER_OFF", "OVER_RUN"],
+    "OVERICON": ["ICON_OFF", "ICON_CHECK_FACTOR", "ICON_PERCENT", "ICON_BADGE_CHECK",
+                 "ICON_BADGE_FACTOR", "ICON_FACTOR_BELOW"],
+    "OVERGRAD": ["GRAD_RESTART", "GRAD_TURN_360", "GRAD_TURN_540"],
+    "DIGITAL": ["DIGITAL_OFF", "DIGITAL_TWO_LINES", "DIGITAL_ONE_LINE"],
+    "DATE": ["DATE_OFF", "DATE_MON_DAY", "DATE_DAY_MON", "DATE_WD_DAY", "DATE_WD_DAY_NUM",
+             "DATE_DAY_NUM", "DATE_WD_DAY_MON"],
+    "HTICKS": ["HT_OFF", "HT_BARS", "HT_LONG_BARS", "HT_DOTS", "HT_NUMERALS"],
+    "MTICKS": ["MT_OFF", "MT_LINES", "MT_DOTS"],
+    "HANDS": ["HAND_MODERN", "HAND_STICK", "HAND_SWORD", "HAND_SKELETON"],
+    "TSTYLE": ["TIME_BOLD", "TIME_SLIM"],
+    "NIGHT": ["NIGHT_OFF", "NIGHT_DIM", "NIGHT_RED"],
+    "NFROM": ["NIGHT_PROFILE"],
+}
+# Palette entries the code uses directly.
+COLOR_NAMES = {"COLOR_RED": "Rot"}
+
+# English texts for the menus and the Connect-app settings, keyed by the German
+# label above. English is the default language (resources/strings, also used for
+# every language without its own folder); German lives in resources-deu.
+# Labels that read the same in both languages (names, numbers, units) need no
+# entry: see SAME and NEUTRAL below. A missing translation stops the generator.
+EN = {
+    # groups
+    "Farbschema": "Colour theme", "Datenfelder": "Data fields", "Uhrzeit & Datum": "Time & date",
+    "Statussymbole": "Status icons", "Zifferblatt": "Dial", "Zeiger": "Hands",
+    "Nachtmodus": "Night mode", "Schriftgrößen": "Font sizes", "Übererfüllung": "Beyond the goal",
+    # option titles
+    "Feld oben: Wert": "Top field: value", "Feld oben: Kreis": "Top field: ring",
+    "Feld oben: Farbe": "Top field: colour",
+    "Feld links: Wert": "Left field: value", "Feld links: Kreis": "Left field: ring",
+    "Feld links: Farbe": "Left field: colour",
+    "Feld unten: Wert": "Bottom field: value", "Feld unten: Kreis": "Bottom field: ring",
+    "Feld unten: Farbe": "Bottom field: colour",
+    "Klein oben: Wert": "Small top: value", "Klein oben: Farbe": "Small top: colour",
+    "Klein unten: Wert": "Small bottom: value", "Klein unten: Farbe": "Small bottom: colour",
+    "Farbe der Werte": "Value colour", "Feldhintergrund": "Field background",
+    "Ring bei erreichtem Ziel": "Ring at goal", "Übererfüllung Ring": "Ring beyond goal",
+    "Verlauf bei Übererfüllung": "Gradient beyond goal", "Heller Kopf bei Mitdrehen": "Bright head when rotating",
+    "Übererfüllung Zusatzicon": "Beyond-goal marker",
+    "Ziel Gesamtkalorien": "Total calories goal", "Ziel Aktivkalorien": "Active calories goal",
+    "Digitaluhr": "Digital time", "Farbe Stunden": "Hour colour", "Farbe Minuten": "Minute colour",
+    "Schrift Uhrzeit": "Time font", "Stunde zweistellig": "Two-digit hour", "Datum": "Date",
+    "Datum zweistellig": "Two-digit date", "Farbe Monat/Wochentag": "Month/weekday colour",
+    "Farbe Tag": "Day colour", "Akku unter Datum": "Battery below date",
+    "Wecker": "Alarm", "Nicht stören": "Do not disturb", "Bluetooth getrennt": "Bluetooth off",
+    "Farbe Symbole": "Icon colour",
+    "Stundenmarken": "Hour marks", "Farbe Stundenmarken": "Hour mark colour",
+    "Minutenmarken": "Minute marks", "Farbe Minutenmarken": "Minute mark colour",
+    "Zeigerstil": "Hand style", "Farbe Stundenzeiger": "Hour hand colour",
+    "Farbe Minutenzeiger": "Minute hand colour", "Sekundenzeiger": "Second hand",
+    "Nacht ab": "Night from", "Nacht bis": "Night until",
+    "Schriftgröße Feld oben": "Font size top field", "Schriftgröße Feld links": "Font size left field",
+    "Schriftgröße Feld unten": "Font size bottom field", "Schriftgröße Klein oben": "Font size small top",
+    "Schriftgröße Klein unten": "Font size small bottom", "Schriftgröße Uhrzeit": "Font size time",
+    "Schriftgröße Datum": "Font size date",
+    # data fields
+    "Leer": "Empty", "Schritte": "Steps", "Gesamtkalorien": "Total calories",
+    "Aktivkalorien": "Active calories", "Herzfrequenz": "Heart rate", "Ruhepuls": "Resting heart rate",
+    "Schlafwert": "Sleep score", "Höhe": "Altitude", "Höhenmeter heute": "Ascent today",
+    "Etagen": "Floors climbed", "Intensitätsminuten": "Intensity minutes",
+    "Distanz heute": "Distance today", "Uhrenakku": "Watch battery",
+    "Akku-Restlaufzeit": "Battery days left", "Benachrichtigungen": "Notifications",
+    "Sonnenaufgang": "Sunrise", "Sonnenuntergang": "Sunset", "Nächster Sonnenstand": "Next sunrise/sunset",
+    "Temperatur": "Temperature", "Luftdruck": "Pressure", "Pulsoxymetrie": "Pulse Ox",
+    "Atemfrequenz": "Respiration", "Erholungszeit": "Recovery time",
+    "VO2max Laufen": "VO2 max running", "VO2max Rad": "VO2 max cycling",
+    "Trainingsstatus": "Training status", "Prognose 5 km": "Race time 5 km",
+    "Prognose 10 km": "Race time 10 km", "Prognose Halbmarathon": "Race time half marathon",
+    "Prognose Marathon": "Race time marathon", "Laufdistanz Woche": "Running distance week",
+    "Raddistanz Woche": "Cycling distance week", "Kalenderwoche": "Week number",
+    "Nächster Termin": "Next event",
+    # colours (also theme names where they match)
+    "Weiß": "White", "Warmweiß": "Warm white", "Hellgrau": "Light grey", "Silber": "Silver",
+    "Grau": "Grey", "Dunkelgrau": "Dark grey", "Rot": "Red", "Bernstein": "Amber",
+    "Gelb": "Yellow", "Limette": "Lime", "Grün": "Green", "Türkis": "Turquoise",
+    "Eisblau": "Ice blue", "Blau": "Blue", "Violett": "Violet", "Lavendel": "Lavender",
+    # themes
+    "Glut": "Ember", "Wald": "Forest",
+    # choices
+    "Aus": "Off", "Ein": "On", "Eigene": "Custom", "Erfüllungskreis": "Goal ring",
+    "Voller Kreis": "Full ring", "Verlauf": "Gradient", "Voll": "Solid", "Weiterlaufen": "Keep going",
+    "Haken + Faktor": "Check + factor", "Prozent": "Percent", "Icon-Haken": "Icon check",
+    "Icon-Faktor": "Icon factor", "Faktor unter Wert": "Factor below value",
+    "Neustart oben": "Restart at top", "Mitdrehen 360°": "Rotate 360°", "Mitdrehen 540°": "Rotate 540°",
+    "Zweizeilig": "Two lines", "Einzeilig": "One line",
+    "Sa 29": "Sat 29", "Sa 29.11.": "Sat 29.11.", "Sa 29 Nov": "Sat 29 Nov",
+    "Immer": "Always",
+    "Striche": "Lines", "Lange Striche": "Long lines", "Punkte": "Dots",
+    "Striche + Ziffern": "Lines + numerals",
+    "Stab": "Baton", "Schwert": "Sword", "Skelett": "Skeleton",
+    "Fett": "Bold", "Schlank": "Slim", "Gedimmt": "Dimmed",
+    "Schlafenszeit (Uhr)": "Sleep time (watch)", "Weckzeit (Uhr)": "Wake time (watch)",
+}
+# Spelled the same in English.
+SAME = {"Body Battery", "Stress", "Standard", "Summit", "Polar", "Neon", "Mono", "Modern",
+        "Orange", "Cyan", "Pink", "Magenta", "Nov 29", "29 Nov", "29.11."}
+NEUTRAL = re.compile(r"^[\d .:%°]+( kcal)?$")
+EN.update({"unter %d %%" % v: "below %d %%" % v for v in BATT_LIMITS[1:-1]})
+
+
+def en(text):
+    """English text for a German label (raises if a translation is missing)."""
+    if text in EN:
+        return EN[text]
+    if text in SAME or NEUTRAL.match(text):
+        return text
+    raise KeyError("no English text for %r - add it to EN in tools/gen_options.py" % text)
+
 
 def sid(text):
-    """Stable string-resource id for a label."""
-    out = []
-    for ch in text:
-        out.append(ch if ch.isascii() and ch.isalnum() else "_")
-    return "S_" + "".join(out).strip("_")
+    """String-resource id for a label ("%" and "°" spelled out, so "120 %" and "120°" differ)."""
+    text = text.replace("%", " pct").replace("°", " deg")
+    out = "".join(ch if ch.isascii() and ch.isalnum() else "_" for ch in text)
+    return "S_" + re.sub("_+", "_", out).strip("_")
 
 
 def all_labels():
+    """Every list label once, by string id (ids must not clash)."""
     seen = {}
     for name in LIST_NAMES:
         for label in LISTS[name]:
-            seen.setdefault(sid(label), label)
+            other = seen.setdefault(sid(label), label)
+            assert other == label, "string id clash: %r and %r both give %s" % (other, label, sid(label))
     return seen
 
 
+def check():
+    """Consistency checks the hand-written code relies on."""
+    idx = {o[1]: i for i, o in enumerate(OPTIONS)}
+    # Face.mc addresses the field options as F1_* + 3 * i, S1_* + 2 * i and F1_SIZE + i.
+    for i in range(3):
+        for part in ("DATA", "RING", "COLOR"):
+            assert idx["F%d_%s" % (i + 1, part)] == idx["F1_" + part] + 3 * i, "field layout F%d_%s" % (i + 1, part)
+        assert idx["F%d_SIZE" % (i + 1)] == idx["F1_SIZE"] + i
+    for i in range(2):
+        for part in ("DATA", "COLOR"):
+            assert idx["S%d_%s" % (i + 1, part)] == idx["S1_" + part] + 2 * i, "field layout S%d_%s" % (i + 1, part)
+        assert idx["S%d_SIZE" % (i + 1)] == idx["S1_SIZE"] + i
+    assert len(set(EDITOR_TYPE.values())) == len(EDITOR_TYPE), "two metrics share an editor complication"
+    assert set(EDITOR_TYPE) <= {m[2] for m in METRICS} and set(PRESS_TARGET) <= {m[2] for m in METRICS}
+    assert len(BATT_LIMITS) == len(LISTS["BATT"]) and len(OVER_CORE_DEG) == len(LISTS["OVERCORE"])
+    names = [n for lst in VALUE_NAMES.values() for n in lst] + list(COLOR_NAMES)
+    assert len(names) == len(set(names)) and not set(names) & set(idx), "value name clash"
+    for lst, vals in VALUE_NAMES.items():
+        assert len(vals) <= len(LISTS[lst]), lst
+    for t in THEMES:
+        assert len(t[1]) == len(THEME_ROLES), t[0]
+
+
+LOCK = ROOT / "tools" / "lists.lock.json"
+
+
+def check_lock(relock):
+    """Stored values are list positions: existing entries must keep their place."""
+    lists = {name: LISTS[name] for name in LIST_NAMES}
+    if LOCK.exists() and not relock:
+        old = json.loads(LOCK.read_text(encoding="utf-8"))
+        for name, labels in old.items():
+            assert name in lists, "list %s was removed (run with --relock if intended)" % name
+            assert lists[name][:len(labels)] == labels, (
+                "list %s changed order or labels; saved settings would change meaning. "
+                "Append new entries at the end, or run with --relock if intended." % name)
+    LOCK.write_text(json.dumps(lists, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+
+
+SPDX = ("SPDX-FileCopyrightText: 2026 Tobias Scheipel", "SPDX-License-Identifier: MIT")
+
+
 def write(rel, text):
+    """Write a generated file, with the licence header in its comment syntax."""
+    fmt = "// %s\n" if rel.endswith(".mc") else "<!-- %s -->\n"
+    text = "".join(fmt % line for line in SPDX) + text
     path = ROOT / rel
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8", newline="\n")
@@ -263,15 +443,17 @@ def write(rel, text):
 
 
 def gen_strings():
-    lines = ['<strings>', '    <string id="AppName">%s</string>' % APP_NAME]
-    for i, g in enumerate(GROUPS):
-        lines.append('    <string id="G%d">%s</string>' % (i, escape(g)))
-    for key, _, title, *_ in OPTIONS:
-        lines.append('    <string id="T_%s">%s</string>' % (key, escape(title)))
-    for ident, label in all_labels().items():
-        lines.append('    <string id="%s">%s</string>' % (ident, escape(label)))
-    lines.append('</strings>\n')
-    write("resources/strings/strings.xml", "\n".join(lines))
+    """English (default, fallback for all other languages) and German."""
+    for folder, tr in (("resources", en), ("resources-deu", lambda s: s)):
+        lines = ['<strings>', '    <string id="AppName">%s</string>' % APP_NAME]
+        for i, g in enumerate(GROUPS):
+            lines.append('    <string id="G%d">%s</string>' % (i, escape(tr(g))))
+        for key, _, title, *_ in OPTIONS:
+            lines.append('    <string id="T_%s">%s</string>' % (key, escape(tr(title))))
+        for ident, label in all_labels().items():
+            lines.append('    <string id="%s">%s</string>' % (ident, escape(tr(label))))
+        lines.append('</strings>\n')
+        write(folder + "/strings/strings.xml", "\n".join(lines))
 
 
 def gen_properties():
@@ -352,17 +534,22 @@ def gen_monkeyc():
     o.append(",\n".join("        %s = %d" % (m[2], i) for i, m in enumerate(METRICS)))
     o.append("    }")
     o.append("")
-    o.append("    // Complication offered for this metric in the native editor (null = menu only).")
-    o.append("    function editorType(m as Number) as Complications.Type or Null {")
-    o.append("        return [%s][m];" % ", ".join(
+    o.append("    // Complication offered per metric in the native editor (null = menu only).")
+    o.append("    function editorTypes() as Array {")
+    o.append("        return [%s];" % ", ".join(
         "Complications.COMPLICATION_TYPE_%s" % EDITOR_TYPE[m[2]] if m[2] in EDITOR_TYPE else "null"
         for m in METRICS))
     o.append("    }")
     o.append("")
+    o.append("    function editorType(m as Number) as Complications.Type or Null {")
+    o.append("        return editorTypes()[m];")
+    o.append("    }")
+    o.append("")
     o.append("    // Metric for a complication picked in the editor, -1 if none.")
     o.append("    function fromEditorType(t as Number) as Number {")
-    o.append("        for (var m = 1; m < %d; m++) {" % len(METRICS))
-    o.append("            if (editorType(m) == t) { return m; }")
+    o.append("        var types = editorTypes();")
+    o.append("        for (var m = 1; m < types.size(); m++) {")
+    o.append("            if (types[m] == t) { return m; }")
     o.append("        }")
     o.append("        return -1;")
     o.append("    }")
@@ -382,13 +569,21 @@ def gen_monkeyc():
     o.append("        COUNT = %d" % len(OPTIONS))
     o.append("    }")
     o.append("")
+    o.append("    // Named list values (position in the list = stored value), see VALUE_NAMES.")
+    o.append("    enum {")
+    vals = ["        %s = %d" % (n, v) for lst in VALUE_NAMES for v, n in enumerate(VALUE_NAMES[lst])]
+    vals += ["        %s = %d" % (n, C[c]) for n, c in COLOR_NAMES.items()]
+    o.append(",\n".join(vals))
+    o.append("    }")
+    o.append("")
     o.append("    const KEYS = [%s];" % ", ".join('"%s"' % opt[0] for opt in OPTIONS))
     o.append("    const DEFAULTS = [%s];" % ", ".join(str(opt[4]) for opt in OPTIONS))
     o.append("    // Index into list() per option, and the number of choices per list.")
     o.append("    const LIST = [%s];" % ", ".join(str(LIST_NAMES.index(opt[3])) for opt in OPTIONS))
     o.append("    const SIZES = [%s];" % ", ".join(str(len(LISTS[n])) for n in LIST_NAMES))
     o.append("    const COLORS = [%s];" % ", ".join("0x%06X" % c[1] for c in COLORS))
-    o.append("    const BATT_LIMITS = [0, 10, 15, 20, 25, 30, 50, 101];")
+    o.append("    const BATT_LIMITS = [%s];" % ", ".join(map(str, BATT_LIMITS)))
+    o.append("    const OVER_CORE_DEG = [%s];" % ", ".join(map(str, OVER_CORE_DEG)))
     o.append("    const TOTAL_GOALS = [%s];" % ", ".join(map(str, TOTAL_GOALS)))
     o.append("    const SCALES = [%s];" % ", ".join(map(str, SCALES)))
     o.append("    // Data option of each editor complication slot (ids 1..5).")
@@ -406,6 +601,18 @@ def gen_monkeyc():
     o.append("        var v = Properties.getValue(KEYS[i]);")
     o.append("        if (v instanceof Number && v >= 0 && v < SIZES[LIST[i]]) { return v; }")
     o.append("        return DEFAULTS[i];")
+    o.append("    }")
+    o.append("")
+    opt = {x[0]: x for x in OPTIONS}
+    slot_types = []
+    for key in ["f1d", "f2d", "f3d", "s1d", "s2d"]:
+        name = METRICS[opt[key][4]][2]
+        slot_types.append("Complications.COMPLICATION_TYPE_%s" % EDITOR_TYPE[name] if name in EDITOR_TYPE else "-1")
+    o.append("    // Editor state of the defaults in watchface.xml, in the order the face")
+    o.append("    // compares it: [style, data colour, accent colour, slot 1..5 types].")
+    o.append("    function editorDefaults() as Array {")
+    o.append("        return [1, 0x%06X, 0x%06X, %s];" % (COLORS[C[STD["vc"]]][1], COLORS[C[STD["hc"]]][1],
+                                                         ", ".join(slot_types)))
     o.append("    }")
     o.append("")
     o.append("    // Icon bitmap per metric id (null = no icon).")
@@ -443,6 +650,8 @@ def gen_monkeyc():
 
 
 if __name__ == "__main__":
+    check()
+    check_lock("--relock" in sys.argv)
     gen_strings()
     gen_properties()
     gen_settings()

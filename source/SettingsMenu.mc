@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Tobias Scheipel
+// SPDX-License-Identifier: MIT
+
 import Toybox.Application;
 import Toybox.Application.Properties;
 import Toybox.Application.Storage;
@@ -60,10 +63,14 @@ class ChoiceDelegate extends WatchUi.Menu2InputDelegate {
     function onSelect(item as WatchUi.MenuItem) as Void {
         var v = item.getId() as Number;
         Properties.setValue(Opt.KEYS[_key], v);
-        // Changing a single colour turns the theme into "Eigene".
-        if (Opt.THEME_ROLES.indexOf(_key) >= 0) {
-            Properties.setValue(Opt.KEYS[Opt.THEME], 0);
-            Storage.setValue("theme", 0);
+        if (_key == Opt.THEME && v != Opt.THEME_CUSTOM) {
+            // Apply the theme right away (also re-applies the current one), so a
+            // colour changed next in the same session starts from the theme.
+            Theme.store(v);
+        } else if (Opt.THEME_ROLES.indexOf(_key) >= 0) {
+            // Changing a single colour turns the theme into "Eigene".
+            Properties.setValue(Opt.KEYS[Opt.THEME], Opt.THEME_CUSTOM);
+            Storage.setValue(Theme.STORE_KEY, Opt.THEME_CUSTOM);
         }
         _parent.setSubLabel(Opt.choices(_key)[v]);
         Application.getApp().onSettingsChanged();

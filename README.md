@@ -1,73 +1,112 @@
 # TooWatchFace
 
-Analog-digitales Zifferblatt für die **Garmin Forerunner 970** (454 × 454 px, AMOLED), angelehnt an den Aufbau von „Summit Watch Face V2“, aber im modernen AMOLED-Stil: drei große Datenkreise auf den Achsen, zwei kleine Felder, rechtsbündige Digitaluhr unter den Zeigern. Alles ist einstellbar, der Stromverbrauch ist so niedrig wie möglich.
+An analog-digital watch face for the **Garmin Forerunner 970** (454 × 454 px, AMOLED). Three large data rings sit on the axes, two compact fields on the left, and a digital time under the hands. Nearly everything can be changed, and the face keeps power use as low as possible.
 
-![Vorschau im Simulator](docs/preview.png)
+It is designed and tuned on the Forerunner 970, and it also runs unchanged on the other round 454 × 454 px watches: Forerunner 965 and 570 (47 mm), fēnix 8 and fēnix 8 Pro (47/51 mm, also tactix 8 and quatix 8), fēnix 9 (47/51 mm) and fēnix 9 Pro (47 mm), Approach S72 (47 mm), Descent Mk3i (51 mm), Venu 3 and Venu 4 (45 mm, also D2 Air X15). Each was checked in the simulator. The Venu 3 has no condensed font, so the text there is a little thinner and wider.
 
-## Funktionen
+[Deutsche Version](README.de.md)
 
-- **3 Hauptfelder** genau auf den Achsen (oben, links, unten), jeweils auf halbem Weg zwischen Mitte und Rand. Jedes hat Wert, Farbe und Kreis: aus, Erfüllungskreis oder voller Kreis. Der Erfüllungskreis läuft mit Farbverlauf und runden Enden nur so weit, wie das Ziel erreicht ist. Der Rest ist als dünne dunkle Spur angedeutet. Optional gibt es einen dezent getönten Feldhintergrund.
-- **2 kleine Felder** senkrecht übereinander in der Spalte des linken Kreises, gleich weit über und unter der waagrechten Mittelachse.
-- **35 Werte** für jedes Feld, alle direkt von Garmin außer den Aktivkalorien: Schritte, Gesamtkalorien, Aktivkalorien, Herzfrequenz, Ruhepuls, Body Battery, Schlafwert, Stress, Höhe, Höhenmeter heute, Etagen, Intensitätsminuten, Distanz heute, Uhrenakku, Akku-Restlaufzeit, Benachrichtigungen, Sonnenaufgang, Sonnenuntergang, nächster Sonnenstand, Temperatur, Luftdruck, Pulsoxymetrie, Atemfrequenz, Erholungszeit, VO2max Laufen, VO2max Rad, Trainingsstatus, Wettkampfprognosen 5 km / 10 km / Halbmarathon / Marathon, Laufdistanz Woche, Raddistanz Woche, Kalenderwoche, nächster Termin. Jedes Feld kann auch leer bleiben.
-- **8 Farbschemata**: Standard, Summit, Polar, Glut, Wald, Lavendel, Neon, Mono. Ein Schema setzt beim Auswählen alle 16 Farben auf einmal; danach lässt sich jede Farbe einzeln ändern (auf der Uhr springt das Schema dann auf „Eigene“). Die Palette aus 19 Farben ist an die Systemfarben aktueller Smartwatch-Oberflächen für dunkle Hintergründe angelehnt: ähnliche Helligkeit über alle Farbtöne, satt genug für AMOLED, gut lesbar auf Schwarz.
-- **Eigene Icons im Garmin-Stil**: Schuh, Flamme, Herz mit EKG, Stresskopf, Berg und weitere. Sie werden zur Laufzeit in der Feldfarbe eingefärbt.
-- **Digitaluhr**: rechtsbündig, zweizeilig (Stunde über Minute), einzeilig oder aus. Schrift „Fett“ oder „Schlank“ (für Stunden und Minuten gleich). Stunden- und Minutenfarbe sind getrennt wählbar, 12/24 h folgt der Uhr.
-- **Datum** in 6 Formaten („Nov 29“, „29 Nov“, „Sa 29“, „Sa 29.11.“, „29.11.“, „Sa 29 Nov“) oder aus. Der Tag hat eine eigene Farbe, getrennt von Monat und Wochentag. Wochentag und Monat kommen in der Systemsprache der Uhr.
-- **Akkuanzeige unter dem Datum**, sobald der Akku unter eine einstellbare Schwelle fällt (10–50 %), oder immer. Ab 15 % wird sie rot.
-- **Gedrückt halten auf ein Feld** öffnet die passende Garmin-Ansicht (Puls, Body Battery, Schritte, Wetter …). Gedrückt halten außerhalb der Felder öffnet wie gewohnt das Zifferblatt-Menü.
-- **Puls live:** Im aktiven Modus wird der Puls alle 5 s gelesen; neu gezeichnet wird nur, wenn sich die Zahl ändert.
-- **Übererfüllung der Zielkreise** (eigene Menügruppe, alles optional, Standard wie bisher): „Ring bei erreichtem Ziel“ (Verlauf oder voll), „Übererfüllung Ring“ (der Bogen läuft über 100 % hinaus weiter), „Verlauf bei Übererfüllung“ (Neustart oben, mitdrehend über 360° oder 540°), „Heller Kopf bei Mitdrehen“ (60°, 120° oder 180° voll hell hinter dem Kopf, der Verlauf folgt verschoben) und „Übererfüllung Zusatzicon“ (Haken + Faktor bei 12 Uhr, Prozent unter dem Wert, Haken am Icon, Faktor am Icon oder Faktor unter dem Wert).
-- **Schriftgrößen** einzeln für jedes der 5 Felder, die Uhrzeit und das Datum, von 70 % bis 130 % in 5-%-Schritten (Menügruppe „Schriftgrößen“). Datum, Akkuanzeige und Statussymbole rücken mit der Uhrzeit mit; Texte, die sonst einen Ring oder die Zeigermitte berühren würden, verkleinern sich automatisch.
-- **Führende Null** für die Stunde („08“) und für das Datum („02.12.“) getrennt einstellbar.
-- **Statussymbole über der Digitaluhr**: Wecker gestellt, Nicht stören, Bluetooth getrennt, Benachrichtigungen. Jedes ist einzeln abschaltbar.
-- **Zifferblatt**: Stundenmarken ganz außen am Rand (abgerundete Striche mit Doppelstrich bei 12, lange Striche, Punkte, Striche + Ziffern, aus) und Minutenmarken (Striche, Punkte, aus).
-- **Zeiger**: Modern (abgerundet, mit Schatten und dunklem Leuchtkanal), Stab, Schwert oder Skelett, mit eigenen Farben. Sekundenzeiger mit Gegengewicht in Wunschfarbe oder aus.
-- **Nachtmodus**: gedimmt oder rot, während der Schlafenszeit laut Uhr oder in einem eigenen Zeitfenster.
-- **Always-on**: nur 12 Marken und dünne graue Zeiger, unter 2 % leuchtende Pixel. Das Bild wandert jede Minute um bis zu 3 px gegen Einbrennen.
+![Five colour themes](docs/hero.jpg)
 
-## Sparsam gebaut
+| ![](docs/screen-1.png) | ![](docs/screen-2.png) | ![](docs/screen-3.png) |
+| --- | --- | --- |
+| ![](docs/screen-4.png) | ![](docs/screen-5.png) | ![](docs/screen-6.png) |
 
-- Zifferblatt, Felder, Digitaluhr und Zeiger werden nur **einmal pro Minute** (und beim Aufwecken) in einen Bildpuffer gezeichnet. In den übrigen Sekunden kopiert die Uhr nur diesen Puffer und zeichnet bei Bedarf den Sekundenzeiger. Farbverläufe, Schatten und runde Formen kosten deshalb praktisch keine zusätzliche Rechenzeit.
-- Messwerte werden nur für die **angezeigten** Felder gelesen, einmal pro Minute und nur im aktiven Modus. Quelle ist vor allem Garmins Complications-Schnittstelle. Dort liegen die Werte bereits vor, Sensoren werden nicht abgefragt.
-- Der Always-on-Modus liest keine Daten und zeichnet nur ein paar Linien.
-- Zifferblatt-Marken werden nur bei Einstellungsänderungen vorberechnet; die minütliche Neuzeichnung füllt fertige Formen.
-- Gemessen im Simulator am Garmin-Befehlslimit (Watchdog) pro Aufruf: komplette Neuzeichnung (1× pro Minute) höchstens ~7 %, jede weitere Sekunde (Bild kopieren + Sekundenzeiger) unter 0,6 %, Always-on-Minute unter 0,5 %.
-- Kein Hintergrunddienst, keine Webabfragen, kein `onPartialUpdate`. Arbeitsspeicher rund 54 KB von 124 KB.
+## Features
 
-## Auf die Uhr bringen
+- **Three main fields** on the axes (top, left, bottom), each with its own value, colour and ring. The ring can be off, a goal ring or a full ring. A goal ring fills with a colour gradient and round ends only as far as you have come; the rest shows as a thin dark track. An optional tinted background sits behind each field.
+- **Two small fields** above and below the left ring.
+- **35 values** for any field, or leave it empty: steps, total calories, active calories, heart rate, resting heart rate, Body Battery, sleep score, stress, altitude, ascent today, floors, intensity minutes, distance today, watch battery, battery days left, notifications, sunrise, sunset, next sun event, temperature, pressure, Pulse Ox, respiration, recovery time, VO2 max running and cycling, training status, race predictions (5K, 10K, half marathon, marathon), weekly running and cycling distance, week number and next calendar event.
+- **Beyond the goal** (optional): the ring can keep running past 100 %, restart at 12 o'clock or turn with its head, and show a check mark, the percentage or the factor (2×, 3×, …).
+- **Eight colour themes**: Standard, Summit, Polar, Ember, Forest, Lavender, Neon and Mono. A theme sets all 16 colours at once; afterwards every colour can still be changed on its own. The 20-colour palette is tuned for black AMOLED backgrounds.
+- **Digital time** right-aligned under the hands: two lines, one line or off, bold or slim, separate colours for hours and minutes. 12/24 h follows the watch.
+- **Date** in six formats (for example "Nov 29" or "Sat 29.11.") with the day number in its own colour.
+- **Battery** below the date when it drops under a threshold you choose (10–50 %), or always. It turns red from 15 %.
+- **Status icons** above the time: alarm set, do not disturb, phone disconnected, notifications.
+- **Font sizes** from 70 % to 130 % for each field, the time and the date. Text that would touch a ring or the hub shrinks automatically.
+- **Dial and hands**: hour markers right at the edge (bars, long bars, dots, bars with numerals or off), minute markers (lines, dots or off), four hand styles, second hand in any colour or off.
+- **Night mode**: dimmed or red during the sleep times set on the watch (per weekday where the watch supports it) or in your own time window.
+- **Always-on**: 12 markers and slim grey hands, under 2 % of the pixels lit, shifting a few pixels every minute against burn-in.
+- **Touch and hold a field** to open the matching Garmin view (heart rate, Body Battery, steps, weather, …).
+- **English and German** settings; other watch languages use English.
 
-1. Installiere in VS Code die Erweiterung **Monkey C** von Garmin sowie im **Connect IQ SDK Manager** das aktuelle SDK und das Gerät **Forerunner 970**. Die Erweiterung hilft beim Erzeugen deines Entwicklerschlüssels.
-2. Öffne diesen Ordner in VS Code und wähle in der Befehlspalette **Monkey C: Build for Device** → **fr970**.
-3. Schließe die Uhr per USB an und kopiere die erzeugte `.prg`-Datei in den Ordner **GARMIN/APPS**.
-4. Auf der Uhr: Zifferblatt gedrückt halten → **Displaydesign** → **TooWatchFace** → **Anwenden**.
+## Battery friendly
 
-Im Simulator startest du das Zifferblatt mit **F5**.
+- The dial, fields, digital time and hands are drawn into an image buffer **once per minute** (and on wake-up). The other seconds only copy that buffer and add the second hand, so gradients, shadows and round shapes cost almost nothing.
+- Values are read only for the fields on screen, once per minute and only while the watch is awake. Most come from Garmin's complications, where they are already available, so no sensor is polled.
+- Heart rate is checked every 5 s while awake. When the number changes, only the heart rate value and the hands above it are redrawn.
+- The always-on mode reads no data and draws only a few lines.
+- No background service, no web requests, no partial updates.
 
-## Einstellen
+## Settings
 
-- **Nativer Garmin-Editor** (Zifferblatt gedrückt halten → Displaydesign → TooWatchFace → Bearbeiten): Felder antippen und Garmin-Werte wählen, Stil (= Farbschema), Datenfarbe (= Farbe der Werte) und Akzentfarbe (= Stunde und Datum) mit Live-Vorschau. Er kennt nur Werte, die Garmin direkt liefert, und nur diese drei Farben. **Das Menü gewinnt:** Vom Editor wird nur übernommen, was dort geändert wurde; alles, was nur das Menü kann (z. B. Aktivkalorien, 16 Einzelfarben, Marken, Zeiger), bleibt erhalten. Menü-Änderungen werden in den Editor zurückgeschrieben, soweit er sie darstellen kann.
-- **Auf der Uhr**: Zifferblatt gedrückt halten → Displaydesign → TooWatchFace → **Anpassen**. Die Einstellungen sind in sechs Gruppen geordnet: Datenfelder, Uhrzeit & Datum, Statussymbole, Zifferblatt, Zeiger, Nachtmodus.
-- **Am Handy**: Garmin Connect → Gerät → Displaydesigns bzw. Connect IQ → TooWatchFace → Einstellungen. Das funktioniert, sobald das Zifferblatt über den Connect IQ Store installiert ist.
+There are three ways to change the settings:
 
-Hinweise zu den Werten:
-- **Werte 1:1 von Garmin** (Complications, Aktivitätsdaten, Systemstatus). Umgerechnet werden nur Einheiten (m/ft, °C/°F, km/mi, Pa/hPa, Minuten/Stunden). Aus dem Datum berechnet ist die Kalenderwoche (exakt nach ISO 8601); „Nächster Sonnenstand“ wählt zwischen Garmins Sonnenauf- und -untergang.
-- **Aktivkalorien sind eine Schätzung:** Gesamtkalorien minus Grundumsatz seit Mitternacht, der Grundumsatz nach Mifflin-St Jeor aus Gewicht, Größe, Alter und Geschlecht im Benutzerprofil. Garmin Connect kann leicht abweichen.
-- **Ziele der Erfüllungskreise:** Schritte und Etagen nutzen deine Garmin-Tagesziele, Intensitätsminuten das Garmin-Wochenziel. Für Gesamt- und Aktivkalorien stellst du das Ziel selbst ein („Ziel Gesamtkalorien“, „Ziel Aktivkalorien“), weil Garmin per API kein Kalorienziel liefert. Body Battery, Schlafwert, Stress, Uhrenakku und SpO2 laufen von 0 bis 100. Werte ohne Ziel zeigen einen vollen Kreis, die Herzfrequenz zeigt nie einen Kreis.
-- Fehlt ein Messwert, steht **--** im Feld.
-- Die vier Wettkampfprognosen teilen sich ein Icon; daneben steht das Kürzel 5K, 10K, HM oder M.
+- **Garmin Connect app**: Device → Watch faces → TooWatchFace → Settings (once the face is installed from the Connect IQ Store).
+- **On the watch**: touch and hold the watch face → Watch Face → TooWatchFace → Customize. The settings are grouped into colour theme, data fields, time & date, status icons, dial, hands, night mode, font sizes and beyond the goal.
+- **Garmin's watch face editor** (touch and hold → Watch Face → TooWatchFace → Edit): tap a field to pick a Garmin value, and choose a style (= colour theme), data colour (= value colour) and accent colour (= hour and date) with a live preview.
 
-## Weiterentwickeln
+The menu holds the full settings and wins. From the editor, only what was changed there is taken over; everything only the menu can do (active calories, the 16 single colours, markers, hands, …) stays as it is. Menu changes are written back into the editor as far as it can show them.
 
-| Datei | Inhalt |
+Known limits of Garmin's editor:
+- It only knows values that Garmin supplies directly. If a field shows a value the editor does not offer (active calories, distance, ascent, next sun event, battery days, week number), the editor keeps showing the last value it knew for that field. Picking that same value in the editor again changes nothing; pick it in the menu instead.
+- After you change a single colour, the theme reads "Custom". The editor cannot show "Custom" and keeps its last style.
+
+About the values:
+- Values come 1:1 from Garmin (complications, activity data, system status). Only units are converted (m/ft, °C/°F, km/mi, Pa/hPa, minutes/hours) and numbers are rounded. The week number is calculated from the date (ISO 8601). "Next sun event" switches between sunrise and sunset; after sunset it shows tomorrow's sunrise where the watch knows its location.
+- **Active calories are an estimate**: total calories minus your resting calories since midnight. Resting calories follow the Mifflin-St Jeor formula with the weight, height, age and gender in your user profile; missing profile values are replaced by typical ones. Garmin Connect may differ slightly.
+- **Goals**: steps and floors use your Garmin daily goals, intensity minutes your weekly goal. Total and active calories have their own goal settings, because Garmin does not share a calorie goal with watch faces. Body Battery, sleep score, stress, battery and Pulse Ox fill from 0 to 100. Values without a goal show a full ring; heart rate never shows a ring.
+- A missing value shows **--**; a goal ring then shows only its empty track.
+- The four race predictions share one icon with a tag next to it: 5K, 10K, HM or M.
+
+## Build from source
+
+You need:
+- the [Connect IQ SDK](https://developer.garmin.com/connect-iq/sdk/) (tested with 9.3.0) and the **Forerunner 970** device profile, both installed with the SDK Manager;
+- Visual Studio Code with Garmin's **Monkey C** extension (optional, but it makes building and the simulator easy);
+- Python 3 (standard library only) if you change any setting;
+- a developer key. The Monkey C extension can create one, or use OpenSSL:
+
+  ```sh
+  openssl genrsa -out developer_key.pem 4096
+  openssl pkcs8 -topk8 -inform PEM -outform DER -in developer_key.pem -out developer_key.der -nocrypt
+  ```
+
+Build and run on the command line:
+
+```sh
+monkeyc -d fr970 -f monkey.jungle -o bin/TooWatchFace.prg -y developer_key.der
+connectiq                                  # starts the simulator
+monkeydo bin/TooWatchFace.prg fr970
+```
+
+In VS Code, **Monkey C: Build for Device** builds the `.prg`, and **F5** starts the face in the simulator. To put a build on your own watch, connect it by USB and copy the `.prg` into **GARMIN/APPS**.
+
+If you publish a fork, give it its own application id (`id` in `manifest.xml`), so it does not collide with this face in the store.
+
+### How the project is organised
+
+| File | Purpose |
 | --- | --- |
-| `tools/gen_options.py` | **Alle Einstellungen, Listen, Farben und Standardwerte.** Erzeugt Strings, Properties, `settings.xml`, `drawables.xml` und `source/Options.mc`. Nach jeder Änderung: `python tools/gen_options.py` |
-| `source/Face.mc` | Zeichnen: Layout (Referenzraster 454 px), Cache, Zeiger, Always-on, Nachtmodus |
-| `source/Metrics.mc` | Messwerte lesen und formatieren (Metrik-IDs wie in `METRICS` im Generator) |
-| `source/SettingsMenu.mc` | Einstellungsmenü auf der Uhr |
-| `resources/drawables/icons/*.svg` | Icons, 24 × 24 viewBox. **Weiß** wird zur Laufzeit eingefärbt, **Schwarz** bleibt als Aussparung. Die Bitmaps brauchen `automaticPalette="false"`, sonst ist Einfärben nicht erlaubt (der Generator setzt das bereits). |
+| `tools/gen_options.py` | **Every setting, list, colour, theme, default and menu text** (German labels with English translations). It generates the string resources, properties, Connect app settings, drawables, the editor configuration and `source/Options.mc`. Run `python tools/gen_options.py` after every change. |
+| `tools/lists.lock.json` | Saved settings are stored as list positions, so lists may only grow at the end. The generator checks this file and stops if a list changed order; after a deliberate change run it once with `--relock`. |
+| `source/Face.mc` | Drawing: layout on a 454 px reference grid, image buffer, fields, rings, time column, hands, always-on, night mode, editor sync |
+| `source/Metrics.mc` | Reads and formats the values (metric ids as in `METRICS` in the generator) |
+| `source/Theme.mc` | Applies colour themes; shared by the face and the watch menu |
+| `source/SettingsMenu.mc` | Settings menu on the watch |
+| `source/App.mc` | App entry, touch handling and the editor callbacks |
+| `resources/strings`, `resources-deu/strings` | Generated texts: English (default for every language) and German |
+| `resources/configs/watchface.xml` | Generated configuration for Garmin's watch face editor |
+| `resources/drawables/icons/*.svg` | Icons in a 24 × 24 viewBox. **White** is tinted at runtime, **black** stays as a cut-out. Bitmaps need `automaticPalette="false"` for tinting; the generator sets it. |
 
-Garmin stellt seine eigenen Symbole für Herz, Schritte usw. Entwicklern weder als Schriftart noch per API zur Verfügung, und die Markenrichtlinien untersagen das Kopieren. Die Icons hier sind deshalb eigene Zeichnungen im gleichen Stil.
+Generated files are committed so the project builds without Python. Edit the tables in the generator, not the generated files.
 
-## Lizenz
+To add a language, add a dictionary like `EN` in the generator, write the strings into `resources-<lang>/strings/strings.xml` the same way `gen_strings()` does for German, and add the language to `manifest.xml`.
 
-MIT, siehe [LICENSE](LICENSE). © 2026 Tobias Scheipel
+All icons are original drawings in Garmin's visual style. Garmin does not offer its own symbols to developers, and its brand guidelines do not allow copying them.
+
+## License
+
+[MIT](LICENSE) © 2026 Tobias Scheipel. The source files carry SPDX licence headers.
+
+Development supported by Claude Code.

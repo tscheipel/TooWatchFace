@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Tobias Scheipel
+// SPDX-License-Identifier: MIT
+
 import Toybox.Application;
 import Toybox.Application.WatchFaceConfig;
 import Toybox.Lang;
