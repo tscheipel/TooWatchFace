@@ -585,7 +585,10 @@ class Face extends WatchUi.WatchFace {
             // bright from 12 o'clock; once it is as long as the setting, the bright
             // part travels with the head and the gradient follows behind it.
             var core = [0, 60, 120, 180][_cfg[Opt.OVER_CORE]];
-            var b = head < core ? head : core;
+            // Grows only once, right after 100 % (total surplus, not the current
+            // lap), so it keeps turning smoothly into the third lap and beyond.
+            var grown = over * 360.0;
+            var b = grown < core ? grown : core;
             // Same slope as without the bright head: the gradient (virtually 360
             // or 540 degrees long, 15 % -> 100 %) is shifted by the bright part,
             // so its dark end only reaches the brightness it has there.
